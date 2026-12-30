@@ -29,7 +29,7 @@
 要卸载，请关闭所有程序，然后双击 `uninstall_windows.bat`。
 
 - `dbghelp.dll` 没有数字签名，Windows 或杀毒软件可能会报警。请只从表中的链接下载。
-- StarveJIT 官方包会在游戏崩溃时发送报告，其中可能包含游戏日志和聊天内容。如果不想发送，请打开游戏文件夹中的 `bin64\StarveJIT\StarveJITReporter.exe`，点击 **No**。
+- 我们的安装包不会发送任何内容。StarveJIT 官方包会在游戏崩溃时发送报告，其中可能包含游戏日志和聊天内容。如果不想发送，请打开游戏文件夹中的 `bin64\StarveJIT\StarveJITReporter.exe`，点击 **No**。
 
 <a name="linux"></a>
 ## Linux

@@ -29,7 +29,7 @@ Numer jest w dolnym rogu ekranu startowego (na przykład 770015). [Tabela wersji
 Aby usunąć, zamknij wszystko i kliknij dwukrotnie `uninstall_windows.bat`.
 
 - Windows lub antywirus może zgłosić plik `dbghelp.dll`, bo nie ma on podpisu cyfrowego. Pobieraj go tylko z linków w tabeli.
-- Oficjalny pakiet StarveJIT wysyła raporty, gdy gra się zawiesi lub zamknie z błędem. Mogą one zawierać dziennik i czat z gry. Aby ich nie wysyłać, otwórz `bin64\StarveJIT\StarveJITReporter.exe` w folderze gry i kliknij **No**.
+- Nasz pakiet niczego nie wysyła. Oficjalny pakiet StarveJIT wysyła raporty, gdy gra się zawiesi lub zamknie z błędem. Mogą one zawierać dziennik i czat z gry. Aby ich nie wysyłać, otwórz `bin64\StarveJIT\StarveJITReporter.exe` w folderze gry i kliknij **No**.
 
 <a name="linux"></a>
 ## Linux

@@ -4,7 +4,7 @@ One part per version, newest on top. The version's text goes to the change notes
 
 ## 1.4.0
 
-The Server page now tells whoever hosts what is still inactive, and a button opens a step-by-step guide in your language. The accelerated engine, saving without freezing and large memory pages come in a separate, free and open source program, because a mod cannot install programs. There is now a ready-made package for Linux servers.
+The Server page now tells whoever hosts what is still inactive, and a button opens a step-by-step guide in your language. The accelerated engine, saving without freezing and large memory pages come in a separate, free and open source program, because a mod cannot install programs. There are now ready-made packages, with an installer, for Windows and for Linux servers.
 
 Without that program nothing changes: the mod works as before, and players do not have to do anything.
 

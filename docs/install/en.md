@@ -29,7 +29,7 @@ The number is in the bottom corner of the main menu (for example, 770015). The [
 To remove it, close everything and double-click `uninstall_windows.bat`.
 
 - Windows or your antivirus may complain about the `dbghelp.dll` file, because it has no digital signature. Download it only from the links in the table.
-- The official StarveJIT package sends reports when the game crashes, and they may include the match's log and chat. To stop that, open `bin64\StarveJIT\StarveJITReporter.exe` in the game's folder and click **No**.
+- Our package does not send anything. The official StarveJIT package sends reports when the game crashes, and they may include the match's log and chat. To stop that, open `bin64\StarveJIT\StarveJITReporter.exe` in the game's folder and click **No**.
 
 <a name="linux"></a>
 ## Linux

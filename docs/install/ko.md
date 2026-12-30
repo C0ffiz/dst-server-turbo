@@ -29,7 +29,7 @@
 제거하려면 모두 닫고 `uninstall_windows.bat`을 더블 클릭하세요.
 
 - `dbghelp.dll` 파일에는 디지털 서명이 없어서 Windows나 백신이 경고할 수 있습니다. 반드시 표의 링크에서만 내려받으세요.
-- 공식 StarveJIT 패키지는 게임이 비정상 종료되면 보고서를 보내며, 여기에 게임 로그와 채팅이 포함될 수 있습니다. 보내지 않으려면 게임 폴더의 `bin64\StarveJIT\StarveJITReporter.exe`를 열고 **No**를 누르세요.
+- 저희 패키지는 아무것도 보내지 않습니다. 공식 StarveJIT 패키지는 게임이 비정상 종료되면 보고서를 보내며, 여기에 게임 로그와 채팅이 포함될 수 있습니다. 보내지 않으려면 게임 폴더의 `bin64\StarveJIT\StarveJITReporter.exe`를 열고 **No**를 누르세요.
 
 <a name="linux"></a>
 ## Linux

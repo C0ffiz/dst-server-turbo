@@ -29,7 +29,7 @@
 要移除，請關閉所有程式，然後按兩下 `uninstall_windows.bat`。
 
 - `dbghelp.dll` 沒有數位簽章，Windows 或防毒軟體可能會發出警告。請只從表中的連結下載。
-- StarveJIT 官方套件會在遊戲當機時傳送報告，其中可能包含遊戲記錄和聊天內容。如果不想傳送，請開啟遊戲資料夾中的 `bin64\StarveJIT\StarveJITReporter.exe`，點擊 **No**。
+- 我們的安裝套件不會傳送任何內容。StarveJIT 官方套件會在遊戲當機時傳送報告，其中可能包含遊戲記錄和聊天內容。如果不想傳送，請開啟遊戲資料夾中的 `bin64\StarveJIT\StarveJITReporter.exe`，點擊 **No**。
 
 <a name="linux"></a>
 ## Linux

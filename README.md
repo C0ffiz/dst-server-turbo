@@ -15,7 +15,7 @@ It does not change anyone's FPS limit: that belongs to each player's PC and is o
 
 ## What works where
 
-| | The mod alone, any server | Windows, with [StarveJIT](https://github.com/f1sherb0y/StarveJIT) | Linux dedicated server, with [our package](https://github.com/C0ffiz/dst-server-turbo/releases/latest) |
+| | The mod alone, any server | Windows, with [our package](https://github.com/C0ffiz/dst-server-turbo/releases/latest) | Linux dedicated server, with [our package](https://github.com/C0ffiz/dst-server-turbo/releases/latest) |
 | --- | --- | --- | --- |
 | Skip repeated work, merge items, icon, menu and load meter | yes | yes | yes |
 | Accelerated engine | no | yes, if it knows the game's version | yes, if it knows the game's version |
@@ -27,7 +27,7 @@ On any server, "Skip repeated work" starts on and "Merge dropped items" starts o
 
 How much "Skip repeated work" helps depends on what is around. On a world hosted on the author's Windows PC, alternating on and off in the same place: 2.05 against 4.44 ms per tick in the caves, and 1.57 against 1.64 on the surface.
 
-"Save without freezing" copies the process with `fork`, which Windows does not have. The accelerated engine is [StarveJIT](https://github.com/f1sherb0y/StarveJIT), by f1sherb0y: a native library loaded together with the game. For Linux we ship it adapted to game version 770015; [how](pacote/motor/README.md).
+"Save without freezing" copies the process with `fork`, which Windows does not have. The accelerated engine is [StarveJIT](https://github.com/f1sherb0y/StarveJIT), by f1sherb0y: a native library loaded together with the game. We ship it adapted to game version 770015, for Windows and Linux; [how](pacote/motor/README.md).
 
 Not affiliated with Klei Entertainment. MIT license, with no warranty of any kind.
 
@@ -54,7 +54,7 @@ The files are the same: `modinfo.lua` decides by the folder's name.
 | `scripts/painel_servidor/textos/` | one file per language, the game's 11. Whatever is missing shows up in English |
 | `scripts/painel_servidor/proteger.lua` | an error of ours becomes a line in the log instead of closing the game |
 | `servidor/` | `nativo.c` measures the game and copies the process to save; `otimizador.py` starts the author's server, with its control panel; `testes/` |
-| `pacote/` | the package people download: `linux/` (installer and launcher), `motor/` (the engine) and `montar.sh`, which puts it together |
+| `pacote/` | the packages people download: `linux/` (installer and launcher), `windows/` (installer), `motor/` (the engine) and `montar.sh`, which puts it together |
 | `docs/` | the installation guides. `gerar_guias.py` writes them: change it there. `VERSIONS.md` says which file works with which game version |
 | `.github/` | every version tag becomes a GitHub release, with the package built there |
 | `arte/` | `desenhar.py` makes the PNGs; `converter.mjs` makes the `.tex` files |

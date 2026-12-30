@@ -29,7 +29,7 @@ Die Nummer steht in der unteren Ecke des Startbildschirms (zum Beispiel 770015).
 Zum Entfernen alles schließen und auf `uninstall_windows.bat` doppelklicken.
 
 - Windows oder dein Virenschutz kann die Datei `dbghelp.dll` beanstanden, weil sie keine digitale Signatur hat. Lade sie nur über die Links in der Tabelle herunter.
-- Das offizielle StarveJIT-Paket sendet Berichte, wenn das Spiel abstürzt. Sie können das Protokoll und den Chat der Partie enthalten. Wenn du das nicht willst, öffne `bin64\StarveJIT\StarveJITReporter.exe` im Spielordner und klicke auf **No**.
+- Unser Paket sendet nichts. Das offizielle StarveJIT-Paket sendet Berichte, wenn das Spiel abstürzt. Sie können das Protokoll und den Chat der Partie enthalten. Wenn du das nicht willst, öffne `bin64\StarveJIT\StarveJITReporter.exe` im Spielordner und klicke auf **No**.
 
 <a name="linux"></a>
 ## Linux

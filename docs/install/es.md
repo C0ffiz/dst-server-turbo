@@ -29,7 +29,7 @@ El número aparece en la esquina inferior de la pantalla inicial (por ejemplo, 7
 Para quitarlo, cierra todo y haz doble clic en `uninstall_windows.bat`.
 
 - Windows o el antivirus puede desconfiar del archivo `dbghelp.dll`, porque no tiene firma digital. Descárgalo solo desde los enlaces de la tabla.
-- El paquete oficial de StarveJIT envía informes cuando el juego se cierra por un error, y pueden incluir el registro y el chat de la partida. Para no enviarlos, abre `bin64\StarveJIT\StarveJITReporter.exe` en la carpeta del juego y haz clic en **No**.
+- Nuestro paquete no envía nada. El paquete oficial de StarveJIT envía informes cuando el juego se cierra por un error, y pueden incluir el registro y el chat de la partida. Para no enviarlos, abre `bin64\StarveJIT\StarveJITReporter.exe` en la carpeta del juego y haz clic en **No**.
 
 <a name="linux"></a>
 ## Linux

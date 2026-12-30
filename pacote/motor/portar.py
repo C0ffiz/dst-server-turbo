@@ -1,4 +1,5 @@
-"""Porta só o servidor Linux do StarveJIT para um build novo do DST, com os verificadores do próprio projeto.
+"""Do primeiro port, de 29/12/2026, só para o servidor Linux. O de Windows e Linux juntos termina em ativar.py.
+Porta só o servidor Linux do StarveJIT para um build novo do DST, com os verificadores do próprio projeto.
 Os dois papéis de Windows usam o mesmo arquivo como origem e destino: ficam iguais e não entram na biblioteca do Linux.
 Uso: portar.py REPO DE PARA PASTA_DE PASTA_PARA RELATORIO.json [--ativar]"""
 import pathlib, sys
