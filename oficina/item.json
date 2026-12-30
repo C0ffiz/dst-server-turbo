@@ -1,13 +1,23 @@
 {
   "id": "3866275545",
   "capa": "ea33bdb04b4bf2d0",
-  "telas": "af609e6c91d55e7f",
-  "n_telas": 3,
-  "versao": "1.0.2",
-  "mod": "788913856b2ad092",
+  "telas": "2b79b2c647d3a5df",
+  "n_telas": 4,
+  "versao": "1.2.0",
+  "mod": "897ad317fceca101",
   "pagina": {
-    "english": "b5dc30211bf95707",
-    "brazilian": "49a72ef51e602d75"
+    "english": "f40d73ec6410e50a",
+    "brazilian": "8dd674684be84c30",
+    "french": "a1d1c180e7fddf74",
+    "german": "1c8ba7a65285b5b1",
+    "italian": "6b5f82e4abe0a77e",
+    "koreana": "b173f8240f04db68",
+    "latam": "25f64fb071738b56",
+    "polish": "a1adfe8461a2f0c8",
+    "russian": "f4dc7b502d7b3daa",
+    "schinese": "09ebbfbf16802350",
+    "spanish": "25f64fb071738b56",
+    "tchinese": "80e6e72353348612"
   },
   "visivel": "com-link"
 }
