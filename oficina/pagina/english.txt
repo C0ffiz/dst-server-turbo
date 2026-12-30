@@ -42,7 +42,7 @@ Only the admin sees it. Turns the optimizations on and off live, on the surface 
 [h1]Good to know[/h1]
 [list]
 [*]It also opens with [b]/panel[/b] in the chat, or from the server commands in the pause menu, for controller players.
-[*]Works on dedicated servers on Windows and on Linux. "Save without freezing" needs a program that only runs next to the author's Linux server; on other servers it does not show.
+[*]Works on Windows and on Linux, on dedicated servers and in the worlds you host from the game. "Save without freezing" needs a program that only runs next to the author's Linux server; on other servers it does not show.
 [*]This mod does not change anyone's FPS limit.
 [*]Available in all the languages of the game.
 [/list]

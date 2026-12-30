@@ -126,5 +126,6 @@ return {
     reconectar_aplicar = "Reconnecter et appliquer",
     reconectar = "Se reconnecter",
     reconectar_texto = "Vous quittez ce serveur et y revenez, au même endroit, avec les mods déjà changés. Cela prend environ 20 secondes, sans passer par le menu.",
+    reconectar_mundo = "Le monde est sauvegardé et reprend au même endroit, mods déjà changés, sans passer par le menu. Ceux qui jouent avec vous rechargent aussi.",
     reconectar_senha = "Le mot de passe du serveur est demandé avant.",
 }

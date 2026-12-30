@@ -176,6 +176,45 @@ T.test("nas cavernas: volta pela superfície, e a senha interna delas não conta
     servidor, aqui, lista = "SUPERFICIE", "SUPERFICIE", nil
 end)
 
+T.test("no mundo que ele hospeda: com cavernas volta pelo endereço do PC; sem elas, salva e recomeça", function()
+    classe.GetIsHosting = function() return true end
+    servidor, aqui, senha = "MEU", "CAVERNA", true
+    T.eq(R.endereco().ip .. ":" .. R.endereco().port, "127.0.0.1:10999")
+    T.ok(not R.tem_senha(), "a senha interna das cavernas não é a dele")
+    local indice = rawget(_G, "ShardSaveGameIndex")
+    getmetatable(TheSim).__index.GetSaveFiles = function() return { [1] = true, [3] = true } end
+    rawset(_G, "ShardSaveGameIndex", { GetShardIndex = function(_, v)
+        return { GetSession = function() return v == 3 and "MEU" or "OUTRO" end, GetServerData = function() return { password = v == 3 and "senha-do-dono" or "de-outro-mundo" } end }
+    end })
+    aqui, entrou = "MEU", {}
+    T.ok(not R.tem_senha(), "perguntou a senha do mundo dele")
+    R.reconectar()
+    H.passar(R.ESPERA + .2)
+    T.eq(entrou[1].serverPassword, "senha-do-dono", "senha")
+    T.ok(not ENGINE.storage.reconnect_address:find("senha-do-dono", 1, true), "guardou a senha")
+    rawset(_G, "ShardSaveGameIndex", indice)
+    classe.GetIsHosting = function() return false end
+    servidor, aqui, senha = "SUPERFICIE", "SUPERFICIE", false
+    local passos = {}
+    classe.GetIsClient = function() return false end
+    classe.IsDedicated = function() return false end
+    classe.SendWorldRollbackRequestToServer = function(_, n) passos[#passos + 1] = "recomeça " .. n end
+    local antes = rawget(_G, "ShardGameIndex")
+    rawset(_G, "ShardGameIndex", { SaveCurrent = function(_, fn) passos[#passos + 1] = "salva" fn() end })
+    TheWorld.ismastersim = true
+    H.aba(4)
+    linha("Mod número 06").fundo.onclick()
+    T.ok(pagina().aplicar.shown, "sem o botão")
+    pagina().aplicar.onclick()
+    T.ok(H.mostra(tela(), T_.reconectar_mundo), "texto")
+    botao(tela(), T_.reconectar).onclick()
+    T.eq(table.concat(passos, ", "), "salva, recomeça 0")
+    linha("Mod número 06").fundo.onclick()
+    rawset(_G, "ShardGameIndex", antes)
+    TheWorld.ismastersim = false
+    classe.GetIsClient = function() return true end
+end)
+
 T.test("um mod que o servidor não deixa usar não conta como mudança", function()
     instalados["workshop-104"].ligado = true
     instalados["workshop-104"].barrado = true

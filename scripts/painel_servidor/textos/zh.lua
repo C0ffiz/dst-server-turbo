@@ -126,5 +126,6 @@ return {
     reconectar_aplicar = "重新连接并应用",
     reconectar = "重新连接",
     reconectar_texto = "你会离开并回到此服务器的同一位置，模组已更换。大约需要 20 秒，不经过主菜单。",
+    reconectar_mundo = "世界会保存，并在同一位置重新开始，模组已更换，不经过主菜单。与你一起玩的人也会重新加载。",
     reconectar_senha = "会先询问服务器密码。",
 }

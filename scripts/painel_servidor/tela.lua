@@ -293,7 +293,7 @@ end
 
 function Tela:Reconectar()
     local R = self.c.reconectar
-    local texto = T.reconectar_texto .. (R.tem_senha() and " " .. T.reconectar_senha or "")
+    local texto = R.mundo_proprio() and T.reconectar_mundo or T.reconectar_texto .. (R.tem_senha() and " " .. T.reconectar_senha or "")
     TheFrontEnd:PushScreen(require("screens/redux/popupdialog")(T.reconectar_aplicar, texto, {
         { text = T.reconectar, cb = function()
             TheFrontEnd:PopScreen()

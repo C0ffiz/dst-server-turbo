@@ -42,7 +42,7 @@ Solo lo ve el administrador. Activa y desactiva las optimizaciones al momento, e
 [h1]Conviene saber[/h1]
 [list]
 [*]También se abre con [b]/panel[/b] en el chat, o desde los comandos del servidor en el menú de pausa, para quien juega con mando.
-[*]Funciona en servidores dedicados en Windows y en Linux. "Guardar sin parones" necesita un programa que solo funciona junto al servidor Linux del autor; en los demás no aparece.
+[*]Funciona en Windows y en Linux, en servidores dedicados y en los mundos que alojas desde el juego. "Guardar sin parones" necesita un programa que solo funciona junto al servidor Linux del autor; en los demás no aparece.
 [*]Este mod no cambia el límite de FPS de nadie.
 [*]En todos los idiomas del juego.
 [/list]

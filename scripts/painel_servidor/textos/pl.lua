@@ -126,5 +126,6 @@ return {
     reconectar_aplicar = "Połącz i zastosuj",
     reconectar = "Połącz ponownie",
     reconectar_texto = "Wychodzisz i wracasz na ten serwer, w to samo miejsce, ze zmienionymi modami. Trwa to około 20 sekund, bez menu.",
+    reconectar_mundo = "Świat zostaje zapisany i rusza od nowa w tym samym miejscu, ze zmienionymi modami i bez menu. Grający z tobą też wczytają go ponownie.",
     reconectar_senha = "Najpierw podasz hasło serwera.",
 }

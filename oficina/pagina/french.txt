@@ -42,7 +42,7 @@ Visible par l'admin seulement. Active et désactive les optimisations en direct,
 [h1]Bon à savoir[/h1]
 [list]
 [*]S'ouvre aussi avec [b]/panel[/b] dans le chat, ou depuis les commandes du serveur dans le menu pause, pour les joueurs à la manette.
-[*]Fonctionne sur les serveurs dédiés sous Windows et sous Linux. La « sauvegarde fluide » a besoin d'un programme qui ne tourne qu'à côté du serveur Linux de l'auteur ; ailleurs, elle n'apparaît pas.
+[*]Fonctionne sous Windows et sous Linux, sur les serveurs dédiés et dans les mondes que vous hébergez depuis le jeu. La « sauvegarde fluide » a besoin d'un programme qui ne tourne qu'à côté du serveur Linux de l'auteur ; ailleurs, elle n'apparaît pas.
 [*]Ce mod ne change la limite de FPS de personne.
 [*]Dans toutes les langues du jeu.
 [/list]

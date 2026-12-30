@@ -42,7 +42,7 @@ Widzi to tylko administrator. Włącza i wyłącza optymalizacje w trakcie gry, 
 [h1]Warto wiedzieć[/h1]
 [list]
 [*]Otwiera się też przez [b]/panel[/b] na czacie albo z poleceń serwera w menu pauzy, dla grających na padzie.
-[*]Działa na serwerach dedykowanych na Windowsie i Linuksie. „Zapis bez zacięć” wymaga programu, który działa tylko obok serwera autora na Linuksie; na innych się nie pokazuje.
+[*]Działa na Windowsie i Linuksie, na serwerach dedykowanych i w światach, które hostujesz z gry. „Zapis bez zacięć” wymaga programu, który działa tylko obok serwera autora na Linuksie; na innych się nie pokazuje.
 [*]Ten mod nie zmienia nikomu limitu FPS.
 [*]We wszystkich językach gry.
 [/list]

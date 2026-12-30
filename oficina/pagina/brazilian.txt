@@ -42,7 +42,7 @@ Só o administrador vê. Liga e desliga as otimizações na hora, na superfície
 [h1]Bom saber[/h1]
 [list]
 [*]Também abre com [b]/painel[/b] no chat, ou pelos comandos do servidor no menu de pausa, para quem joga com controle.
-[*]Funciona em servidores dedicados no Windows e no Linux. O "salvar sem travar" precisa de um programa que só roda junto com o servidor Linux do autor; nos outros ele não aparece.
+[*]Funciona no Windows e no Linux, em servidores dedicados e nos mundos que você hospeda pelo jogo. O "salvar sem travar" precisa de um programa que só roda junto com o servidor Linux do autor; nos outros ele não aparece.
 [*]Este mod não muda o limite de FPS de ninguém.
 [*]Em todos os idiomas do jogo.
 [/list]

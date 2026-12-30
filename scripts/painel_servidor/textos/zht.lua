@@ -126,5 +126,6 @@ return {
     reconectar_aplicar = "重新連線並應用",
     reconectar = "重新連線",
     reconectar_texto = "你會離開並回到此伺服器的同一位置，模組已更換。大約需要 20 秒，不經過主選單。",
+    reconectar_mundo = "世界會儲存，並在同一位置重新開始，模組已更換，不經過主選單。與你一起玩的人也會重新載入。",
     reconectar_senha = "會先詢問伺服器密碼。",
 }

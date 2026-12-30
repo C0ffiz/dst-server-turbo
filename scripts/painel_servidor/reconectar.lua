@@ -8,6 +8,9 @@
 --   sempre pela superfície, que manda cada um para onde está o personagem.
 -- * O endereço da superfície só se vê de lá, e some depois de uma reconexão. Por isso ele fica guardado pela sessão da
 --   superfície, que o jogo informa também nas cavernas. A senha nunca: ela só passa do teclado para o jogo, como na janela dele.
+-- * No mundo que o próprio jogador hospeda: com cavernas, os dois servidores continuam ligados enquanto o jogo dele estiver
+--   aberto, e sair e entrar funciona igual, pelo endereço do PC e com a senha que ele pôs ao criar o mundo, a mesma que o
+--   jogo usa sozinho ao hospedar; sem cavernas, o jogo salva e recomeça do ponto salvo.
 -- O Weaver também anota o endereço usado no menu ("pending"); este mod não está lá, então só o aproveita.
 local json = require("json")
 
@@ -56,14 +59,22 @@ local function sessao()
     if type(id) == "string" and id ~= "" then return id, id == TheNet:GetSessionIdentifier() end
 end
 
--- o servidor em que o jogador está; nil se não dá para saber, ou se o mundo é dele
+-- o jogo dele é o servidor: um mundo hospedado sem cavernas
+function R.mundo_proprio()
+    local mundo = rawget(_G, "TheWorld")
+    return mundo ~= nil and mundo.ismastersim == true and not TheNet:IsDedicated()
+end
+
+-- o servidor em que o jogador está; nil se não dá para saber, ou se o jogo dele é o servidor
 function R.endereco()
-    if not TheNet:GetIsClient() or TheNet:GetIsHosting() then return nil end
+    if not TheNet:GetIsClient() then return nil end
     local id, superficie = sessao()
     if id == nil then return nil end
     ler() -- o Workshop Weaver também anota
     local l, novo = TheNet:GetServerListing(), nil
-    if superficie and vale(l) then
+    if TheNet:GetIsHosting() then -- a porta é a que o jogo usa em servercreationscreen.lua
+        novo = { ip = DEFAULT_JOIN_IP, port = 10999, net = "", pass = conhecidos[id] ~= nil and conhecidos[id].pass == true }
+    elseif superficie and vale(l) then
         novo = { ip = l.ip, port = l.port, net = l.steamnat == true and l.steamnatstr or "" }
     elseif menu ~= nil and os.time() - (menu.at or 0) < RECENTE and (not vale(l) or l.ip == menu.ip) then
         novo = { ip = menu.ip, port = menu.port, net = menu.net or "", pass = menu.pass }
@@ -86,10 +97,24 @@ function R.falta_superficie()
     return id ~= nil and not superficie and TheNet:GetIsClient() and R.endereco() == nil
 end
 
-function R.pode() return R.endereco() ~= nil end
+function R.pode() return R.mundo_proprio() or R.endereco() ~= nil end
+
+-- a senha do mundo que ele hospeda, lida de onde o jogo a guarda; nil se o mundo não é dele ou não foi achado
+local function senha_propria()
+    if not TheNet:GetIsHosting() then return nil end
+    local id, achada = sessao(), nil
+    pcall(function()
+        for vaga in pairs(TheSim:GetSaveFiles()) do -- num mundo, a lista de mundos do jogo (ShardSaveGameIndex.slots) vem vazia
+            local parte = ShardSaveGameIndex:GetShardIndex(vaga, "Master")
+            if parte ~= nil and parte:GetSession() == id then achada = parte:GetServerData().password or "" end
+        end
+    end)
+    return achada
+end
 
 -- nas cavernas o jogo sempre diz que tem senha (a interna delas): vale o que se viu na superfície
 function R.tem_senha()
+    if R.mundo_proprio() or senha_propria() ~= nil then return false end
     local _, superficie = sessao()
     if superficie then return TheNet:GetServerHasPassword() == true end
     local a = R.endereco()
@@ -126,6 +151,12 @@ end
 
 -- A senha é pedida antes de sair: quem cancelar continua no mundo.
 function R.reconectar()
+    if R.mundo_proprio() then
+        KnownModIndex:Save(function()
+            ShardGameIndex:SaveCurrent(function() TheNet:SendWorldRollbackRequestToServer(0) end) -- 0 = o que acabou de ser salvo
+        end)
+        return
+    end
     local para = R.endereco()
     if para == nil then return end
     local function ir(senha)
@@ -137,7 +168,7 @@ function R.reconectar()
             depois(R.ESPERA, function() entrar(para, senha, 1) end)
         end)
     end
-    if R.tem_senha() then R.pedir_senha(ir) else ir("") end
+    if R.tem_senha() then R.pedir_senha(ir) else ir(senha_propria() or "") end
 end
 
 -- Chamada ao carregar o mod.

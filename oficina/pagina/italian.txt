@@ -42,7 +42,7 @@ Lo vede solo l'amministratore. Attiva e disattiva le ottimizzazioni all'istante,
 [h1]Buono a sapersi[/h1]
 [list]
 [*]Si apre anche con [b]/panel[/b] in chat, o dai comandi del server nel menu di pausa, per chi gioca con il controller.
-[*]Funziona sui server dedicati Windows e Linux. "Salva senza blocchi" ha bisogno di un programma che gira solo accanto al server Linux dell'autore; sugli altri non compare.
+[*]Funziona su Windows e Linux, sui server dedicati e nei mondi che ospiti dal gioco. "Salva senza blocchi" ha bisogno di un programma che gira solo accanto al server Linux dell'autore; sugli altri non compare.
 [*]Questa mod non cambia il limite di FPS di nessuno.
 [*]In tutte le lingue del gioco.
 [/list]

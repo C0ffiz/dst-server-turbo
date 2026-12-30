@@ -126,5 +126,6 @@ return {
     reconectar_aplicar = "Neu verbinden, anwenden",
     reconectar = "Neu verbinden",
     reconectar_texto = "Du verlässt diesen Server und kommst an dieselbe Stelle zurück, mit den geänderten Mods. Das dauert etwa 20 Sekunden und geht ohne das Menü.",
+    reconectar_mundo = "Die Welt wird gespeichert und startet an derselben Stelle neu, mit den geänderten Mods und ohne das Menü. Wer mitspielt, lädt ebenfalls neu.",
     reconectar_senha = "Vorher wird nach dem Serverpasswort gefragt.",
 }

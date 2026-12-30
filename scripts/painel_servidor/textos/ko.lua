@@ -126,5 +126,6 @@ return {
     reconectar_aplicar = "다시 접속해서 적용",
     reconectar = "다시 접속",
     reconectar_texto = "이 서버에서 나갔다가 바뀐 모드로 같은 자리에 돌아옵니다. 약 20초 걸리며 메뉴를 거치지 않습니다.",
+    reconectar_mundo = "세계를 저장하고 바뀐 모드로 같은 자리에서 다시 시작하며 메뉴를 거치지 않습니다. 함께 하는 사람도 다시 불러옵니다.",
     reconectar_senha = "먼저 서버 비밀번호를 묻습니다.",
 }

@@ -126,5 +126,6 @@ return {
     reconectar_aplicar = "Reconectar y aplicar",
     reconectar = "Reconectar",
     reconectar_texto = "Sales y vuelves a este servidor, al mismo sitio, con los mods ya cambiados. Tarda unos 20 segundos y no pasa por el menú.",
+    reconectar_mundo = "El mundo se guarda y vuelve a empezar en el mismo sitio, con los mods ya cambiados, sin pasar por el menú. Quien esté contigo recarga también.",
     reconectar_senha = "Antes se pide la contraseña del servidor.",
 }

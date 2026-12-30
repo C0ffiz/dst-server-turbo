@@ -42,7 +42,7 @@ Nur für den Admin sichtbar. Schaltet die Optimierungen im laufenden Spiel ein u
 [h1]Gut zu wissen[/h1]
 [list]
 [*]Öffnet sich auch mit [b]/panel[/b] im Chat oder über die Serverbefehle im Pausenmenü, für Spieler mit Controller.
-[*]Läuft auf dedizierten Servern unter Windows und Linux. „Ruckelfrei speichern“ braucht ein Programm, das nur neben dem Linux-Server des Autors läuft; auf anderen Servern erscheint es nicht.
+[*]Läuft unter Windows und Linux, auf dedizierten Servern und in den Welten, die du im Spiel hostest. „Ruckelfrei speichern“ braucht ein Programm, das nur neben dem Linux-Server des Autors läuft; auf anderen Servern erscheint es nicht.
 [*]Dieser Mod ändert bei niemandem das FPS-Limit.
 [*]In allen Sprachen des Spiels.
 [/list]
