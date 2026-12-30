@@ -29,6 +29,7 @@ Le numéro est affiché dans le coin inférieur de l'écran d'accueil (par exemp
 Pour le retirer, fermez tout et double-cliquez sur `uninstall_windows.bat`.
 
 - Windows ou l'antivirus peut se méfier du fichier `dbghelp.dll`, car il n'a pas de signature numérique. Téléchargez-le uniquement depuis les liens du tableau.
+- Si vous utilisez un autre programme qui place des fichiers `.dll` dans le dossier `bin64` du jeu, comme un débloqueur de FPS, le moteur n'active que la partie des scripts, pour éviter un conflit. Cela aide encore, mais moins.
 - Notre paquet n'envoie rien. Le paquet officiel de StarveJIT envoie des rapports quand le jeu plante, et ils peuvent contenir le journal et la discussion de la partie. Pour ne rien envoyer, ouvrez `bin64\StarveJIT\StarveJITReporter.exe` dans le dossier du jeu et cliquez sur **No**.
 
 <a name="linux"></a>

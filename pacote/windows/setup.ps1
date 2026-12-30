@@ -14,6 +14,12 @@ $texts = @{
 if (-not $Language) {
     $c = (Get-UICulture).Name
     $Language = if ($c -match '^zh-(TW|HK|MO|Hant)') { 'zht' } else { $c.Substring(0, 2) }
+    if ($Language -eq 'en' -or -not $texts.ContainsKey($Language)) {
+        # Many people keep Windows in English and Steam in their own language.
+        $s = (Get-ItemProperty 'HKCU:\Software\Valve\Steam' -ErrorAction SilentlyContinue).Language
+        $l = @{ brazilian = 'pt'; portuguese = 'pt'; spanish = 'es'; latam = 'es'; french = 'fr'; german = 'de'; italian = 'it'; polish = 'pl'; russian = 'ru'; koreana = 'ko'; schinese = 'zh'; tchinese = 'zht' }
+        if ($s -and $l[$s]) { $Language = $l[$s] }
+    }
 }
 $t = if ($texts.ContainsKey($Language)) { $texts[$Language] } else { $texts['en'] }
 
@@ -89,6 +95,7 @@ try {
                 if (Test-Path -LiteralPath "$b\$kept") { Move-Item -LiteralPath "$b\$kept" -Destination $target }
             }
             Remove-Item -LiteralPath "$b\$mark" -Force
+            foreach ($log in "$b\starvejit_dst.log", "$env:TEMP\starvejit_dst.log") { Remove-Item -LiteralPath $log -Force -ErrorAction SilentlyContinue }
         }
         else {
             if ((Test-Path -LiteralPath $target) -and -not $ours) { Copy-Item -LiteralPath $target -Destination "$b\$kept" -Force }
