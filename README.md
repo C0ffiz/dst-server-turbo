@@ -8,10 +8,13 @@ A server mod for *Don't Starve Together*: it makes the server lighter and gives 
 - **Optimizations**: skip repeated work, merge dropped items, save without freezing.
 - **For me**: on-screen meter, a warning when the server struggles, whether what you drop merges into piles, lag compensation and icon
   size. Saved on each player's PC.
+- **Graphics**: each player's own, only on their screen and only on this server. Four presets, or thirteen options one by one: shadows,
+  leaves, dark edges, bloom, distortion, rain, snow, pollen, fire and smoke, sea waves and small textures.
 - **Server**: load, time per tick, game speed, memory, ping, FPS and what is turned on.
 - **For everyone**: admin only. Turns the optimizations on and off live, on the surface and in the caves.
 
-It does not change anyone's FPS limit: that belongs to each player's PC and is out of a server mod's reach.
+It does not change anyone's FPS limit: that belongs to each player's PC and is out of a server mod's reach. The Graphics page can help
+whoever plays below that limit.
 
 ## What works where
 

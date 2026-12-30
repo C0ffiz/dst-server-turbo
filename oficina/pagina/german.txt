@@ -21,6 +21,14 @@ Jeder wählt selbst, gespeichert auf dem eigenen PC:
 [*][b]Symbolgröße[/b]: zum Verschieben das Symbol halten und ziehen.
 [/list]
 
+[h1]Grafik[/h1]
+Jeder Spieler wählt selbst, auf dem eigenen Bildschirm und nur auf diesem Server, für mehr FPS auf schwächeren PCs:
+[list]
+[*][b]Voreinstellungen[/b]: Normal, Leicht, Leistung oder Minimum, alles auf einmal.
+[*][b]Oder einzeln[/b]: Schatten, Schatten der Baumkronen, Blätter im Bild, fallende Blätter, dunkle Ränder, Leuchteffekt, Verzerrung, Regen, Schnee, Pollen, Feuer und Rauch, Meereswellen und kleine Texturen.
+[*]Deine FPS stehen gleich daneben, damit du siehst, was jede Wahl bringt.
+[/list]
+
 [h1]Server[/h1]
 Wie stark er gerade ausgelastet ist, der längste Takt, das Spieltempo, der Speicher, wer in deinem Teil der Welt ist und was eingeschaltet ist.
 

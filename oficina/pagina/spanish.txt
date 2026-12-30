@@ -21,6 +21,14 @@ Cada uno elige lo suyo, y se guarda en su propio PC:
 [*][b]Tamaño del icono[/b]: para mover el icono, mantenlo pulsado y arrastra.
 [/list]
 
+[h1]Gráficos[/h1]
+Cada jugador elige lo suyo, en su propia pantalla y solo en este servidor, para ganar FPS en un PC más modesto:
+[list]
+[*][b]Preajustes[/b]: Normal, Ligero, Rendimiento o Mínimo, todo de una vez.
+[*][b]O uno por uno[/b]: sombras, sombras del follaje, hojas en pantalla, hojas que caen, bordes oscuros, resplandor, distorsión, lluvia, nieve, polen, fuego y humo, olas del mar y texturas pequeñas.
+[*]Tus FPS aparecen ahí mismo, para ver qué aporta cada cambio.
+[/list]
+
 [h1]Servidor[/h1]
 Cuánto trabaja ahora mismo, el peor ciclo, la velocidad del juego, la memoria, quién está en tu parte del mundo y qué está activado.
 

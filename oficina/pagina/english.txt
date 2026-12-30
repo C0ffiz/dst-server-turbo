@@ -21,6 +21,14 @@ Everyone picks their own, saved on their own PC:
 [*][b]Icon size[/b]: to move the icon, hold and drag it.
 [/list]
 
+[h1]Graphics[/h1]
+Each player picks their own, on their own screen and only on this server, to gain FPS on a weaker PC:
+[list]
+[*][b]Presets[/b]: Normal, Light, Performance or Minimum, all at once.
+[*][b]Or one by one[/b]: shadows, canopy shadows, leaves on screen, falling leaves, dark edges, bloom, distortion, rain, snow, pollen, fire and smoke, sea waves and small textures.
+[*]Your FPS shows right there, so you see what each choice gives you.
+[/list]
+
 [h1]Server[/h1]
 How hard it is working right now, the worst tick, the game speed, memory, who is on your side of the world and what is turned on.
 

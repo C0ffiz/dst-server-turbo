@@ -94,6 +94,8 @@ function H.responder(muda)
     H.cliente.estado(json.encode(e))
 end
 
+-- a bancada não tem a classe da sombra, e o mod a procura ao carregar
+DynamicShadow = DynamicShadow ~= nil and DynamicShadow.SetSize ~= nil and DynamicShadow or { SetSize = function() end, Enable = function() end }
 ENGINE.is_client = true
 boot_game({ enabled = { ["otimizador-servidor"] = true } }) -- a bancada só abre o menu do jogo, que carrega mods de cliente: a cópia do teste se declara um
 json = require("json")

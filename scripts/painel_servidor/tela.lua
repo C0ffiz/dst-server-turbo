@@ -1,4 +1,4 @@
--- O menu: "Para mim", "Servidor" e, só para o administrador, "Para todos". A partida continua com ele aberto.
+-- O menu: "Para mim", "Gráficos", "Servidor" e, só para o administrador, "Para todos". A partida continua com ele aberto.
 local Screen = require("widgets/screen")
 local Widget = require("widgets/widget")
 local Image = require("widgets/image")
@@ -8,7 +8,8 @@ local HeaderTabs = require("widgets/redux/headertabs")
 local TEMPLATES = require("widgets/redux/templates")
 local T = require("painel_servidor/textos")
 
-local JANELA_W, JANELA_H = 620, 470
+local JANELA_W, JANELA_H = 680, 470
+local LARGA_W = 830                     -- na página dos gráficos, que tem duas colunas
 local LINHA_W, LINHA_H, PASSO = 590, 46, 50
 local TOPO = 98                         -- centro da primeira linha
 local COLUNA, LADO = 268, 160           -- na página do servidor: largura e centro das duas colunas
@@ -34,7 +35,6 @@ local Tela = Class(Screen, function(self, cliente)
     self.janela:SetBackgroundTint(.09, .07, .05, .92)
 
     self.dica = self.raiz:AddChild(Text(CHATFONT, 21, "", UICOLOURS.IVORY))
-    self.dica:SetRegionSize(LINHA_W - 20, 48)
     self.dica:SetPosition(0, -168)
     self.dica:EnableWordWrap(true)
     self.dica:SetHAlign(ANCHOR_MIDDLE)
@@ -44,6 +44,7 @@ local Tela = Class(Screen, function(self, cliente)
     self.fechar:SetPosition(0, -JANELA_H / 2 + 4)
 
     self:Montar("mim")
+    self.inst:DoPeriodicTask(1, function() self:Quadros() end)
 end)
 
 ------------------------------------------------------------------
@@ -76,14 +77,18 @@ local function escolher(giro, valor)
     end
 end
 
--- Uma opção: nome à esquerda, escolha à direita. opcoes = { { text, data }, ... }
-function Tela:Opcao(n, nome, dica, opcoes, valor, mudou)
+-- Uma linha: nome à esquerda, escolha à direita. m = medidas: largura, altura, da escolha e da letra
+local INTEIRA = { w = LINHA_W, h = LINHA_H, giro = 250, giro_h = 38, letra = 25 }
+local METADE = { w = 390, h = 32, giro = 160, giro_h = 30, letra = 22 }
+
+function Tela:Linha(x, y, m, nome, dica, opcoes, valor, mudou)
     local l = self.pagina:AddChild(Widget("opcao"))
-    l:SetPosition(0, TOPO - (n - 1) * PASSO)
-    l:AddChild(TEMPLATES.ListItemBackground(LINHA_W, LINHA_H))
-    l.nome = rotulo(l, nome, -LINHA_W / 2 + 170, 0, 310)
-    l.giro = l:AddChild(TEMPLATES.StandardSpinner(opcoes, 250, 38, CHATFONT, 25, mudou, UICOLOURS.GOLD_SELECTED))
-    l.giro:SetPosition(LINHA_W / 2 - 135, 0)
+    l:SetPosition(x, y)
+    l:AddChild(TEMPLATES.ListItemBackground(m.w, m.h))
+    local espaco = m.w - m.giro - 30
+    l.nome = rotulo(l, nome, -m.w / 2 + 15 + espaco / 2, 0, espaco, nil, nil, m.letra)
+    l.giro = l:AddChild(TEMPLATES.StandardSpinner(opcoes, m.giro, m.giro_h, CHATFONT, m.letra, mudou, UICOLOURS.GOLD_SELECTED))
+    l.giro:SetPosition(m.w / 2 - 10 - m.giro / 2, 0)
     escolher(l.giro, valor)
     l.focus_forward = l.giro
     l:SetOnGainFocus(function() self:Dica() end)
@@ -91,6 +96,11 @@ function Tela:Opcao(n, nome, dica, opcoes, valor, mudou)
     l.dica = dica
     self.linhas[#self.linhas + 1] = l
     return l
+end
+
+-- opcoes = { { text, data }, ... }
+function Tela:Opcao(n, ...)
+    return self:Linha(0, TOPO - (n - 1) * PASSO, INTEIRA, ...)
 end
 
 function Tela:Botao(n, texto, dica, fn)
@@ -117,6 +127,12 @@ end
 -- páginas
 ------------------------------------------------------------------
 
+-- o nome que o próprio jogo dá a uma opção, sem os dois-pontos
+local function nome_do_jogo(chave)
+    -- em francês há um espaço que não quebra a linha antes deles, e ele ocupa mais de um byte
+    return (STRINGS.UI.OPTIONS[chave]:gsub(": *$", ""):gsub("：$", ""):gsub("\194\160$", ""):gsub("\226\128\175$", ""):gsub(" +$", ""))
+end
+
 function Tela:Mim()
     local c = self.c
     self.nota = T.nota_mim
@@ -127,10 +143,81 @@ function Tela:Mim()
 
     -- a mesma opção do menu do jogo, com os nomes que o jogo dá
     local O = STRINGS.UI.OPTIONS
-    self:Opcao(4, (O.MOVEMENTPREDICTION:gsub("%s*:%s*$", ""):gsub("：$", "")), T.previsao_dica,
+    self:Opcao(4, nome_do_jogo("MOVEMENTPREDICTION"), T.previsao_dica,
         sim_nao(O.MOVEMENTPREDICTION_ENABLED, O.MOVEMENTPREDICTION_DISABLED), Profile:GetMovementPredictionEnabled() == true,
         function(v) c.compensar_atraso(v) end)
     self:Opcao(5, T.tamanho, T.tamanho_dica, lista(T.tamanho_opcoes, 1), o.tamanho, function(v) c.mudar("tamanho", v) end)
+end
+
+function Tela:Graficos()
+    local c, G = self.c, self.c.graficos
+    self.nota = T.nota_graficos
+    self.grade = { {}, {} } -- na primeira linha, o preset e o FPS; embaixo, as opções em duas colunas
+    local liga = sim_nao(T.ligado, T.desligado)
+    local quanto = {}
+    for i, v in ipairs(G.QUANTIAS) do quanto[i] = { text = v > 0 and T.quantias[i] or T.desligado, data = v } end
+
+    local function linha(coluna, n, ...)
+        local l = self:Linha((coluna * 2 - 3) * (METADE.w / 2 + 4), TOPO + 12 - (n - 1) * 33, METADE, ...)
+        self.grade[coluna][n] = l
+        return l
+    end
+    local function opcao(coluna, n, nome, texto, dica, opcoes)
+        local l = linha(coluna, n, texto, dica, opcoes, G.opcoes[nome], function(v)
+            c.mudar_grafico(nome, v)
+            self:Preset()
+        end)
+        l.grafico = nome
+        return l
+    end
+
+    self.presets = {}
+    for i, p in ipairs(G.PRESETS) do self.presets[i] = { text = T.presets[i], data = p.nome } end
+    self.preset = linha(1, 1, T.preset, T.preset_dica, self.presets, nil, function(nome)
+        if nome == nil then return end
+        c.escolher_preset(nome)
+        for _, l in ipairs(self.linhas) do
+            if l.grafico ~= nil then escolher(l.giro, G.opcoes[l.grafico]) end
+        end
+        self:Preset()
+    end)
+    self.preset.nome:SetColour(unpack(UICOLOURS.GOLD_SELECTED))
+
+    local dicas = STRINGS.UI.OPTIONS.TOOLTIPS
+    local sombras = opcao(1, 2, "sombras", T.sombras, G.tem_sombras() and T.sombras_dica or T.indisponivel, liga)
+    if not G.tem_sombras() then sombras.giro:Disable() end
+    opcao(1, 3, "copas", nome_do_jogo("DYNAMIC_TREE_SHADOWS"), dicas.DYNAMIC_TREE_SHADOWS, liga)
+    opcao(1, 4, "copas_tela", T.copas_tela, T.copas_tela_dica, liga)
+    opcao(1, 5, "folhas", T.folhas, T.folhas_dica, liga)
+    opcao(1, 6, "bordas", T.bordas, T.bordas_dica, liga)
+    opcao(1, 7, "brilho", nome_do_jogo("BLOOM"), dicas.BLOOM, liga)
+    opcao(1, 8, "distorcao", nome_do_jogo("DISTORTION"), dicas.DISTORTION, liga)
+    opcao(2, 2, "chuva", T.chuva, T.chuva_dica, quanto)
+    opcao(2, 3, "neve", T.neve, T.neve_dica, quanto)
+    opcao(2, 4, "polen", T.polen, T.polen_dica, quanto)
+    opcao(2, 5, "particulas", T.particulas, T.particulas_dica, quanto)
+    opcao(2, 6, "ondas", T.ondas, T.ondas_dica, quanto)
+    linha(2, 7, nome_do_jogo("SMALLTEXTURES"), T.texturas_dica, liga, G.texturas_pequenas(), function(v) G.texturas_pequenas(v) end)
+
+    -- para ver o efeito de cada escolha na hora
+    self.quadros = rotulo(self.pagina, "", METADE.w / 2 + 4, TOPO + 12, METADE.w - 30, nil, UICOLOURS.IVORY, 23)
+    self:Quadros()
+    self:Preset()
+end
+
+-- "Do meu jeito" só aparece na lista enquanto as escolhas não são as de nenhum preset
+function Tela:Preset()
+    local atual = self.c.graficos.preset()
+    local lista = atual ~= nil and self.presets or { { text = T.preset_meu }, unpack(self.presets) }
+    local giro = self.preset.giro
+    giro:SetOptions(lista)
+    giro:SetSelectedIndex(1)
+    if atual ~= nil then escolher(giro, atual) end
+end
+
+function Tela:Quadros()
+    if self.quadros == nil then return end
+    self.quadros:SetString(T.fps .. ": " .. (self.c.fps ~= nil and T.numero(self.c.fps) or "-"))
 end
 
 local function barra(pai, cor)
@@ -193,11 +280,11 @@ function Tela:Todos()
     self:Botao(4.3, T.salvar_agora, T.salvar_agora_dica, function() c.salvar_agora() end)
 end
 
-local PAGINAS = { mim = "Mim", servidor = "Servidor", todos = "Todos" }
+local PAGINAS = { mim = "Mim", graficos = "Graficos", servidor = "Servidor", todos = "Todos" }
 
 function Tela:Montar(qual)
-    local abas = { "mim", "servidor", self.c.srv.admin and "todos" or nil }
-    if qual == "todos" and #abas < 3 then qual = "mim" end
+    local abas = { "mim", "graficos", "servidor", self.c.srv.admin and "todos" or nil }
+    if qual == "todos" and #abas < 4 then qual = "mim" end
     if self.abas == nil or #self.nomes ~= #abas then
         if self.abas ~= nil then self.abas:Kill() end
         local itens = {}
@@ -211,7 +298,10 @@ function Tela:Montar(qual)
 
     if self.pagina ~= nil then self.pagina:Kill() end
     self.atual, self.linhas, self.nota = qual, {}, nil
-    self.numeros, self.barra, self.juntar = nil, nil, nil
+    self.numeros, self.barra, self.juntar, self.grade, self.preset, self.quadros = nil, nil, nil, nil, nil, nil
+    local largura = qual == "graficos" and LARGA_W or JANELA_W
+    self.janela:SetSize(largura, JANELA_H)
+    self.dica:SetRegionSize(largura - 70, 48)
     self.pagina = self.raiz:AddChild(Widget("pagina"))
     self[PAGINAS[qual]](self)
     self:Dica()
@@ -225,6 +315,19 @@ function Tela:Montar(qual)
         w:SetFocusChangeDir(MOVE_UP, ordem[i - 1])
         w:SetFocusChangeDir(MOVE_DOWN, ordem[i + 1])
     end
+    if self.grade ~= nil then -- duas colunas embaixo do preset
+        local e, d = unpack(self.grade)
+        d[1] = e[1]
+        for i, coluna in ipairs(self.grade) do
+            local outra = self.grade[3 - i]
+            for n = i, #coluna do
+                coluna[n]:SetFocusChangeDir(MOVE_UP, coluna[n - 1] or self.abas)
+                coluna[n]:SetFocusChangeDir(MOVE_DOWN, coluna[n + 1] or self.fechar)
+                coluna[n]:SetFocusChangeDir(i == 1 and MOVE_RIGHT or MOVE_LEFT, outra[math.clamp(n, 2, #outra)])
+            end
+        end
+        self.fechar:SetFocusChangeDir(MOVE_UP, e[#e])
+    end
     self.default_focus = self.linhas[1] or self.abas
 end
 
@@ -234,7 +337,7 @@ end
 
 function Tela:Atualizar()
     local srv = self.c.srv
-    if (srv.admin and 3 or 2) ~= #self.nomes then return self:Montar(self.atual) end
+    if (srv.admin and 4 or 3) ~= #self.nomes then return self:Montar(self.atual) end
     local op = srv.opcoes
     if self.atual == "mim" then
         -- depende da opção para todos: sem ela, mostra Desligado e guarda a escolha do jogador para quando voltar

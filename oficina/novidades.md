@@ -2,6 +2,12 @@
 
 Uma parte por versão, com a mais nova em cima. O texto da versão vai para a aba de notas da Oficina.
 
+## 1.2.0
+
+New Graphics page in the menu, for each player and only on their own screen: four presets, or shadows, leaves, dark edges, bloom, distortion, rain, snow, pollen, fire and smoke, sea waves and textures one by one, with your FPS in sight. Leaving the server puts everything back, except small textures, which is the game's own option.
+
+Página nova de Gráficos no menu, para cada jogador e só na tela dele: quatro presets, ou sombras, folhas, bordas escuras, brilho, distorção, chuva, neve, pólen, fogo e fumaça, ondas e texturas uma por uma, com o seu FPS à vista. Ao sair do servidor tudo volta, menos as texturas pequenas, que são a opção do próprio jogo.
+
 ## 1.1.0
 
 All 11 languages of the game, plus two options for server owners: what starts on.

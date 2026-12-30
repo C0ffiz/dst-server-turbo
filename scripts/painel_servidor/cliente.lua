@@ -2,6 +2,7 @@
 -- também nas cavernas, que são outro programa.
 local json = require("json")
 local T = require("painel_servidor/textos")
+local graficos = require("painel_servidor/graficos")
 
 local NOME = "painel_servidor"
 local PADRAO = { medidor = 1, avisar = false, juntar = true, tamanho = 2 } -- x e y só existem depois que ele arrasta o ícone
@@ -9,13 +10,14 @@ local SEGUIDAS = 3              -- medidas ruins seguidas para avisar
 local DESCANSO = 120            -- segundos entre um aviso e outro
 local TRAVA = 700               -- ms parado que merece aviso
 
-local C = { textos = T, versao = "?", opcoes = {}, srv = nil, m = nil, icone = nil, tela = nil, fps = nil }
+local C = { textos = T, graficos = graficos, versao = "?", opcoes = {}, srv = nil, m = nil, icone = nil, tela = nil, fps = nil }
 
 ------------------------------------------------------------------
 -- opções do jogador
 ------------------------------------------------------------------
 
 for nome, valor in pairs(PADRAO) do C.opcoes[nome] = valor end
+C.opcoes.graficos = graficos.opcoes
 
 TheSim:GetPersistentString(NOME, function(ok, texto)
     if not ok or type(texto) ~= "string" or texto == "" then return end
@@ -26,6 +28,7 @@ TheSim:GetPersistentString(NOME, function(ok, texto)
     end
     C.opcoes.medidor, C.opcoes.tamanho = math.clamp(C.opcoes.medidor, 0, 2), math.clamp(C.opcoes.tamanho, 1, 3)
     if type(salvas.x) == "number" and type(salvas.y) == "number" then C.opcoes.x, C.opcoes.y = salvas.x, salvas.y end
+    graficos.ler(salvas.graficos)
 end)
 
 function C.guardar()
@@ -38,6 +41,16 @@ function C.mudar(nome, valor)
     C.guardar()
     if nome ~= "tamanho" then C.falar() end
     C.redesenhar()
+end
+
+function C.mudar_grafico(nome, valor)
+    graficos.mudar(nome, valor)
+    C.guardar()
+end
+
+function C.escolher_preset(nome)
+    graficos.escolher_preset(nome)
+    C.guardar()
 end
 
 -- a mesma opção do menu do jogo
@@ -90,13 +103,16 @@ function C.entrar(controles)
     controles.inst:DoTaskInTime(1, chamar) -- nos primeiros instantes o jogo ainda não manda pedidos
 end
 
--- Resposta do servidor. Só agora o ícone aparece: o dono pode ter desligado o menu.
+-- Resposta do servidor. Só agora o ícone aparece e os gráficos escolhidos valem: o dono pode ter desligado o menu.
 function C.estado(texto)
     local certo, srv = pcall(json.decode, texto)
     local controles = C.controles
     if not certo or type(srv) ~= "table" or controles == nil or not controles.inst:IsValid() then return end
     C.srv = srv
-    if C.icone == nil then C.icone = controles.bottomright_root:AddChild(require("painel_servidor/icone")(C)) end
+    if C.icone == nil then
+        C.icone = controles.bottomright_root:AddChild(require("painel_servidor/icone")(C))
+        graficos.entrar(controles)
+    end
     C.redesenhar()
     if C.tela ~= nil then C.tela:Atualizar() end
 end

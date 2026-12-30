@@ -21,6 +21,14 @@ Cada um escolhe o seu, e fica guardado no próprio PC:
 [*][b]Tamanho do ícone[/b]: para mudar o ícone de lugar, segure e arraste.
 [/list]
 
+[h1]Gráficos[/h1]
+Cada jogador escolhe o seu, na própria tela e só neste servidor, para ganhar FPS num PC mais fraco:
+[list]
+[*][b]Presets[/b]: Normal, Leve, Desempenho ou Mínimo, tudo de uma vez.
+[*][b]Ou um por um[/b]: sombras, sombras de folhagem, folhas na tela, folhas caindo, bordas escuras, brilho, distorção, chuva, neve, pólen, fogo e fumaça, ondas do mar e texturas pequenas.
+[*]O seu FPS aparece ali mesmo, para ver o que cada escolha rende.
+[/list]
+
 [h1]Servidor[/h1]
 Quanto ele está trabalhando agora, o pior ciclo, a velocidade do jogo, a memória, quem está na sua parte do mundo e o que está ligado.
 

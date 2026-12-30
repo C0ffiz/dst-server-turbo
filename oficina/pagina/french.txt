@@ -21,6 +21,14 @@ Chacun fait ses choix, enregistrés sur son propre PC :
 [*][b]Taille de l'icône[/b] : pour déplacer l'icône, maintenez-la et faites-la glisser.
 [/list]
 
+[h1]Graphismes[/h1]
+Chaque joueur fait son choix, sur son propre écran et seulement sur ce serveur, pour gagner des FPS sur un PC modeste :
+[list]
+[*][b]Préréglages[/b] : Normal, Léger, Performance ou Minimum, d'un seul coup.
+[*][b]Ou un par un[/b] : ombres, ombres de la végétation, feuilles à l'écran, chute des feuilles, bords sombres, flou lumineux, distorsion, pluie, neige, pollen, feu et fumée, vagues et petites textures.
+[*]Vos FPS s'affichent au même endroit, pour voir ce que chaque choix apporte.
+[/list]
+
 [h1]Serveur[/h1]
 Sa charge actuelle, le pire cycle, la vitesse du jeu, la mémoire, qui se trouve de votre côté du monde et ce qui est activé.
 
