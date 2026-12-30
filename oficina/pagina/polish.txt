@@ -1,0 +1,36 @@
+Optymalizator serwera
+
+[b]Odciąża serwer i pokazuje każdemu, jak sobie radzi.[/b] Wskazówka ikony przechodzi od zieleni do czerwieni wraz z obciążeniem, a kliknięcie otwiera menu bez wychodzenia z gry.
+
+Mod serwerowy: instaluje go tylko serwer. Gracze dostają wszystko automatycznie po wejściu.
+
+[h1]Co optymalizuje[/h1]
+[list]
+[*][b]Zbędne obliczenia[/b]: to, co gra niepotrzebnie powtarza 30 razy na sekundę, działa rzadziej, z tym samym wynikiem. Na początku włączone.
+[*][b]Łączenie leżących przedmiotów[/b]: takie same przedmioty, które spadną blisko siebie, tworzą jeden stos. Na początku wyłączone, bo trochę zmienia grę.
+[/list]
+To, co jest włączone na początku, wybierzesz w opcjach moda. Administrator może zmienić oba ustawienia w trakcie gry z menu.
+
+[h1]Dla mnie[/h1]
+Każdy wybiera po swojemu, a wybór zapisuje się na jego komputerze:
+[list]
+[*][b]Miernik na ekranie[/b]: obciążenie serwera i twój ping, w jednej linii albo w pełnej wersji, z FPS.
+[*][b]Ostrzegaj, gdy serwer nie wyrabia[/b]: wiadomość na czacie widoczna tylko dla ciebie.
+[*][b]Łącz to, co upuszczam[/b]: upuszczone rzeczy trafiają na taki sam stos albo leżą osobno.
+[*][b]Kompensacja lagów[/b]: ta sama opcja co w ustawieniach gry.
+[*][b]Rozmiar ikony[/b]: aby przenieść ikonę, przytrzymaj ją i przeciągnij.
+[/list]
+
+[h1]Serwer[/h1]
+Jak bardzo jest teraz obciążony, najgorszy cykl, szybkość gry, pamięć, kto jest w twojej części świata i co jest włączone.
+
+[h1]Dla wszystkich[/h1]
+Widzi to tylko administrator. Włącza i wyłącza optymalizacje w trakcie gry, na powierzchni i w jaskiniach, oraz zapisuje świat.
+
+[h1]Warto wiedzieć[/h1]
+[list]
+[*]Otwiera się też przez [b]/panel[/b] na czacie albo z poleceń serwera w menu pauzy, dla grających na padzie.
+[*]Obciążenie serwera i „zapis bez zacięć” wymagają programu działającego obok serwera autora. Na innych serwerach te części są oznaczone jako niedostępne.
+[*]Ten mod nie zmienia nikomu limitu FPS.
+[*]We wszystkich językach gry.
+[/list]

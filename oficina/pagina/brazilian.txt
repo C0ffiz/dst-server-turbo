@@ -1,0 +1,36 @@
+Otimizador do Servidor
+
+[b]Deixa o servidor mais leve e mostra, na tela de cada um, como ele está.[/b] O ponteiro do ícone vai do verde ao vermelho conforme a carga, e o clique abre o menu, sem sair da partida.
+
+Mod de servidor: só o servidor instala. Quem entra recebe tudo sozinho.
+
+[h1]O que ele otimiza[/h1]
+[list]
+[*][b]Contas repetidas[/b]: o que o jogo refaz 30 vezes por segundo sem precisar passa a rodar menos vezes, com o mesmo resultado. Começa ligado.
+[*][b]Juntar itens do chão[/b]: itens iguais que caem perto viram uma pilha só. Começa desligado, porque muda um pouco o jogo.
+[/list]
+Escolha o que começa ligado nas opções do mod. O administrador pode mudar os dois na hora, pelo menu.
+
+[h1]Para mim[/h1]
+Cada um escolhe o seu, e fica guardado no próprio PC:
+[list]
+[*][b]Medidor na tela[/b]: a carga do servidor e o seu ping, em uma linha ou completo, com o FPS.
+[*][b]Avisar se o servidor pesar[/b]: uma mensagem no chat, só para você.
+[*][b]Juntar o que eu largo[/b]: o que você larga entra numa pilha igual, ou fica solto.
+[*][b]Compensar atraso[/b]: a mesma opção do menu do jogo.
+[*][b]Tamanho do ícone[/b]: para mudar o ícone de lugar, segure e arraste.
+[/list]
+
+[h1]Servidor[/h1]
+Quanto ele está trabalhando agora, o pior ciclo, a velocidade do jogo, a memória, quem está na sua parte do mundo e o que está ligado.
+
+[h1]Para todos[/h1]
+Só o administrador vê. Liga e desliga as otimizações na hora, na superfície e nas cavernas, e salva o mundo.
+
+[h1]Bom saber[/h1]
+[list]
+[*]Também abre com [b]/painel[/b] no chat, ou pelos comandos do servidor no menu de pausa, para quem joga com controle.
+[*]A carga do servidor e o "salvar sem travar" dependem de um programa que roda junto com o servidor do autor. Nos outros, essas partes aparecem como indisponíveis.
+[*]Este mod não muda o limite de FPS de ninguém.
+[*]Em todos os idiomas do jogo.
+[/list]

@@ -1,0 +1,3 @@
+# Instala o módulo na versão de teste e liga: vanilla770 = jogo original; motor770 = com o StarveJIT adaptado. Uso: subir "nomes" [seis]
+instalar_mod() { local N=/tmp/novo/otimizador-servidor/servidor M=$B/v770015/mods/otimizador-servidor; rm -rf $M; cp -r /tmp/novo/otimizador-servidor $M; echo "${1:-return {\}}" > /dev/null; mkdir -p $B/v770015/data/otimizador; rm -f $B/v770015/data/otimizador/ligadas.lua; echo "${1:-return {\}}" > $B/v770015/data/otimizador/ligadas.lua; chown -R dstteste: $M; cp $N/nativo.so $B/sj70/; chmod a+rx $B/sj70/nativo.so; }
+no_ar() { for n in "$@"; do for i in $(seq 50); do lua $n 'print("NOAR",TheWorld.state.cycles)'; sleep 1; grep -a -q '\]: NOAR' $(reg $n) 2>/dev/null && break; done; done; }

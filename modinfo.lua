@@ -1,0 +1,66 @@
+-- nome, descrição, opção 1 e dica, opção 2 e dica, ligado, desligado
+local TEXTO = {
+    en = { "Server Optimizer",
+        "Makes the server lighter and puts a meter on the screen, with a menu for each player. Only the server installs it: players get everything automatically when they join.\n\nFor me: server and ping meter, a warning when it is struggling, whether what you drop merges into piles, and lag compensation.\nServer: how hard it is working right now.\nFor everyone: only the admin sees it; turns the optimizations on and off live.\n\nHold the icon and drag it to move it. It also opens with /panel in the chat.",
+        "Skip repeated work", "Work the game needlessly repeats 30 times per second runs less often, with the same result", "Merge dropped items", "Matching items that fall close together become a single pile", "On", "Off" },
+    pt = { "Otimizador do Servidor",
+        "Deixa o servidor mais leve e põe um medidor na tela, com um menu para cada jogador. Só o servidor instala: quem entra recebe tudo sozinho.\n\nPara mim: medidor do servidor e do ping, aviso quando ele pesar, juntar ou não o que você larga no chão, e a compensação de atraso.\nServidor: quanto ele está trabalhando agora.\nPara todos: só o administrador vê; liga e desliga as otimizações na hora.\n\nSegure o ícone e arraste para mudar de lugar. Também abre com /painel no chat.",
+        "Cortar contas repetidas", "Contas que o jogo repete 30 vezes por segundo sem precisar rodam menos vezes, com o mesmo resultado", "Juntar itens do chão", "Itens iguais que caem perto viram uma pilha só", "Ligado", "Desligado" },
+    es = { "Optimizador del servidor",
+        "Aligera el servidor y pone un medidor en pantalla, con un menú para cada jugador. Solo lo instala el servidor: quien entra lo recibe todo automáticamente.\n\nPara mí: medidor del servidor y del ping, aviso cuando va cargado, juntar o no lo que sueltas y la compensación de retardo.\nServidor: cuánto trabaja ahora mismo.\nPara todos: solo lo ve el administrador; activa y desactiva las optimizaciones al momento.\n\nMantén pulsado el icono y arrástralo para moverlo. También se abre con /panel en el chat.",
+        "Menos cálculos repetidos", "Lo que el juego repite 30 veces por segundo sin necesidad se hace menos veces, con el mismo resultado", "Juntar objetos del suelo", "Los objetos iguales que caen cerca forman una sola pila", "Activado", "Desactivado" },
+    fr = { "Optimiseur de serveur",
+        "Allège le serveur et affiche un indicateur à l'écran, avec un menu pour chaque joueur. Seul le serveur l'installe : les joueurs reçoivent tout automatiquement en se connectant.\n\nPour moi : charge du serveur et ping, avertissement quand il peine, regrouper ou non ce que vous lâchez, et compensation de décalage.\nServeur : sa charge en ce moment.\nPour tous : visible par l'admin seulement ; active et désactive les optimisations en direct.\n\nMaintenez l'icône et faites-la glisser pour la déplacer. S'ouvre aussi avec /panel dans le chat.",
+        "Moins de calculs répétés", "Ce que le jeu répète 30 fois par seconde sans raison est fait moins souvent, avec le même résultat", "Regrouper les objets au sol", "Les objets identiques tombés côte à côte forment une seule pile", "Activé", "Désactivé" },
+    de = { "Server-Optimierer",
+        "Entlastet den Server und zeigt eine Anzeige im Spiel, mit einem Menü für jeden Spieler. Nur der Server installiert es: Wer beitritt, bekommt alles automatisch.\n\nFür mich: Serverlast und Ping, Warnung bei hoher Last, ob Abgelegtes gestapelt wird, und Verzögerungskompensierung.\nServer: wie stark er gerade ausgelastet ist.\nFür alle: nur für den Admin sichtbar; schaltet die Optimierungen im laufenden Spiel ein und aus.\n\nSymbol halten und ziehen, um es zu verschieben. Öffnet sich auch mit /panel im Chat.",
+        "Weniger Doppelarbeit", "Was das Spiel unnötig 30-mal pro Sekunde wiederholt, läuft seltener, mit demselben Ergebnis", "Gegenstände am Boden stapeln", "Gleiche Gegenstände, die nah beieinander landen, werden ein Stapel", "An", "Aus" },
+    it = { "Ottimizzatore del server",
+        "Alleggerisce il server e mostra un indicatore a schermo, con un menu per ogni giocatore. Lo installa solo il server: chi entra riceve tutto in automatico.\n\nPer me: carico del server e ping, avviso quando fatica, unire o no ciò che lasci cadere e compensazione del ritardo.\nServer: quanto sta lavorando adesso.\nPer tutti: lo vede solo l'amministratore; attiva e disattiva le ottimizzazioni all'istante.\n\nTieni premuta l'icona e trascinala per spostarla. Si apre anche con /panel in chat.",
+        "Meno calcoli ripetuti", "Ciò che il gioco ripete 30 volte al secondo senza motivo viene fatto meno spesso, con lo stesso risultato", "Unisci oggetti a terra", "Gli oggetti uguali che cadono vicini diventano una sola pila", "Attivo", "Disattivo" },
+    pl = { "Optymalizator serwera",
+        "Odciąża serwer i pokazuje miernik na ekranie, z menu dla każdego gracza. Instaluje go tylko serwer: gracze dostają wszystko automatycznie po wejściu.\n\nDla mnie: obciążenie serwera i ping, ostrzeżenie, gdy nie wyrabia, łączenie upuszczonych rzeczy oraz kompensacja lagów.\nSerwer: jak bardzo jest teraz obciążony.\nDla wszystkich: widzi to tylko administrator; włącza i wyłącza optymalizacje w trakcie gry.\n\nPrzytrzymaj ikonę i przeciągnij, aby ją przenieść. Otwiera się też przez /panel na czacie.",
+        "Mniej zbędnych obliczeń", "To, co gra niepotrzebnie powtarza 30 razy na sekundę, działa rzadziej, z tym samym wynikiem", "Łącz leżące przedmioty", "Takie same przedmioty, które spadną blisko siebie, tworzą jeden stos", "Wł.", "Wył." },
+    ru = { "Оптимизатор сервера",
+        "Разгружает сервер и выводит индикатор на экран, с меню для каждого игрока. Устанавливает только сервер: игроки получают всё автоматически при входе.\n\nДля меня: нагрузка сервера и пинг, предупреждение о перегрузке, складывать ли то, что вы бросаете, и компенсация лагов.\nСервер: насколько он загружен сейчас.\nДля всех: видит только админ; включает и выключает оптимизации на ходу.\n\nУдерживайте значок и тяните, чтобы переместить. Открывается и командой /panel в чате.",
+        "Меньше повторных вычислений", "То, что игра без нужды повторяет 30 раз в секунду, выполняется реже, а результат тот же", "Складывать предметы на земле", "Одинаковые предметы, упавшие рядом, становятся одной стопкой", "Вкл.", "Выкл." },
+    ko = { "서버 최적화",
+        "서버를 가볍게 하고 화면에 표시기를 보여 주며, 플레이어마다 메뉴가 있습니다. 서버만 설치하면 됩니다. 접속하는 사람은 모두 자동으로 받습니다.\n\n나에게만: 서버 부하와 핑, 과부하 알림, 버린 것 합치기 여부, 지연 보상.\n서버: 지금 얼마나 바쁜지.\n모두에게: 관리자만 볼 수 있으며, 최적화를 바로 켜고 끕니다.\n\n아이콘을 누른 채 끌면 옮길 수 있습니다. 채팅에서 /panel로도 열립니다.",
+        "반복 작업 줄이기", "게임이 불필요하게 초당 30번 반복하는 작업을 덜 실행합니다. 결과는 같습니다", "떨어진 아이템 합치기", "가까이 떨어진 같은 아이템이 한 더미가 됩니다", "켜짐", "꺼짐" },
+    zh = { "服务器优化器",
+        "减轻服务器负担，并在屏幕上显示指示器，每位玩家都有自己的菜单。只需服务器安装：玩家进入时会自动获得全部内容。\n\n仅自己：服务器负载和延迟、过载提醒、是否合并你丢下的物品，以及延迟补偿。\n服务器：当前的繁忙程度。\n所有人：仅管理员可见；可随时开关各项优化。\n\n按住图标并拖动可移动位置。也可在聊天中输入 /panel 打开。",
+        "减少重复计算", "游戏每秒不必要地重复 30 次的计算会减少执行次数，结果不变", "合并掉落物品", "掉落在一起的相同物品会合成一堆", "开启", "关闭" },
+    zht = { "伺服器最佳化",
+        "減輕伺服器負擔，並在螢幕上顯示指示器，每位玩家都有自己的選單。只需伺服器安裝：玩家進入時會自動獲得全部內容。\n\n僅自己：伺服器負載和延遲、過載提醒、是否合併你丟下的物品，以及延遲補償。\n伺服器：目前的繁忙程度。\n所有人：僅管理員可見；可隨時開關各項最佳化。\n\n按住圖示並拖曳可移動位置。也可在聊天中輸入 /panel 開啟。",
+        "減少重複計算", "遊戲每秒不必要地重複 30 次的計算會減少執行次數，結果不變", "合併掉落物品", "掉落在一起的相同物品會合成一堆", "開啟", "關閉" },
+}
+local APELIDOS = { br = "pt", mex = "es", zhr = "zh", cn = "zh", chs = "zh", tw = "zht", cht = "zht" }
+local L = locale ~= nil and (TEXTO[locale] or TEXTO[APELIDOS[locale]]) or TEXTO.en
+
+name = L[1]
+description = L[2]
+author = "C0FFiz"
+version = "1.1.0"
+
+api_version = 10
+dst_compatible = true
+
+-- Mod de servidor. Pela Oficina, o jogo entrega a tela a quem entra, como em qualquer mod de servidor com tela.
+client_only_mod = false
+all_clients_require_mod = true
+
+-- Fora da Oficina o jogo não tem de onde baixar e barraria todo mundo. Nesta pasta só a parte do servidor trabalha.
+if folder_name == "otimizador-servidor" then
+    all_clients_require_mod = false
+end
+
+icon_atlas = "modicon.xml"
+icon = "modicon.tex"
+server_filter_tags = {}
+
+-- O que começa ligado. No servidor do autor quem decide é o painel do site (data/otimizador/ligadas.lua).
+local LIGA = { { description = L[7], data = true }, { description = L[8], data = false } }
+configuration_options = {
+    { name = "LEVE", label = L[3], hover = L[4], options = LIGA, default = true },
+    { name = "JUNTAR", label = L[5], hover = L[6], options = LIGA, default = false },
+}

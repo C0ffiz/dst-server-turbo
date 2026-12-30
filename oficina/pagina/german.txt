@@ -1,0 +1,36 @@
+Server-Optimierer
+
+[b]Entlastet den Server und zeigt allen, wie es ihm geht.[/b] Der Zeiger des Symbols wandert je nach Last von Grün nach Rot, und ein Klick öffnet das Menü, ohne das Spiel zu verlassen.
+
+Server-Mod: Nur der Server installiert ihn. Wer beitritt, bekommt alles automatisch.
+
+[h1]Was er optimiert[/h1]
+[list]
+[*][b]Doppelarbeit[/b]: was das Spiel unnötig 30-mal pro Sekunde wiederholt, läuft seltener, mit demselben Ergebnis. Anfangs an.
+[*][b]Gegenstände am Boden stapeln[/b]: gleiche Gegenstände, die nah beieinander landen, werden ein Stapel. Anfangs aus, weil es das Spiel etwas verändert.
+[/list]
+Was anfangs an ist, bestimmst du in den Mod-Optionen. Der Admin kann beides im laufenden Spiel über das Menü umschalten.
+
+[h1]Für mich[/h1]
+Jeder wählt selbst, gespeichert auf dem eigenen PC:
+[list]
+[*][b]Anzeige im Spiel[/b]: Serverlast und dein Ping, einzeilig oder vollständig mit deinen FPS.
+[*][b]Bei hoher Serverlast warnen[/b]: eine Chatnachricht nur für dich.
+[*][b]Abgelegtes stapeln[/b]: was du ablegst, kommt auf einen gleichen Stapel oder bleibt einzeln liegen.
+[*][b]Verzögerungskompensierung[/b]: dieselbe Option wie in den Spieleinstellungen.
+[*][b]Symbolgröße[/b]: zum Verschieben das Symbol halten und ziehen.
+[/list]
+
+[h1]Server[/h1]
+Wie stark er gerade ausgelastet ist, der längste Takt, das Spieltempo, der Speicher, wer in deinem Teil der Welt ist und was eingeschaltet ist.
+
+[h1]Für alle[/h1]
+Nur für den Admin sichtbar. Schaltet die Optimierungen im laufenden Spiel ein und aus, an der Oberfläche und in den Höhlen, und speichert die Welt.
+
+[h1]Gut zu wissen[/h1]
+[list]
+[*]Öffnet sich auch mit [b]/panel[/b] im Chat oder über die Serverbefehle im Pausenmenü, für Spieler mit Controller.
+[*]Die Serverlast und „ruckelfrei speichern“ brauchen ein Programm, das neben dem Server des Autors läuft. Auf anderen Servern werden diese Teile als nicht verfügbar angezeigt.
+[*]Dieser Mod ändert bei niemandem das FPS-Limit.
+[*]In allen Sprachen des Spiels.
+[/list]

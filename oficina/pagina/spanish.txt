@@ -1,0 +1,36 @@
+Optimizador del servidor
+
+[b]Aligera el servidor y muestra a cada jugador cómo va.[/b] La aguja del icono pasa del verde al rojo según la carga, y un clic abre el menú sin salir de la partida.
+
+Mod de servidor: solo lo instala el servidor. Quien entra lo recibe todo automáticamente.
+
+[h1]Qué optimiza[/h1]
+[list]
+[*][b]Cálculos repetidos[/b]: lo que el juego rehace 30 veces por segundo sin necesidad se hace menos veces, con el mismo resultado. Empieza activado.
+[*][b]Juntar objetos del suelo[/b]: los objetos iguales que caen cerca forman una sola pila. Empieza desactivado, porque cambia un poco el juego.
+[/list]
+Elige qué empieza activado en las opciones del mod. El administrador puede cambiar ambos al momento desde el menú.
+
+[h1]Para mí[/h1]
+Cada uno elige lo suyo, y se guarda en su propio PC:
+[list]
+[*][b]Medidor en pantalla[/b]: la carga del servidor y tu ping, en una línea o completo, con tus FPS.
+[*][b]Avisar si el servidor va cargado[/b]: un mensaje de chat que solo ves tú.
+[*][b]Juntar lo que suelto[/b]: lo que sueltas va a una pila igual, o queda suelto.
+[*][b]Compensación de retardo[/b]: la misma opción del menú del juego.
+[*][b]Tamaño del icono[/b]: para mover el icono, mantenlo pulsado y arrastra.
+[/list]
+
+[h1]Servidor[/h1]
+Cuánto trabaja ahora mismo, el peor ciclo, la velocidad del juego, la memoria, quién está en tu parte del mundo y qué está activado.
+
+[h1]Para todos[/h1]
+Solo lo ve el administrador. Activa y desactiva las optimizaciones al momento, en la superficie y en las cuevas, y guarda el mundo.
+
+[h1]Conviene saber[/h1]
+[list]
+[*]También se abre con [b]/panel[/b] en el chat, o desde los comandos del servidor en el menú de pausa, para quien juega con mando.
+[*]La carga del servidor y "guardar sin parones" necesitan un programa que funciona junto al servidor del autor. En los demás, esas partes aparecen como no disponibles.
+[*]Este mod no cambia el límite de FPS de nadie.
+[*]En todos los idiomas del juego.
+[/list]

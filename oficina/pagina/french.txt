@@ -1,0 +1,36 @@
+Optimiseur de serveur
+
+[b]Allège le serveur et montre à chacun comment il se porte.[/b] L'aiguille de l'icône passe du vert au rouge selon la charge, et un clic ouvre le menu sans quitter la partie.
+
+Mod serveur : seul le serveur l'installe. Les joueurs reçoivent tout automatiquement en se connectant.
+
+[h1]Ce qu'il optimise[/h1]
+[list]
+[*][b]Calculs répétés[/b] : ce que le jeu refait 30 fois par seconde sans raison est fait moins souvent, avec le même résultat. Activé au départ.
+[*][b]Regrouper les objets au sol[/b] : les objets identiques tombés côte à côte forment une seule pile. Désactivé au départ, car cela change un peu le jeu.
+[/list]
+Choisissez ce qui est activé au départ dans les options du mod. L'admin peut changer les deux en direct depuis le menu.
+
+[h1]Pour moi[/h1]
+Chacun fait ses choix, enregistrés sur son propre PC :
+[list]
+[*][b]Indicateur à l'écran[/b] : la charge du serveur et votre ping, sur une ligne ou en complet, avec vos FPS.
+[*][b]M'avertir si le serveur peine[/b] : un message de chat visible par vous seul.
+[*][b]Regrouper ce que je lâche[/b] : ce que vous lâchez rejoint une pile identique, ou reste à part.
+[*][b]Compensation de décalage[/b] : la même option que dans les réglages du jeu.
+[*][b]Taille de l'icône[/b] : pour déplacer l'icône, maintenez-la et faites-la glisser.
+[/list]
+
+[h1]Serveur[/h1]
+Sa charge actuelle, le pire cycle, la vitesse du jeu, la mémoire, qui se trouve de votre côté du monde et ce qui est activé.
+
+[h1]Pour tous[/h1]
+Visible par l'admin seulement. Active et désactive les optimisations en direct, à la surface et dans les grottes, et sauvegarde le monde.
+
+[h1]Bon à savoir[/h1]
+[list]
+[*]S'ouvre aussi avec [b]/panel[/b] dans le chat, ou depuis les commandes du serveur dans le menu pause, pour les joueurs à la manette.
+[*]La charge du serveur et la « sauvegarde fluide » demandent un programme qui tourne à côté du serveur de l'auteur. Ailleurs, ces parties sont indiquées comme indisponibles.
+[*]Ce mod ne change la limite de FPS de personne.
+[*]Dans toutes les langues du jeu.
+[/list]

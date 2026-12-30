@@ -1,0 +1,36 @@
+Ottimizzatore del server
+
+[b]Alleggerisce il server e mostra a tutti come sta andando.[/b] L'ago dell'icona passa dal verde al rosso secondo il carico, e un clic apre il menu senza uscire dalla partita.
+
+Mod per server: lo installa solo il server. Chi entra riceve tutto in automatico.
+
+[h1]Cosa ottimizza[/h1]
+[list]
+[*][b]Calcoli ripetuti[/b]: ciò che il gioco rifà 30 volte al secondo senza motivo viene fatto meno spesso, con lo stesso risultato. Attivo all'inizio.
+[*][b]Unisci oggetti a terra[/b]: gli oggetti uguali che cadono vicini diventano una sola pila. Disattivo all'inizio, perché cambia un po' il gioco.
+[/list]
+Scegli cosa è attivo all'inizio nelle opzioni della mod. L'amministratore può cambiare entrambi all'istante dal menu.
+
+[h1]Per me[/h1]
+Ognuno sceglie per sé, e resta salvato sul proprio PC:
+[list]
+[*][b]Indicatore a schermo[/b]: il carico del server e il tuo ping, su una riga o completo, con i tuoi FPS.
+[*][b]Avvisami se il server fatica[/b]: un messaggio in chat che vedi solo tu.
+[*][b]Unisci ciò che lascio[/b]: ciò che lasci cadere va in una pila uguale, o resta separato.
+[*][b]Compensazione ritardo[/b]: la stessa opzione delle impostazioni del gioco.
+[*][b]Dimensione icona[/b]: per spostare l'icona, tienila premuta e trascinala.
+[/list]
+
+[h1]Server[/h1]
+Quanto sta lavorando adesso, il ciclo peggiore, la velocità del gioco, la memoria, chi è nella tua parte di mondo e cosa è attivo.
+
+[h1]Per tutti[/h1]
+Lo vede solo l'amministratore. Attiva e disattiva le ottimizzazioni all'istante, in superficie e nelle grotte, e salva il mondo.
+
+[h1]Buono a sapersi[/h1]
+[list]
+[*]Si apre anche con [b]/panel[/b] in chat, o dai comandi del server nel menu di pausa, per chi gioca con il controller.
+[*]Il carico del server e "salva senza blocchi" richiedono un programma che gira accanto al server dell'autore. Sugli altri server queste parti risultano non disponibili.
+[*]Questa mod non cambia il limite di FPS di nessuno.
+[*]In tutte le lingue del gioco.
+[/list]

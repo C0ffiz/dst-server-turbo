@@ -1,0 +1,27 @@
+# Novidades
+
+Uma parte por versão, com a mais nova em cima. O texto da versão vai para a aba de notas da Oficina.
+
+## 1.1.0
+
+All 11 languages of the game, plus two options for server owners: what starts on.
+
+Os 11 idiomas do jogo, e duas opções para o dono do servidor: o que começa ligado.
+
+## 1.0.2
+
+Item merging fixed: a falling item now also gathers the matching ones lying loose around the pile, changing your mind to Yes merges what you had already dropped, and turning it on for everyone tidies what is already on the ground nearby. "Merge what I drop" now shows as off while merging is off for everyone. Clearer explanation of the two options.
+
+Junção de itens corrigida: o item que cai agora também recolhe os iguais que estavam soltos em volta da pilha; mudar para Sim junta o que você já tinha largado; e ligar para todos arruma o que já está no chão por perto. "Juntar o que eu largo" aparece desligado enquanto a junção estiver desligada para todos. Explicação mais clara das duas opções.
+
+## 1.0.1
+
+Fixed a crash right after joining. From now on an error in this mod can no longer close anyone's game.
+
+Corrigida uma queda logo depois de entrar. De agora em diante, um erro deste mod não fecha mais o jogo de ninguém.
+
+## 1.0.0
+
+First version: the server optimizations, the on-screen gauge, the menu for each player and the admin page, in a single server mod.
+
+Primeira versão: as otimizações do servidor, o medidor na tela, o menu de cada jogador e a página do administrador, num mod só de servidor.

@@ -1,0 +1,36 @@
+Server Optimizer
+
+[b]Makes the server lighter and shows everyone how it is doing.[/b] The needle on the icon goes from green to red with the load, and a click opens the menu without leaving the game.
+
+Server mod: only the server installs it. Players get everything automatically when they join.
+
+[h1]What it optimizes[/h1]
+[list]
+[*][b]Repeated work[/b]: what the game needlessly redoes 30 times per second runs less often, with the same result. Starts on.
+[*][b]Merge dropped items[/b]: matching items that fall close together become a single pile. Starts off, because it changes the game a little.
+[/list]
+Choose what starts on in the mod's options. The admin can switch both live from the menu.
+
+[h1]For me[/h1]
+Everyone picks their own, saved on their own PC:
+[list]
+[*][b]On-screen meter[/b]: server load and your ping, in one line or full, with your FPS.
+[*][b]Warn me if the server struggles[/b]: a chat message only you can see.
+[*][b]Merge what I drop[/b]: what you drop joins a matching pile, or stays loose.
+[*][b]Lag compensation[/b]: the same option as in the game's settings.
+[*][b]Icon size[/b]: to move the icon, hold and drag it.
+[/list]
+
+[h1]Server[/h1]
+How hard it is working right now, the worst tick, the game speed, memory, who is on your side of the world and what is turned on.
+
+[h1]For everyone[/h1]
+Only the admin sees it. Turns the optimizations on and off live, on the surface and in the caves, and saves the world.
+
+[h1]Good to know[/h1]
+[list]
+[*]It also opens with [b]/panel[/b] in the chat, or from the server commands in the pause menu, for controller players.
+[*]The server load and "save without freezing" need a program that runs next to the author's server. On other servers those parts show as unavailable.
+[*]This mod does not change anyone's FPS limit.
+[*]Available in all the languages of the game.
+[/list]

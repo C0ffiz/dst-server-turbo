@@ -1,0 +1,151 @@
+-- Mod único do servidor: as otimizações, o medidor e o menu de cada jogador.
+--   partes/turbo.lua    contas que o jogo repete sem precisar      partes/itens.lua   junta itens iguais no chão
+--   partes/salvar.lua   salvar sem travar
+--   scripts/painel_servidor/: servidor.lua (escolhas de cada um, medidas, pedidos do administrador), cliente.lua (as opções
+--   do jogador e a conversa com o servidor), icone.lua, tela.lua, textos.lua e proteger.lua (um erro nosso nunca fecha o jogo)
+-- O otimizador.py escreve em data/otimizador/ligadas.lua o que fica ligado: fora da pasta de mods, porque o jogo só deixa
+-- ler arquivos de mods ligados. Num servidor sem ele, valem as opções do mod.
+-- Para comparar na hora, no console:  OTIMIZADOR.lista()  ou  OTIMIZADOR.ligar("fabricacao", false)
+local G = GLOBAL
+
+-- A cópia da Oficina e a local ligadas juntas fariam tudo em dobro: só a primeira trabalha.
+if G.rawget(G, "OTIMIZADOR_MOD") ~= nil then
+    print("[otimizador] já há outra cópia ligada: " .. G.OTIMIZADOR_MOD)
+    return
+end
+G.rawset(G, "OTIMIZADOR_MOD", modname)
+
+Assets = { Asset("ATLAS", "images/painel_servidor.xml"), Asset("IMAGE", "images/painel_servidor.tex") }
+
+local no_servidor = G.TheNet:GetIsServer()
+local com_menu = true
+
+------------------------------------------------------------------
+-- otimizações
+------------------------------------------------------------------
+
+local function ler(caminho)
+    local f = G.kleiloadlua(caminho)
+    if type(f) ~= "function" then return nil end
+    G.setfenv(f, env)
+    local ok, r = G.pcall(f)
+    return ok and r or nil
+end
+
+if no_servidor then
+    local escolhas = ler("otimizador/ligadas.lua")
+    local ligadas = escolhas
+    if ligadas == nil then -- servidor de outra pessoa: valem as opções do mod
+        local leve = GetModConfigData("LEVE") ~= false
+        ligadas = { fabricacao = leve, setas = leve, umidade = leve, malbatroz = leve, camera = leve, juntar_itens = GetModConfigData("JUNTAR") == true }
+    end
+    com_menu = escolhas == nil or escolhas.painel == true
+
+    local partes = {}
+    for _, arquivo in ipairs({ "turbo", "itens", "salvar" }) do
+        for nome, criar in pairs(ler(MODROOT .. "partes/" .. arquivo .. ".lua") or {}) do
+            local ok, chave, motivo = G.pcall(criar)
+            if ok and type(chave) == "function" then
+                partes[nome] = { chave = chave, ligada = false }
+            else
+                print("[otimizador] " .. nome .. " não foi carregada: " .. tostring(ok and motivo or chave))
+            end
+        end
+    end
+
+    local O = {}
+    function O.ligar(nome, ligar)
+        local p = partes[nome]
+        if p == nil then return "não existe: " .. tostring(nome) end
+        ligar = ligar ~= false
+        if p.ligada ~= ligar then
+            p.chave(ligar)
+            p.ligada = ligar
+        end
+        return nome .. (ligar and " ligada" or " desligada")
+    end
+    function O.lista()
+        local s = {}
+        for nome, p in pairs(partes) do s[#s + 1] = nome .. "=" .. (p.ligada and "sim" or "nao") end
+        table.sort(s)
+        return table.concat(s, " ")
+    end
+    -- tenta de novo juntar um item que já está no chão
+    function O.juntar(item)
+        if JUNTAR ~= nil then JUNTAR(item) end
+    end
+    -- o que está ligado, por nome
+    function O.estado()
+        local e = {}
+        for nome, p in pairs(partes) do e[nome] = p.ligada end
+        return e
+    end
+    -- Medidas do programa: relógio e trabalho em segundos, pior ciclo em ms desde a última pergunta, memória em MB. O
+    -- relógio vem daqui porque o do jogo, no Linux, conta tempo de processador. Sem o medidor ligado devolve nil.
+    function O.medida()
+        local f = G.io.open(MODROOT .. "otm.medida", "r")
+        if f == nil then return nil end
+        local s = f:read("*a")
+        f:close()
+        local quando, trabalho, pior, memoria = (s or ""):match("^(%d+) (%d+) (%d+) (%d+)$")
+        if quando == nil then return nil end
+        return { quando = G.tonumber(quando) / 1000000, trabalho = G.tonumber(trabalho) / 1000000, pior = G.tonumber(pior) / 1000, memoria = G.tonumber(memoria) }
+    end
+    -- O que só muda com reinício: motor, páginas grandes, medidor e envios por segundo.
+    O.info = ligadas.info or {}
+    function O.prova() return PROVA_SALVAR ~= nil and PROVA_SALVAR() or "o salvar_sem_travar não está carregado" end
+    for nome in pairs(partes) do
+        if ligadas[nome] == true then O.ligar(nome, true) end
+    end
+    G.rawset(G, "OTIMIZADOR", O)
+    print("[otimizador] " .. O.lista() .. " menu=" .. (com_menu and "sim" or "nao"))
+end
+
+------------------------------------------------------------------
+-- medidor e menu
+------------------------------------------------------------------
+
+local NOME = "painel_servidor"
+local servidor = no_servidor and com_menu and G.require(NOME .. "/servidor") or nil
+local cliente = not G.TheNet:IsDedicated() and G.require(NOME .. "/cliente") or nil
+
+-- Um erro daqui não pode derrubar o jogo de ninguém: escreve no registro e segue.
+local function seguro(parte, nome, ...)
+    if parte == nil then return end
+    local args, n = { ... }, G.select("#", ...)
+    local ok, erro = G.xpcall(function() parte[nome](G.unpack(args, 1, n)) end, G.debug.traceback)
+    if not ok then print("[Painel] ERRO em " .. nome .. ": " .. G.tostring(erro)) end
+end
+
+-- O jogo numera os pedidos pela ordem em que são registrados: os dois lados registram todos, nesta ordem.
+for _, nome in G.ipairs({ "ola", "todos", "salvar" }) do
+    AddModRPCHandler(NOME, nome, function(...) seguro(servidor, nome, ...) end)
+end
+for _, nome in G.ipairs({ "estado", "medida" }) do
+    AddClientModRPCHandler(NOME, nome, function(...) seguro(cliente, nome, ...) end)
+end
+AddShardModRPCHandler(NOME, "todos", function(parte, ...) seguro(servidor, "da_outra_parte", ...) end)
+
+if servidor ~= nil then
+    servidor.versao = modinfo.version
+    AddPlayerPostInit(function(jogador) seguro(servidor, "jogador", jogador) end)
+    AddSimPostInit(function() seguro(servidor, "comecar") end)
+end
+
+if cliente ~= nil then
+    cliente.versao = modinfo.version
+    AddClassPostConstruct("widgets/controls", function(controles) seguro(cliente, "entrar", controles) end)
+    -- Para quem joga com controle, ou perdeu o ícone de vista.
+    AddUserCommand("painel", {
+        aliases = { "panel" },
+        prettyname = function() return cliente.textos.titulo end,
+        desc = function() return cliente.textos.comando end,
+        permission = G.COMMAND_PERMISSION.USER,
+        slash = true,
+        usermenu = false,
+        servermenu = true,
+        params = {},
+        vote = false,
+        localfn = function() seguro(cliente, "abrir") end,
+    })
+end
