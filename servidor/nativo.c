@@ -10,6 +10,7 @@
  * 2. Copia o processo para salvar em segundo plano, só com OTIMIZADOR_SALVAR=1. O mod conversa com este módulo
  *    abrindo arquivos de nome especial, "otm.<pedido>", que não existem no disco: a leitura devolve a resposta.
  *      existe                 "sim" se o salvamento em segundo plano está ligado
+ *      paginas                "sim" se as páginas grandes estão ligadas
  *      medida                 com a medição ligada: relógio (us), trabalho (us) desde o início, pior ciclo (us) desde a
  *                             última pergunta e memória (MB)
  *      salvar.copiar          "filho" na cópia; "pai <us>" no jogo; "ocupado", "sem_memoria" ou "erro"
@@ -26,6 +27,17 @@
  * gcc -O2 -fPIC -shared -Wall -Wextra -o nativo.so nativo.c -ldl -lpthread
  */
 #define _GNU_SOURCE
+#include <features.h>
+/* Compilado num Linux novo, tem de rodar nos mais velhos: a glibc 2.38 troca strtol e sscanf por versões que só ela tem, e a
+ * 2.34 mudou estas funções de lugar. As versões antigas continuam em todas. Conferir com: objdump -T nativo.so | grep GLIBC_2 */
+#undef __GLIBC_USE_C2X_STRTOL
+#define __GLIBC_USE_C2X_STRTOL 0
+#undef __GLIBC_USE_C23_STRTOL
+#define __GLIBC_USE_C23_STRTOL 0
+__asm__(".symver dlsym,dlsym@GLIBC_2.2.5");
+__asm__(".symver pthread_create,pthread_create@GLIBC_2.2.5");
+__asm__(".symver pthread_sigmask,pthread_sigmask@GLIBC_2.2.5");
+__asm__(".symver pthread_attr_setstacksize,pthread_attr_setstacksize@GLIBC_2.2.5");
 #include <dlfcn.h>
 #include <errno.h>
 #include <fcntl.h>
@@ -46,6 +58,8 @@
 #include <sys/wait.h>
 #include <time.h>
 #include <unistd.h>
+
+extern int __xstat(int, const char *, struct stat *); /* o stat() com nome próprio só existe da glibc 2.33 em diante */
 
 #define FAIXAS 2001            /* 0,5 ms cada, até 1 s; a última guarda o resto */
 #define JANELA_NS 10000000000LL
@@ -138,7 +152,7 @@ static void escrever(const char *fim, const char *linha) {
     char nome[512], velho[520];
     struct stat s;
     snprintf(nome, sizeof nome, "%s%s", saida, fim);
-    if (!stat(nome, &s) && s.st_size > LIMITE_ARQUIVO) {
+    if (!__xstat(1, nome, &s) && s.st_size > LIMITE_ARQUIVO) {
         snprintf(velho, sizeof velho, "%s.1", nome);
         rename(nome, velho);
     }
@@ -454,7 +468,8 @@ static FILE *responder(const char *p) {
             vivo_maior = 0;
             s = r;
         }
-    } else if (!salvar_ligado) s = NULL;
+    } else if (!strcmp(p, "paginas")) s = paginas ? "sim" : NULL;
+    else if (!salvar_ligado) s = NULL;
     else if (!strcmp(p, "existe")) s = "sim";
     else if (!strcmp(p, "salvar.copiar")) s = copiar();
     else if (!strcmp(p, "salvar.ver")) s = resultado(0);
@@ -471,7 +486,7 @@ static FILE *responder(const char *p) {
 }
 
 static FILE *abrir(const char *nome, const char *modo) {
-    if ((salvar_ligado || medir) && nome && modo) {
+    if ((salvar_ligado || medir || paginas) && nome && modo) {
         const char *p = strrchr(nome, '/');
         if (p && !strncmp(p + 1, "otm.", 4)) return responder(p + 5);
         if (salvar_ligado && *modo == 'w' && arquivo_de_mundo(nome)) strcpy(mundo, nome);

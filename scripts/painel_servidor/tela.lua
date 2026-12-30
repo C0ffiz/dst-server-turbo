@@ -108,9 +108,9 @@ function Tela:Opcao(n, ...)
     return self:Linha(0, TOPO - (n - 1) * PASSO, INTEIRA, ...)
 end
 
-function Tela:Botao(n, texto, dica, fn)
-    local b = self.pagina:AddChild(TEMPLATES.StandardButton(fn, texto, { 330, 44 }))
-    b:SetPosition(0, TOPO - (n - 1) * PASSO)
+function Tela:Botao(y, texto, dica, fn, x, w)
+    local b = self.pagina:AddChild(TEMPLATES.StandardButton(fn, texto, { w or 330, 44 }))
+    b:SetPosition(x or 0, y)
     b:SetOnGainFocus(function() self:Dica() end)
     b:SetOnLoseFocus(function() self:Dica() end)
     b.dica = dica
@@ -338,8 +338,7 @@ function Tela:Servidor()
         if chave ~= nil then self.numeros[chave] = v end
         return v
     end
-    local info, op = self.c.srv.info or {}, self.c.srv.opcoes
-    local programa = info.motor ~= nil -- o que só existe com ele não aparece nos outros servidores
+    local info = self.c.srv.info or {}
     linha("carga", T.carga, -1, 1)
     local fundo = barra(self.pagina, { 1, 1, 1, .12 })
     fundo:SetSize(COLUNA, 8)
@@ -349,27 +348,44 @@ function Tela:Servidor()
     linha("ciclo", T.ciclo, -1, 2.3)
     linha("pior", T.pior, -1, 3.3)
     linha("ritmo", T.ritmo, -1, 4.3)
-    if programa then
-        linha("memoria", T.memoria, -1, 5.3)
-        linha(nil, T.rede, -1, 7.3):SetString(info.rede ~= nil and tostring(info.rede) or "-")
+    local n = 5.3
+    if info.memoria then
+        linha("memoria", T.memoria, -1, n)
+        n = n + 1
     end
-    linha("jogadores", T.jogadores, -1, programa and 6.3 or 5.3)
-    linha(nil, T.parte, -1, programa and 8.3 or 6.3):SetString(self.c.srv.caverna and T.caverna or T.superficie)
+    linha("jogadores", T.jogadores, -1, n)
+    if info.rede ~= nil then
+        n = n + 1
+        linha(nil, T.rede, -1, n):SetString(tostring(info.rede))
+    end
+    linha(nil, T.parte, -1, n + 1):SetString(self.c.srv.caverna and T.caverna or T.superficie)
 
     rotulo(self.pagina, T.otimizacoes, LADO, TOPO + 6, COLUNA, nil, UICOLOURS.GOLD_SELECTED, 25)
-    local otimizacoes = { { T.leve, op.leve == true }, { T.juntar_todos, op.juntar_itens == true } }
-    if programa then
-        otimizacoes = { { T.motor, info.motor ~= "" }, { T.paginas, info.paginas == true }, { T.salvar, op.salvar_sem_travar == true },
-            otimizacoes[1], otimizacoes[2] }
-    end
+    local otimizacoes = self.c.otimizacoes()
     for i, l in ipairs(otimizacoes) do
-        local v = linha(nil, l[1], 1, i + 1)
-        v:SetString(l[2] and T.ligado or T.desligado)
-        v:SetColour(unpack(l[2] and CORES[1] or UICOLOURS.IVORY_70))
+        local v = linha(nil, T[l.nome], 1, i + 1)
+        v:SetString(l.ligada and T.ligado or l.falta and T.inativo or T.desligado)
+        v:SetColour(unpack(l.ligada and CORES[1] or l.falta and CORES[2] or UICOLOURS.IVORY_70))
     end
-    linha("ping", T.ping, 1, programa and 7.3 or 5.3)
-    linha("fps", T.fps, 1, programa and 8.3 or 6.3)
+    linha("ping", T.ping, 1, #otimizacoes + 2.3)
+    linha("fps", T.fps, 1, #otimizacoes + 3.3)
+    if self.c.falta() then
+        self.nota = T.nota_ativar
+        self.ativar = self:Botao(TOPO - 214, T.como_ativar, T.nota_ativar, function() self:Ativar() end, -LADO, COLUNA)
+    end
     self:Numeros()
+end
+
+-- O que falta vem num programa à parte, que um mod não pode instalar: o jogo não deixa, e é o que impede um mod de pôr um
+-- vírus no PC de alguém. Daqui só se abre o guia, no navegador de quem administra.
+function Tela:Ativar()
+    TheFrontEnd:PushScreen(require("screens/redux/popupdialog")(T.como_ativar, T.ativar_texto, {
+        { text = T.abrir_guia, cb = function()
+            TheFrontEnd:PopScreen()
+            VisitURL(self.c.guia())
+        end },
+        { text = T.agora_nao, cb = function() TheFrontEnd:PopScreen() end },
+    }, nil, "big", "dark_wide"))
 end
 
 function Tela:Todos()
@@ -377,7 +393,7 @@ function Tela:Todos()
     self.nota = T.nota_todos
     local n = 0
     local todas = { { "juntar_itens", T.juntar_todos, T.juntar_todos_dica }, { "leve", T.leve, T.leve_dica } }
-    if (self.c.srv.info or {}).motor ~= nil then todas[3] = { "salvar_sem_travar", T.salvar, T.salvar_dica } end
+    if op.salvar_sem_travar ~= nil then todas[3] = { "salvar_sem_travar", T.salvar, T.salvar_dica } end
     for _, l in ipairs(todas) do
         n = n + 1
         local nome = l[1]
@@ -386,7 +402,7 @@ function Tela:Todos()
         end)
         if op[nome] == nil then self[nome].giro:Disable() end
     end
-    self:Botao(4.3, T.salvar_agora, T.salvar_agora_dica, function() c.salvar_agora() end)
+    self:Botao(TOPO - 3.3 * PASSO, T.salvar_agora, T.salvar_agora_dica, function() c.salvar_agora() end)
 end
 
 local PAGINAS = { mim = "Mim", mundo = "Mundo", tela = "NaTela", mods = "Mods", servidor = "Servidor", todos = "Todos" }
@@ -408,7 +424,8 @@ function Tela:Montar(qual)
     if self.pagina ~= nil then self.pagina:Kill() end
     self.atual, self.linhas, self.nota = qual, {}, nil
     self.numeros, self.barra, self.juntar, self.grade, self.preset, self.quadros = nil, nil, nil, nil, nil, nil
-    self.lista, self.aplicar = nil, nil
+    self.lista, self.aplicar, self.ativar = nil, nil, nil
+    self.juntar_itens, self.leve, self.salvar_sem_travar = nil, nil, nil
     self.fechar:SetFocusChangeDir(MOVE_RIGHT, nil)
     self.pagina = self.raiz:AddChild(Widget("pagina"))
     self[PAGINAS[qual]](self)

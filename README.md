@@ -15,16 +15,21 @@ It does not change anyone's FPS limit: that belongs to each player's PC and is o
 
 ## What works where
 
-| | Any server, Windows or Linux | With the program in `servidor/` |
-| --- | --- | --- |
-| Skip repeated work, merge items, icon, menu and load meter | yes | yes |
-| Save without freezing, memory in the meter | no | yes, on 64-bit Linux dedicated servers |
+| | The mod alone, any server | Windows, with [StarveJIT](https://github.com/f1sherb0y/StarveJIT) | Linux dedicated server, with [our package](https://github.com/C0ffiz/dst-server-turbo/releases/latest) |
+| --- | --- | --- | --- |
+| Skip repeated work, merge items, icon, menu and load meter | yes | yes | yes |
+| Accelerated engine | no | yes, if it knows the game's version | yes, if it knows the game's version |
+| Save without freezing, large memory pages, memory in the meter | no | no | yes |
 
-Without the program, the menu does not show what depends on it. On any server, "Skip repeated work" starts on and "Merge dropped items" starts off. Both can be changed in the mod's options, and live by the admin.
+**How to install the extras, step by step: [docs/install](docs/install/en.md)**, in 11 languages. A Workshop mod cannot do it: the game does not let mods run or install programs, and that is what keeps a mod from putting malware on someone's PC. So the menu only tells the admin what is inactive, warns about what it is, and opens the guide in the browser. Ordinary players do not see any of it.
+
+On any server, "Skip repeated work" starts on and "Merge dropped items" starts off. Both can be changed in the mod's options, and live by the admin.
 
 How much "Skip repeated work" helps depends on what is around. On a world hosted on the author's Windows PC, alternating on and off in the same place: 2.05 against 4.44 ms per tick in the caves, and 1.57 against 1.64 on the surface.
 
-"Save without freezing" copies the process with `fork`, which Windows does not have. The accelerated engine in `servidor/otimizador.py` is [StarveJIT](https://github.com/f1sherb0y/StarveJIT), a native library that has to be loaded together with the game: a Workshop mod cannot install one, on any system. On Windows it has its own installer.
+"Save without freezing" copies the process with `fork`, which Windows does not have. The accelerated engine is [StarveJIT](https://github.com/f1sherb0y/StarveJIT), by f1sherb0y: a native library loaded together with the game. For Linux we ship it adapted to game version 770015; [how](pacote/motor/README.md).
+
+Not affiliated with Klei Entertainment. MIT license, with no warranty of any kind.
 
 ## Where it runs from
 
@@ -48,7 +53,10 @@ The files are the same: `modinfo.lua` decides by the folder's name.
 | `scripts/painel_servidor/icone.lua`, `tela.lua` | the icon with the meter, and the menu |
 | `scripts/painel_servidor/textos/` | one file per language, the game's 11. Whatever is missing shows up in English |
 | `scripts/painel_servidor/proteger.lua` | an error of ours becomes a line in the log instead of closing the game |
-| `servidor/` | `otimizador.py` starts the game with the optimizations; `nativo.c` measures it and copies the process to save; `testes/` |
+| `servidor/` | `nativo.c` measures the game and copies the process to save; `otimizador.py` starts the author's server, with its control panel; `testes/` |
+| `pacote/` | the package people download: `linux/` (installer and launcher), `motor/` (the engine) and `montar.sh`, which puts it together |
+| `docs/` | the installation guides. `gerar_guias.py` writes them: change it there. `VERSIONS.md` says which file works with which game version |
+| `.github/` | every version tag becomes a GitHub release, with the package built there |
 | `arte/` | `desenhar.py` makes the PNGs; `converter.mjs` makes the `.tex` files |
 | `oficina/` | the Workshop page, its images and the publisher |
 | `tests/` | the screens, run against the game's real scripts |
@@ -74,8 +82,10 @@ Rules of the game, measured here:
 
 The screens, against the game's scripts: in Workshop Weaver's folder, `python tests/game/run.py --mod <copy>`; `idioma --lang ru` checks that everything fits in one language. The bench opens only the main menu, which does not load server mods: in the copy, change `client_only_mod` to `true`.
 
+The Linux package, as someone else would use it (new user, clean server, no network): `servidor/testes/pacote.sh`.
+
 The real server, isolated: `servidor/testes/painel.sh`, with `painel_prova.lua`, `painel_largar.lua` (49 s), `painel_pausa.lua`, `painel_medidor.lua` (the two meters side by side) and `painel_graficos.lua`, which checks that the program functions used by the graphics really exist. With `OFICINA=999999999`, it tests the mod in the place where Steam would put it.
 
 ## Publishing
 
-With Steam open on the author's account: `python oficina/publicar.py` shows what will go; with `--enviar`, it publishes. Then, `sudo dstctl atualizar` on the author's server, which restarts the game with the new version.
+With Steam open on the author's account: `python oficina/publicar.py` shows what will go; with `--enviar`, it publishes. It also sends the version's tag, and GitHub builds the package and creates the release. Then, `sudo dstctl atualizar` on the author's server, which restarts the game with the new version.

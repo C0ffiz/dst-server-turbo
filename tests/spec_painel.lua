@@ -144,7 +144,7 @@ T.test("quem não é administrador não vê a aba, nem se perder o cargo com o m
     -- json não guarda nil: "salvar sem travar" some quando a parte nativa não foi carregada
     responder({ admin = true, opcoes = { juntar_itens = false, leve = false } })
     aba(6)
-    T.eq(linha("Salvar sem travar").giro.enabled, false, "opção que o servidor não carregou")
+    T.eq(pagina().salvar_sem_travar, nil, "opção que o servidor não carregou")
     shot("12-sem-nativo")
     aba(1)
     responder()
@@ -154,21 +154,79 @@ T.test("quem não é administrador não vê a aba, nem se perder o cargo com o m
     T.ok(pagina() == nil, "não fechou")
 end)
 
-T.test("servidor sem o programa, como no Windows: mede, e não mostra o que lá não existe", function()
-    responder({ admin = true, info = { medidor = true }, opcoes = { leve = true, juntar_itens = false } })
+-- só o que o mod faz sozinho, num servidor deste sistema
+local function so_o_mod(sistema, admin)
+    responder({ admin = admin, info = { sistema = sistema, motor = "", paginas = false, medidor = true, memoria = false }, opcoes = { leve = true, juntar_itens = false } })
+end
+local function conferir_nomes(tem, falta)
+    for _, nome in ipairs(tem) do T.ok(H.mostra(H.pagina(), H.cliente.textos[nome]), "faltou " .. nome) end
+    for _, nome in ipairs(falta) do T.ok(not H.mostra(H.pagina(), H.cliente.textos[nome]), "mostrou " .. nome) end
+end
+
+T.test("quem administra vê o que falta no sistema dele, e o botão abre o guia só depois de avisar", function()
     H.cliente.abrir()
+    so_o_mod("windows", true)
     H.cliente.medida(.21, 7.1, 41, 1, 0, 2)
     H.aba(5)
     T.ok(H.mostra(H.pagina(), "21%") and H.mostra(H.pagina(), "7,1 de 33 ms"), "medidas")
-    for _, nome in ipairs({ "motor", "paginas", "salvar", "memoria", "rede" }) do
-        T.ok(not H.mostra(H.pagina(), H.cliente.textos[nome]), "mostrou " .. nome)
-    end
-    shot("13-sem-programa")
+    conferir_nomes({ "motor", "inativo", "como_ativar", "leve", "juntar_todos" }, { "paginas", "salvar", "memoria", "rede" })
+    shot("13-falta-windows")
+    H.pagina().ativar.onclick()
+    H.passar()
+    local aviso = TheFrontEnd:GetActiveScreen()
+    T.ok(aviso ~= H.pagina() and H.mostra(aviso, "Klei"), "a janela não avisou")
+    T.eq(H.site, nil, "abriu o navegador sem perguntar")
+    shot("13b-aviso")
+    aviso.buttons[2].cb()
+    T.eq(H.site, nil, "abriu o navegador no Agora não")
+    H.pagina().ativar.onclick()
+    TheFrontEnd:GetActiveScreen().buttons[1].cb()
+    T.eq(H.site, "https://github.com/C0ffiz/dst-server-turbo/blob/main/docs/install/" .. H.cliente.textos.idioma .. ".md#windows", "endereço")
+    T.eq(TheFrontEnd:GetActiveScreen(), H.pagina(), "voltou ao menu")
+    so_o_mod("linux", true)
+    H.aba(5)
+    conferir_nomes({ "motor", "paginas", "salvar", "inativo", "como_ativar" }, { "memoria", "rede" })
+    local n = 0
+    for _, t in ipairs(H.textos(H.pagina())) do if t == H.cliente.textos.inativo then n = n + 1 end end
+    T.eq(n, 3, "as três que faltam aparecem inativas")
+    shot("13c-falta-linux")
+end)
+
+T.test("motor ligado no Windows, e quem não administra, ou servidor que não disse o sistema: nada falta", function()
+    responder({ admin = true, info = { sistema = "windows", motor = "1.2.13", medidor = true }, opcoes = { leve = true, juntar_itens = false } })
+    H.aba(5)
+    conferir_nomes({ "motor" }, { "inativo", "como_ativar", "paginas", "salvar" })
+    so_o_mod("linux", false)
+    H.aba(5)
+    conferir_nomes({ "leve" }, { "motor", "inativo", "como_ativar", "paginas", "salvar", "memoria", "rede" })
+    so_o_mod(nil, true)
+    H.aba(5)
+    conferir_nomes({ "leve" }, { "motor", "inativo", "como_ativar", "paginas", "salvar" })
+    so_o_mod("windows", true)
     H.aba(6)
     T.ok(H.pagina().leve ~= nil and H.pagina().salvar_sem_travar == nil, "Para todos")
     shot("14-sem-programa-todos")
     pagina().fechar.onclick()
     responder()
+end)
+
+T.test("o recado sobre o guia: uma vez na vida, e só para quem administra um servidor em que falta algo", function()
+    local function entrar(sistema, admin, motor)
+        H.chat = {}
+        H.entrar()
+        H.passar(1.2)
+        responder({ admin = admin, info = { sistema = sistema, motor = motor or "", medidor = true }, opcoes = { leve = true } })
+        H.passar()
+        local n = 0
+        for _, l in ipairs(H.chat) do if l:find(H.cliente.textos.como_ativar, 1, true) then n = n + 1 end end
+        return n
+    end
+    H.cliente.opcoes.viu_guia = false
+    T.eq(entrar("windows", false), 0, "jogador comum")
+    T.eq(entrar("windows", true, "1.2.13"), 0, "nada falta")
+    T.eq(entrar("windows", true), 1, "administrador")
+    T.eq(entrar("windows", true), 0, "de novo")
+    T.eq(entrar("linux", true), 0, "em outro servidor")
 end)
 
 T.test("arrastar muda de lugar, guarda e não abre o menu", function()

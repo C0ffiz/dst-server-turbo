@@ -86,7 +86,7 @@ function H.passar(t) ENGINE.advance(t or .1) end
 
 local ESTADO = { versao = "0.1.0", admin = true, caverna = false,
     opcoes = { juntar_itens = true, leve = true, salvar_sem_travar = true },
-    info = { motor = "1.2.13.770015", paginas = true, medidor = true, rede = 60 } }
+    info = { sistema = "linux", motor = "1.2.13", paginas = true, medidor = true, memoria = true, rede = 60 } }
 
 function H.responder(muda)
     local e = json.decode(json.encode(ESTADO))
@@ -146,6 +146,7 @@ ThePlayer = ent("wilson", { "player" })
 ThePlayer.userid = "KU_teste"
 ThePlayer.EnableMovementPrediction = function(_, v) H.previsao = v end
 require("widgets/mapcontrols").RefreshTooltips = function() end -- a bancada não sabe o nome das teclas
+VisitURL = function(url) H.site = url end
 ChatHistory.SendCommandResponse = function(_, t) H.chat[#H.chat + 1] = t end
 
 -- O mod engole os próprios erros para não fechar o jogo de ninguém; aqui eles têm de aparecer.

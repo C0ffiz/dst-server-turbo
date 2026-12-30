@@ -11,6 +11,14 @@ Mod per server: lo installa solo il server. Chi entra riceve tutto in automatico
 [/list]
 Scegli cosa è attivo all'inizio nelle opzioni della mod. L'amministratore può cambiare entrambi all'istante dal menu.
 
+[h1]Ottimizzazioni extra (facoltative)[/h1]
+Stanno in un programma a parte, gratuito e open source, perché una mod non può installare programmi. Lo installa solo chi ospita il server o il mondo; i giocatori non devono fare nulla.
+[list]
+[*][b]Motore accelerato[/b]: Windows e Linux.
+[*][b]Salva senza blocchi[/b] e [b]pagine di memoria grandi[/b]: solo Linux.
+[/list]
+Il pannello mostra cosa è attivo e ha un pulsante che apre la [url=https://github.com/C0ffiz/dst-server-turbo/blob/main/docs/install/it.md]guida passo passo[/url]. Il programma non è legato a Klei ed è senza garanzia.
+
 [h1]Per me[/h1]
 Ognuno sceglie per sé, e resta salvato sul proprio PC:
 [list]
@@ -42,7 +50,7 @@ Lo vede solo l'amministratore. Attiva e disattiva le ottimizzazioni all'istante,
 [h1]Buono a sapersi[/h1]
 [list]
 [*]Si apre anche con [b]/panel[/b] in chat, o dai comandi del server nel menu di pausa, per chi gioca con il controller.
-[*]Funziona su Windows e Linux, sui server dedicati e nei mondi che ospiti dal gioco. "Salva senza blocchi" ha bisogno di un programma che gira solo accanto al server Linux dell'autore; sugli altri non compare.
+[*]Funziona su Windows e Linux, sui server dedicati e nei mondi che ospiti dal gioco.
 [*]Questa mod non cambia il limite di FPS di nessuno.
 [*]In tutte le lingue del gioco.
 [/list]

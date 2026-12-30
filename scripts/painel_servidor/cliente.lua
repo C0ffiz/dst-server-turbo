@@ -6,10 +6,11 @@ local graficos = require("painel_servidor/graficos")
 local reconectar = require("painel_servidor/reconectar")
 
 local NOME = "painel_servidor"
-local PADRAO = { medidor = 1, avisar = false, juntar = true, tamanho = 2 } -- x e y só existem depois que ele arrasta o ícone
+local PADRAO = { medidor = 1, avisar = false, juntar = true, tamanho = 2, viu_guia = false } -- x e y só existem depois que ele arrasta o ícone
 local SEGUIDAS = 3              -- medidas ruins seguidas para avisar
 local DESCANSO = 120            -- segundos entre um aviso e outro
 local TRAVA = 700               -- ms parado que merece aviso
+local GUIA = "https://github.com/C0ffiz/dst-server-turbo/blob/main/docs/install/%s.md#%s" -- fixo aqui: o servidor não escolhe a página
 
 local C = { textos = T, graficos = graficos, reconectar = reconectar, versao = "?", opcoes = {}, srv = nil, m = nil, icone = nil, tela = nil, fps = nil }
 
@@ -73,6 +74,45 @@ function C.redesenhar()
 end
 
 ------------------------------------------------------------------
+-- o que está ligado no servidor, e o que falta
+------------------------------------------------------------------
+
+-- { nome = texto, ligada, falta }, na ordem da tela. falta = vem num programa à parte que não está lá. Só o administrador vê
+-- as que faltam, e só as que existem para o sistema do servidor: os outros não podem fazer nada.
+function C.otimizacoes()
+    local info, op, r = C.srv.info or {}, C.srv.opcoes, {}
+    local function de_fora(nome, existe, ligada, sistema)
+        if existe or C.srv.admin and sistema then r[#r + 1] = { nome = nome, ligada = existe and ligada, falta = not existe } end
+    end
+    local motor, linux = info.motor ~= nil and info.motor ~= "", info.sistema == "linux"
+    de_fora("motor", motor, true, linux or info.sistema == "windows")
+    de_fora("paginas", info.paginas == true, true, linux)
+    de_fora("salvar", op.salvar_sem_travar ~= nil, op.salvar_sem_travar == true, linux)
+    r[#r + 1] = { nome = "leve", ligada = op.leve == true }
+    r[#r + 1] = { nome = "juntar_todos", ligada = op.juntar_itens == true }
+    return r
+end
+
+function C.falta()
+    for _, o in ipairs(C.otimizacoes()) do
+        if o.falta then return true end
+    end
+    return false
+end
+
+function C.guia()
+    return string.format(GUIA, T.idioma, C.srv.info.sistema)
+end
+
+-- Uma vez só, para quem administra: sem isto ele nunca saberia que há mais para ligar.
+local function contar_do_guia()
+    if C.opcoes.viu_guia or not C.falta() then return end
+    C.opcoes.viu_guia = true
+    C.guardar()
+    C.avisar_no_chat(string.format(T.aviso_ativar, T.aba_servidor, T.como_ativar))
+end
+
+------------------------------------------------------------------
 -- conversa com o servidor
 ------------------------------------------------------------------
 
@@ -120,6 +160,7 @@ function C.estado(texto)
     if C.icone == nil then
         C.icone = controles.bottomright_root:AddChild(require("painel_servidor/icone")(C))
         graficos.entrar(controles)
+        contar_do_guia()
     end
     C.redesenhar()
     if C.tela ~= nil then C.tela:Atualizar() end

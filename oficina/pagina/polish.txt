@@ -11,6 +11,14 @@ Mod serwerowy: instaluje go tylko serwer. Gracze dostają wszystko automatycznie
 [/list]
 To, co jest włączone na początku, wybierzesz w opcjach moda. Administrator może zmienić oba ustawienia w trakcie gry z menu.
 
+[h1]Dodatkowe optymalizacje (opcjonalne)[/h1]
+Są w osobnym, darmowym programie o otwartym kodzie, bo mod nie może instalować programów. Instaluje go tylko ten, kto hostuje serwer lub świat; gracze nie muszą nic robić.
+[list]
+[*][b]Szybszy silnik[/b]: Windows i Linux.
+[*][b]Zapis bez zacięć[/b] i [b]duże strony pamięci[/b]: tylko Linux.
+[/list]
+Panel pokazuje, co jest aktywne, i ma przycisk otwierający [url=https://github.com/C0ffiz/dst-server-turbo/blob/main/docs/install/pl.md]poradnik krok po kroku[/url]. Program nie jest powiązany z Klei i nie ma gwarancji.
+
 [h1]Dla mnie[/h1]
 Każdy wybiera po swojemu, a wybór zapisuje się na jego komputerze:
 [list]
@@ -42,7 +50,7 @@ Widzi to tylko administrator. Włącza i wyłącza optymalizacje w trakcie gry, 
 [h1]Warto wiedzieć[/h1]
 [list]
 [*]Otwiera się też przez [b]/panel[/b] na czacie albo z poleceń serwera w menu pauzy, dla grających na padzie.
-[*]Działa na Windowsie i Linuksie, na serwerach dedykowanych i w światach, które hostujesz z gry. „Zapis bez zacięć” wymaga programu, który działa tylko obok serwera autora na Linuksie; na innych się nie pokazuje.
+[*]Działa na Windowsie i Linuksie, na serwerach dedykowanych i w światach, które hostujesz z gry.
 [*]Ten mod nie zmienia nikomu limitu FPS.
 [*]We wszystkich językach gry.
 [/list]

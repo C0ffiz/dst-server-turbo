@@ -11,6 +11,14 @@ Mod de servidor: solo lo instala el servidor. Quien entra lo recibe todo automá
 [/list]
 Elige qué empieza activado en las opciones del mod. El administrador puede cambiar ambos al momento desde el menú.
 
+[h1]Optimizaciones extra (opcionales)[/h1]
+Vienen en un programa aparte, gratuito y de código abierto, porque un mod no puede instalar programas. Solo lo instala quien aloja el servidor o el mundo; los jugadores no hacen nada.
+[list]
+[*][b]Motor acelerado[/b]: Windows y Linux.
+[*][b]Guardar sin parones[/b] y [b]páginas grandes de memoria[/b]: solo Linux.
+[/list]
+El panel muestra lo que está activo y tiene un botón que abre la [url=https://github.com/C0ffiz/dst-server-turbo/blob/main/docs/install/es.md]guía paso a paso[/url]. El programa no tiene relación con Klei y no ofrece garantía.
+
 [h1]Para mí[/h1]
 Cada uno elige lo suyo, y se guarda en su propio PC:
 [list]
@@ -42,7 +50,7 @@ Solo lo ve el administrador. Activa y desactiva las optimizaciones al momento, e
 [h1]Conviene saber[/h1]
 [list]
 [*]También se abre con [b]/panel[/b] en el chat, o desde los comandos del servidor en el menú de pausa, para quien juega con mando.
-[*]Funciona en Windows y en Linux, en servidores dedicados y en los mundos que alojas desde el juego. "Guardar sin parones" necesita un programa que solo funciona junto al servidor Linux del autor; en los demás no aparece.
+[*]Funciona en Windows y en Linux, en servidores dedicados y en los mundos que alojas desde el juego.
 [*]Este mod no cambia el límite de FPS de nadie.
 [*]En todos los idiomas del juego.
 [/list]

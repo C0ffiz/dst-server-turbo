@@ -11,6 +11,14 @@ Server mod: only the server installs it. Players get everything automatically wh
 [/list]
 Choose what starts on in the mod's options. The admin can switch both live from the menu.
 
+[h1]Extra optimizations (optional)[/h1]
+They come in a separate, free and open source program, because a mod cannot install programs. Only whoever hosts the server or the world installs it; players do nothing.
+[list]
+[*][b]Accelerated engine[/b]: Windows and Linux.
+[*][b]Save without freezing[/b] and [b]large memory pages[/b]: Linux only.
+[/list]
+The panel shows what is active and has a button that opens the [url=https://github.com/C0ffiz/dst-server-turbo/blob/main/docs/install/en.md]step-by-step guide[/url]. The program is not affiliated with Klei and comes with no warranty.
+
 [h1]For me[/h1]
 Everyone picks their own, saved on their own PC:
 [list]
@@ -42,7 +50,7 @@ Only the admin sees it. Turns the optimizations on and off live, on the surface 
 [h1]Good to know[/h1]
 [list]
 [*]It also opens with [b]/panel[/b] in the chat, or from the server commands in the pause menu, for controller players.
-[*]Works on Windows and on Linux, on dedicated servers and in the worlds you host from the game. "Save without freezing" needs a program that only runs next to the author's Linux server; on other servers it does not show.
+[*]Works on Windows and on Linux, on dedicated servers and in the worlds you host from the game.
 [*]This mod does not change anyone's FPS limit.
 [*]Available in all the languages of the game.
 [/list]

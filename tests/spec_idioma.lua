@@ -34,6 +34,19 @@ T.test("tudo cabe, com os números no maior tamanho", function()
         end
         shot("idioma-" .. (LOC.GetLocaleCode() or "en") .. "-" .. i)
     end
+    -- com tudo faltando, como num servidor Linux só com o mod
+    H.responder({ info = { sistema = "linux", motor = "", medidor = true }, opcoes = { leve = true, juntar_itens = false } })
+    H.aba(5)
+    conferir(H.pagina(), "o que falta")
+    H.pagina().ativar:SetFocus()
+    conferir(H.pagina(), "o que falta, dica")
+    shot("idioma-" .. (LOC.GetLocaleCode() or "en") .. "-falta")
+    H.pagina().ativar.onclick()
+    H.passar()
+    conferir(TheFrontEnd:GetActiveScreen(), "aviso")
+    shot("idioma-" .. (LOC.GetLocaleCode() or "en") .. "-aviso")
+    TheFrontEnd:GetActiveScreen().buttons[2].cb()
+    H.responder()
     for i, aba in ipairs(H.pagina().abas.menu.items) do
         local r = ENGINE.rec_of(aba.text)
         T.ok(HOST.text_width(tostring(r.font), r.tsize, r.text) <= 158, "aba " .. i .. " larga demais: " .. r.text)

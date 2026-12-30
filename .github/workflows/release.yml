@@ -1,0 +1,28 @@
+# Every version tag becomes a release, with the packages built here from this source.
+name: release
+on:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build the packages
+        run: sh pacote/montar.sh pacote/motor saida
+      - name: Notes
+        run: |
+          {
+            sed -n "/^## ${GITHUB_REF_NAME#v}\$/,/^## /{/^## /d;p}" oficina/novidades.md
+            echo
+            echo "**How to install:** [step by step, in 11 languages](https://github.com/$GITHUB_REPOSITORY/blob/main/docs/install/en.md). Only whoever hosts the server needs this. The mod itself comes from the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3866275545)."
+            echo
+            echo "Free and open source, not affiliated with Klei Entertainment, with no warranty of any kind. Back up your worlds first."
+          } > notas.md
+          cat notas.md
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" saida/* --verify-tag --title "Server Optimizer ${GITHUB_REF_NAME#v}" --notes-file notas.md

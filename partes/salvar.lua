@@ -15,7 +15,7 @@ local function pedir(o)
 end
 
 function salvar.salvar_sem_travar()
-    if pedir("existe") ~= "sim" then return nil, "a parte nativa não está ligada" end
+    if pedir("existe") ~= "sim" then return nil, "o pacote para Linux não está neste servidor" end
     if type(G.SaveGame) ~= "function" or type(G.SerializeWorldSession) ~= "function" then return nil, "SaveGame mudou" end
     local original = G.SaveGame
     local ligado, na_copia, pendente = false, false, nil

@@ -3,8 +3,9 @@
 --   partes/salvar.lua   salvar sem travar                          partes/medidor.lua a carga, sem programa de fora
 --   scripts/painel_servidor/: servidor.lua (escolhas de cada um, medidas, pedidos do administrador), cliente.lua (as opções
 --   do jogador e a conversa com o servidor), icone.lua, tela.lua, textos.lua e proteger.lua (um erro nosso nunca fecha o jogo)
--- O otimizador.py escreve em data/otimizador/ligadas.lua o que fica ligado: fora da pasta de mods, porque o jogo só deixa
--- ler arquivos de mods ligados. Num servidor sem ele, valem as opções do mod.
+-- No servidor do autor, o otimizador.py escreve em data/otimizador/ligadas.lua o que fica ligado: fora da pasta de mods, porque
+-- o jogo só deixa ler arquivos de mods ligados. Nos outros valem as opções do mod, e ele descobre sozinho o que vem de fora:
+-- o pacote de pacote/ (salvar sem travar e páginas grandes) e o StarveJIT (motor).
 -- Para comparar na hora, no console:  OTIMIZADOR.lista()  ou  OTIMIZADOR.ligar("fabricacao", false)
 local G = GLOBAL
 
@@ -35,9 +36,9 @@ end
 if no_servidor then
     local escolhas = ler("otimizador/ligadas.lua")
     local ligadas = escolhas
-    if ligadas == nil then -- servidor de outra pessoa: valem as opções do mod
+    if ligadas == nil then -- servidor de outra pessoa: valem as opções do mod. Salvar sem travar só carrega com o pacote
         local leve = GetModConfigData("LEVE") ~= false
-        ligadas = { fabricacao = leve, setas = leve, umidade = leve, malbatroz = leve, camera = leve, juntar_itens = GetModConfigData("JUNTAR") == true }
+        ligadas = { fabricacao = leve, setas = leve, umidade = leve, malbatroz = leve, camera = leve, juntar_itens = GetModConfigData("JUNTAR") == true, salvar_sem_travar = true }
     end
     com_menu = escolhas == nil or escolhas.painel == true
 
@@ -82,11 +83,15 @@ if no_servidor then
     end
     -- Medidas do programa: relógio e trabalho em segundos, pior ciclo em ms desde a última pergunta, memória em MB. O
     -- relógio vem daqui porque o do jogo, no Linux, conta tempo de processador. Sem o programa devolve nil.
-    function O.medida()
-        local f = G.io.open(MODROOT .. "otm.medida", "r")
+    local function perguntar(o)
+        local f = G.io.open(MODROOT .. "otm." .. o, "r")
         if f == nil then return nil end
         local s = f:read("*a")
         f:close()
+        return s
+    end
+    function O.medida()
+        local s = perguntar("medida")
         local quando, trabalho, pior, memoria = (s or ""):match("^(%d+) (%d+) (%d+) (%d+)$")
         if quando == nil then return nil end
         return { quando = G.tonumber(quando) / 1000000, trabalho = G.tonumber(trabalho) / 1000000, pior = G.tonumber(pior) / 1000, memoria = G.tonumber(memoria) }
@@ -95,9 +100,17 @@ if no_servidor then
     local medidor = com_menu and ler(MODROOT .. "partes/medidor.lua") or nil
     if medidor ~= nil then AddSimPostInit(medidor.instalar) end
     function O.medida_dos_scripts() return medidor ~= nil and medidor.ler() or nil end
-    -- O que só muda com reinício: motor, páginas grandes, medidor e envios por segundo. Sem o programa, só o medidor.
-    O.info = ligadas.info or {}
-    O.info.medidor = O.info.medidor or medidor ~= nil
+    -- O que só muda com reinício. sistema = "linux", "windows" ou nada; motor = versão do StarveJIT que está rodando, ou "";
+    -- memoria = dá para medir; rede = envios por segundo, só no servidor do autor.
+    local starvejit, sistema, info = G.rawget(G, "starvejit"), G.tostring(G.PLATFORM), ligadas.info or {}
+    O.info = {
+        sistema = sistema:find("LINUX") and "linux" or sistema:find("WIN32") and "windows" or nil,
+        motor = G.type(starvejit) == "table" and G.tostring(starvejit.version):match("%d[%d%.]*") or "",
+        paginas = info.paginas == true or perguntar("paginas") == "sim",
+        medidor = info.medidor == true or medidor ~= nil,
+        memoria = O.medida() ~= nil,
+        rede = info.rede,
+    }
     function O.prova() return PROVA_SALVAR ~= nil and PROVA_SALVAR() or "o salvar_sem_travar não está carregado" end
     for nome in pairs(partes) do
         if ligadas[nome] == true then O.ligar(nome, true) end

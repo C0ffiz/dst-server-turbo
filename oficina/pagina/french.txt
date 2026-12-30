@@ -11,6 +11,14 @@ Mod serveur : seul le serveur l'installe. Les joueurs reçoivent tout automatiqu
 [/list]
 Choisissez ce qui est activé au départ dans les options du mod. L'admin peut changer les deux en direct depuis le menu.
 
+[h1]Optimisations supplémentaires (facultatives)[/h1]
+Elles viennent d'un programme séparé, gratuit et open source, car un mod ne peut pas installer de programmes. Seule la personne qui héberge le serveur ou le monde l'installe ; les joueurs n'ont rien à faire.
+[list]
+[*][b]Moteur accéléré[/b] : Windows et Linux.
+[*][b]Sauvegarde fluide[/b] et [b]grandes pages mémoire[/b] : Linux uniquement.
+[/list]
+Le panneau montre ce qui est actif et a un bouton qui ouvre le [url=https://github.com/C0ffiz/dst-server-turbo/blob/main/docs/install/fr.md]guide pas à pas[/url]. Le programme n'a aucun lien avec Klei et vient sans garantie.
+
 [h1]Pour moi[/h1]
 Chacun fait ses choix, enregistrés sur son propre PC :
 [list]
@@ -42,7 +50,7 @@ Visible par l'admin seulement. Active et désactive les optimisations en direct,
 [h1]Bon à savoir[/h1]
 [list]
 [*]S'ouvre aussi avec [b]/panel[/b] dans le chat, ou depuis les commandes du serveur dans le menu pause, pour les joueurs à la manette.
-[*]Fonctionne sous Windows et sous Linux, sur les serveurs dédiés et dans les mondes que vous hébergez depuis le jeu. La « sauvegarde fluide » a besoin d'un programme qui ne tourne qu'à côté du serveur Linux de l'auteur ; ailleurs, elle n'apparaît pas.
+[*]Fonctionne sous Windows et sous Linux, sur les serveurs dédiés et dans les mondes que vous hébergez depuis le jeu.
 [*]Ce mod ne change la limite de FPS de personne.
 [*]Dans toutes les langues du jeu.
 [/list]

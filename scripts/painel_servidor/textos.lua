@@ -15,6 +15,7 @@ for k, v in pairs(require("painel_servidor/textos/en")) do T[k] = v end
 if nome ~= "en" and PRONTOS[nome] then
     for k, v in pairs(require("painel_servidor/textos/" .. nome)) do T[k] = v end
 end
+T.idioma = PRONTOS[nome] and nome or "en"
 if codigo == "mex" then T.virgula = "." end -- no México o número se escreve com ponto
 
 -- 2.65 -> "2,7"

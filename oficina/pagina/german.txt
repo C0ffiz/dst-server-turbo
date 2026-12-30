@@ -11,6 +11,14 @@ Server-Mod: Nur der Server installiert ihn. Wer beitritt, bekommt alles automati
 [/list]
 Was anfangs an ist, bestimmst du in den Mod-Optionen. Der Admin kann beides im laufenden Spiel über das Menü umschalten.
 
+[h1]Zusätzliche Optimierungen (optional)[/h1]
+Sie stecken in einem eigenen, kostenlosen Open-Source-Programm, denn eine Mod kann keine Programme installieren. Nur wer den Server oder die Welt hostet, installiert es; Mitspieler müssen nichts tun.
+[list]
+[*][b]Schnellere Engine[/b]: Windows und Linux.
+[*][b]Ruckelfrei speichern[/b] und [b]große Speicherseiten[/b]: nur Linux.
+[/list]
+Das Panel zeigt, was aktiv ist, und hat eine Schaltfläche, die die [url=https://github.com/C0ffiz/dst-server-turbo/blob/main/docs/install/de.md]Schritt-für-Schritt-Anleitung[/url] öffnet. Das Programm steht in keiner Verbindung zu Klei und kommt ohne Garantie.
+
 [h1]Für mich[/h1]
 Jeder wählt selbst, gespeichert auf dem eigenen PC:
 [list]
@@ -42,7 +50,7 @@ Nur für den Admin sichtbar. Schaltet die Optimierungen im laufenden Spiel ein u
 [h1]Gut zu wissen[/h1]
 [list]
 [*]Öffnet sich auch mit [b]/panel[/b] im Chat oder über die Serverbefehle im Pausenmenü, für Spieler mit Controller.
-[*]Läuft unter Windows und Linux, auf dedizierten Servern und in den Welten, die du im Spiel hostest. „Ruckelfrei speichern“ braucht ein Programm, das nur neben dem Linux-Server des Autors läuft; auf anderen Servern erscheint es nicht.
+[*]Läuft unter Windows und Linux, auf dedizierten Servern und in den Welten, die du im Spiel hostest.
 [*]Dieser Mod ändert bei niemandem das FPS-Limit.
 [*]In allen Sprachen des Spiels.
 [/list]

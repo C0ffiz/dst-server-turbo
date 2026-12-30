@@ -1,0 +1,74 @@
+#!/bin/sh
+# DST Server Turbo: starts a Don't Starve Together dedicated server (Linux, 64-bit) with the extra optimizations.
+# Put it in front of the command you already use:
+#
+#   turbo ./dontstarve_dedicated_server_nullrenderer_x64 -cluster Cluster_1 -shard Master
+#
+# Nothing in the game's folder is changed. To go back, use your old command. Settings are in turbo.conf, next to this file.
+here=$(CDPATH= cd -- "$(dirname -- "$(readlink -f -- "$0")")" && pwd) || exit 1
+say() { echo "[turbo] $*" >&2; }
+[ $# -ge 1 ] || { sed -n '2,7s/^# \{0,1\}//p' "$0"; exit 1; }
+
+server=$1
+shift
+case $server in
+  */*) ;;
+  *) [ -f "./$server" ] && server=./$server ;;
+esac
+[ -f "$server" ] || { say "server not found: $server"; exit 1; }
+
+ENGINE=1 SAVE=1 PAGES=1 METER=1
+[ -f "$here/turbo.conf" ] && . "$here/turbo.conf"
+
+# The game looks for ../data from where it is started.
+case $server in
+  ./*) ;;
+  *) [ -d ../data ] || { cd -- "$(dirname -- "$server")" || exit 1; server=./$(basename -- "$server"); } ;;
+esac
+
+if [ "$(uname -s)" != Linux ] || [ "$(uname -m)" != x86_64 ]; then
+  say "this package is for 64-bit Linux (x86_64): starting without it"
+  exec "$server" "$@"
+fi
+if [ "$(od -An -tu1 -j4 -N1 "$server" 2>/dev/null | tr -d ' ')" != 2 ]; then
+  say "this is the 32-bit server. Use the one in the bin64 folder: starting without the optimizations"
+  exec "$server" "$@"
+fi
+
+shard=server
+previous=
+for a in "$@"; do
+  [ "$previous" = -shard ] && shard=$(printf %s "$a" | tr -cd 'A-Za-z0-9_-')
+  previous=$a
+done
+
+preload= list=
+if [ -f "$here/lib/nativo.so" ] && [ "$SAVE$PAGES$METER" != 000 ]; then
+  preload=$here/lib/nativo.so
+  [ "$SAVE" = 1 ] && { export OTIMIZADOR_SALVAR=1; list="$list save"; }
+  if [ "$PAGES" = 1 ]; then
+    export OTIMIZADOR_PAGINAS=1 GLIBC_TUNABLES="${GLIBC_TUNABLES:+$GLIBC_TUNABLES:}glibc.malloc.hugetlb=1"
+    list="$list pages"
+  fi
+  if [ "$METER" = 1 ] && mkdir -p "$here/log" 2>/dev/null && [ -w "$here/log" ]; then
+    export OTIMIZADOR_SAIDA="$here/log/$shard"
+    list="$list meter"
+  fi
+fi
+if [ "$ENGINE" = 1 ]; then
+  engine=
+  for e in "$here"/engine/*/libstarvejit_dst.so; do [ -f "$e" ] && engine=$e; done
+  if [ -n "$engine" ]; then
+    # The engine checks the game's version by itself. If it does not know it, the game runs as usual.
+    export STARVEJIT_REPORTS=0
+    [ "$PAGES" = 1 ] && export STARVEJIT_EAGER_THP=1
+    preload=${preload:+$preload:}$engine
+    list="$list engine"
+  fi
+fi
+say "$shard:${list:- nothing turned on}"
+if [ -n "$preload" ]; then
+  LD_PRELOAD=$preload${LD_PRELOAD:+:$LD_PRELOAD}
+  export LD_PRELOAD
+fi
+exec "$server" "$@"
