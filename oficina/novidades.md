@@ -2,6 +2,20 @@
 
 Uma parte por versão, com a mais nova em cima. O texto da versão vai para a aba de notas da Oficina.
 
+## 1.3.0
+
+The Graphics page became two, World and Screen, with 28 options. New: snow off the ground and off everything, trees and plants that stand still, brighter days, dusks, nights and caves, sanity and season colors, water drops, damage, cold and heat frames, clouds, shaking and flashes. The new Camera turn option raises FPS while turning the view: 61 to 93 with Fast and 105 with Instant on the author's PC.
+
+New Mods page: turn your own client mods on or off during the game, and Reconnect and apply brings you back to the same place with the change done, without the menu.
+
+The load meter now works on any server, on Windows and on Linux.
+
+A página de Gráficos virou duas, Mundo e Tela, com 28 opções. Novas: tirar a neve do chão e de todas as coisas, árvores e plantas paradas, dia, tarde, noite e cavernas mais claros, cores da sanidade e da estação, gotas, molduras de dano, frio e calor, nuvens, tremor e clarões. A opção nova Giro da câmera aumenta o FPS enquanto a vista gira: de 61 para 93 no Rápido e 105 no Direto, no PC do autor.
+
+Página nova de Mods: ligue ou desligue os seus mods de cliente durante a partida, e o Reconectar e aplicar traz você de volta ao mesmo lugar com a troca feita, sem passar pelo menu.
+
+O medidor de carga agora funciona em qualquer servidor, no Windows e no Linux.
+
 ## 1.2.0
 
 New Graphics page in the menu, for each player and only on their own screen: four presets, or shadows, leaves, dark edges, bloom, distortion, rain, snow, pollen, fire and smoke, sea waves and textures one by one, with your FPS in sight. Leaving the server puts everything back, except small textures, which is the game's own option.

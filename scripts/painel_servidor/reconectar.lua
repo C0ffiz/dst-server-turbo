@@ -1,0 +1,164 @@
+-- Sair do servidor e voltar a ele sem passar pelo menu, para trocar mods no meio da partida. É o mesmo do Workshop Weaver
+-- (ww_reconnect.lua), com o mesmo arquivo e a mesma marca: com os dois ligados, só um põe os ganchos.
+--
+-- A cada recomeço dos scripts o jogo relê a lista de mods e as configurações do disco. Medido em 30/12/2026:
+-- * Sem sair antes, o pedido novo chega enquanto o servidor ainda guarda o personagem, e ele recusa. Por isso: sair, esperar,
+--   conectar, e insistir se recusar.
+-- * As cavernas têm uma senha interna, mesmo que o servidor não tenha nenhuma: quem chama direto nelas é recusado. Entra-se
+--   sempre pela superfície, que manda cada um para onde está o personagem.
+-- * O endereço da superfície só se vê de lá, e some depois de uma reconexão. Por isso ele fica guardado pela sessão da
+--   superfície, que o jogo informa também nas cavernas. A senha nunca: ela só passa do teclado para o jogo, como na janela dele.
+-- O Weaver também anota o endereço usado no menu ("pending"); este mod não está lá, então só o aproveita.
+local json = require("json")
+
+local R = { ESPERA = 1.5, REPETE = 2, VEZES = 5 }
+
+local ARQUIVO, MARCA = "reconnect_address", "DST_RECONNECT_HOOKED"
+local RECENTE = 600             -- por quanto tempo um endereço usado no menu ainda pode ser o deste mundo
+local GUARDAR = 20              -- quantos servidores lembrar
+
+-- conhecidos[sessão da superfície] = { ip, port, net, pass = tem senha, at }; menu = o último usado no menu
+local conhecidos, menu = {}, nil
+
+local function vale(a) return type(a) == "table" and type(a.ip) == "string" and a.ip ~= "" and type(a.port) == "number" and a.port > 0 end
+
+local function ler()
+    TheSim:GetPersistentString(ARQUIVO, function(ok, texto)
+        local certo, t = pcall(json.decode, ok and texto or "")
+        if not certo or type(t) ~= "table" or type(t.known) ~= "table" then return end
+        conhecidos, menu = {}, vale(t.pending) and t.pending or nil
+        for sessao, a in pairs(t.known) do
+            if type(sessao) == "string" and vale(a) then conhecidos[sessao] = a end
+        end
+    end)
+end
+
+local function gravar()
+    local ordem = {}
+    for sessao in pairs(conhecidos) do ordem[#ordem + 1] = sessao end
+    table.sort(ordem, function(a, b) return (conhecidos[a].at or 0) > (conhecidos[b].at or 0) end)
+    for i = GUARDAR + 1, #ordem do conhecidos[ordem[i]] = nil end
+    TheSim:SetPersistentString(ARQUIVO, json.encode({ known = conhecidos, pending = menu }), false)
+end
+
+local function depois(segundos, fn)
+    staticScheduler:ExecuteInTime(segundos, function()
+        local ok, erro = pcall(fn)
+        if not ok then print("[Painel] ERRO em reconectar: " .. tostring(erro)) end
+    end)
+end
+
+-- a sessão da superfície, que é a do servidor inteiro, e se o jogador está nela
+local function sessao()
+    local mundo = rawget(_G, "TheWorld")
+    local estado = mundo ~= nil and mundo.net ~= nil and mundo.net.components.shardstate or nil
+    local id = estado ~= nil and estado:GetMasterSessionId() or nil
+    if type(id) == "string" and id ~= "" then return id, id == TheNet:GetSessionIdentifier() end
+end
+
+-- o servidor em que o jogador está; nil se não dá para saber, ou se o mundo é dele
+function R.endereco()
+    if not TheNet:GetIsClient() or TheNet:GetIsHosting() then return nil end
+    local id, superficie = sessao()
+    if id == nil then return nil end
+    ler() -- o Workshop Weaver também anota
+    local l, novo = TheNet:GetServerListing(), nil
+    if superficie and vale(l) then
+        novo = { ip = l.ip, port = l.port, net = l.steamnat == true and l.steamnatstr or "" }
+    elseif menu ~= nil and os.time() - (menu.at or 0) < RECENTE and (not vale(l) or l.ip == menu.ip) then
+        novo = { ip = menu.ip, port = menu.port, net = menu.net or "", pass = menu.pass }
+    end
+    if novo ~= nil then
+        if superficie then novo.pass = TheNet:GetServerHasPassword() == true end
+        local a = conhecidos[id]
+        if menu ~= nil or a == nil or a.ip ~= novo.ip or a.port ~= novo.port or a.net ~= novo.net or a.pass ~= novo.pass then
+            novo.at, menu = os.time(), nil
+            conhecidos[id] = novo
+            gravar()
+        end
+    end
+    return conhecidos[id]
+end
+
+-- nas cavernas, e sem saber por onde se entra: basta passar uma vez pela superfície
+function R.falta_superficie()
+    local id, superficie = sessao()
+    return id ~= nil and not superficie and TheNet:GetIsClient() and R.endereco() == nil
+end
+
+function R.pode() return R.endereco() ~= nil end
+
+-- nas cavernas o jogo sempre diz que tem senha (a interna delas): vale o que se viu na superfície
+function R.tem_senha()
+    local _, superficie = sessao()
+    if superficie then return TheNet:GetServerHasPassword() == true end
+    local a = R.endereco()
+    return a == nil or a.pass ~= false
+end
+
+-- ww_try marca que a entrada é nossa: a troca de mundo do próprio jogo fica como sempre foi
+local function entrar(para, senha, vez)
+    StartNextInstance({ reset_action = RESET_ACTION.JOIN_SERVER, serverIp = para.ip, serverPort = para.port, serverPassword = senha or "",
+        serverNetId = para.net or "", ww_try = vez })
+end
+
+-- a janela de senha do próprio jogo
+function R.pedir_senha(pronto, desistiu)
+    local S = STRINGS.UI.SERVERLISTINGSCREEN
+    local tela
+    local function ok()
+        local senha = tela:GetActualString()
+        TheFrontEnd:PopScreen(tela)
+        pronto(senha)
+    end
+    tela = require("screens/redux/inputdialog")(S.PASSWORDREQUIRED, { { text = S.JOIN, cb = ok }, { text = S.CANCEL, cb = function()
+        TheFrontEnd:PopScreen(tela)
+        if desistiu ~= nil then desistiu() end
+    end } }, true)
+    tela.edit_text.OnTextEntered = function()
+        if tela:GetActualString() ~= "" then ok() else tela.edit_text:SetEditing(true) end
+    end
+    if not Profile:GetShowPasswordEnabled() then tela.edit_text:SetPassword(true) end
+    TheFrontEnd:PushScreen(tela)
+    tela.edit_text:SetForceEdit(true)
+    tela.edit_text:OnControl(CONTROL_ACCEPT, false)
+end
+
+-- A senha é pedida antes de sair: quem cancelar continua no mundo.
+function R.reconectar()
+    local para = R.endereco()
+    if para == nil then return end
+    local function ir(senha)
+        KnownModIndex:Save(function()
+            local carregando = rawget(_G, "ShowLoading")
+            if carregando ~= nil then carregando() end
+            if ThePlayer ~= nil then SerializeUserSession(ThePlayer) end -- o mapa já visto, como ao trocar de mundo
+            TheNet:Disconnect(true)
+            depois(R.ESPERA, function() entrar(para, senha, 1) end)
+        end)
+    end
+    if R.tem_senha() then R.pedir_senha(ir) else ir("") end
+end
+
+-- Chamada ao carregar o mod.
+function R.ligar()
+    if rawget(_G, MARCA) then return end
+    rawset(_G, MARCA, true)
+    depois(5, R.endereco) -- já no mundo, anota de quem é o endereço
+
+    local S = Settings
+    if type(S) ~= "table" or S.reset_action ~= RESET_ACTION.JOIN_SERVER or S.ww_try == nil then return end
+    local para, avisar = { ip = S.serverIp, port = S.serverPort, net = S.serverNetId }, OnNetworkDisconnect
+    rawset(_G, "OnNetworkDisconnect", function(motivo, ...)
+        local args, n = { ... }, select("#", ...)
+        local function desistir() return avisar(motivo, unpack(args, 1, n)) end
+        if motivo == "ID_DST_INCOMING_CONNECTIONS_DISABLED" and S.ww_try < R.VEZES then
+            return depois(R.REPETE, function() entrar(para, S.serverPassword, S.ww_try + 1) end)
+        elseif motivo == "ID_INVALID_PASSWORD" and pcall(R.pedir_senha, function(senha) entrar(para, senha, S.ww_try) end, desistir) then
+            return
+        end
+        return desistir()
+    end)
+end
+
+return R

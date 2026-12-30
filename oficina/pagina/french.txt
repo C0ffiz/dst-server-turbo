@@ -21,13 +21,17 @@ Chacun fait ses choix, enregistrés sur son propre PC :
 [*][b]Taille de l'icône[/b] : pour déplacer l'icône, maintenez-la et faites-la glisser.
 [/list]
 
-[h1]Graphismes[/h1]
-Chaque joueur fait son choix, sur son propre écran et seulement sur ce serveur, pour gagner des FPS sur un PC modeste :
+[h1]Monde et Écran[/h1]
+Chaque joueur retire ce qui le gêne, sur son propre écran et seulement sur ce serveur :
 [list]
-[*][b]Préréglages[/b] : Normal, Léger, Performance ou Minimum, d'un seul coup.
-[*][b]Ou un par un[/b] : ombres, ombres de la végétation, feuilles à l'écran, chute des feuilles, bords sombres, flou lumineux, distorsion, pluie, neige, pollen, feu et fumée, vagues et petites textures.
-[*]Vos FPS s'affichent au même endroit, pour voir ce que chaque choix apporte.
+[*][b]Monde[/b] : ombres, arbres et plantes qui bougent, chute des feuilles, vagues, feu et fumée, pluie, pollen, la neige qui tombe et celle qui recouvre tout. Le jour, le soir, la nuit et les grottes peuvent aussi être plus clairs.
+[*][b]Écran[/b] : feuilles, gouttes, bords sombres, cadres de dégâts, de froid et de chaleur, nuages, secousses, flashs, couleurs de la folie et de saison, flou lumineux, distorsion et petites textures.
+[*][b]Rotation de caméra[/b] : tourner la vue fait le plus chuter les FPS. Sur le PC de l'auteur, en tournant sans arrêt, on passe de 61 à 93 FPS avec Rapide et à 105 avec Direct.
+[*][b]Préréglages[/b] : Normal, Léger, Performance ou Minimum, d'un seul coup, avec vos FPS sous les yeux.
 [/list]
+
+[h1]Mods[/h1]
+Les mods client installés sur votre propre PC, dans une seule liste. Activez-les ou désactivez-les sans quitter la partie, puis [b]Reconnecter et appliquer[/b] vous fait sortir et revenir au même endroit, changement fait, en 20 secondes environ et sans passer par le menu. Si le serveur a un mot de passe, le jeu le redemande ; le mod ne l'enregistre jamais.
 
 [h1]Serveur[/h1]
 Sa charge actuelle, le pire cycle, la vitesse du jeu, la mémoire, qui se trouve de votre côté du monde et ce qui est activé.
@@ -38,7 +42,7 @@ Visible par l'admin seulement. Active et désactive les optimisations en direct,
 [h1]Bon à savoir[/h1]
 [list]
 [*]S'ouvre aussi avec [b]/panel[/b] dans le chat, ou depuis les commandes du serveur dans le menu pause, pour les joueurs à la manette.
-[*]La charge du serveur et la « sauvegarde fluide » demandent un programme qui tourne à côté du serveur de l'auteur. Ailleurs, ces parties sont indiquées comme indisponibles.
+[*]Fonctionne sur les serveurs dédiés sous Windows et sous Linux. La « sauvegarde fluide » a besoin d'un programme qui ne tourne qu'à côté du serveur Linux de l'auteur ; ailleurs, elle n'apparaît pas.
 [*]Ce mod ne change la limite de FPS de personne.
 [*]Dans toutes les langues du jeu.
 [/list]

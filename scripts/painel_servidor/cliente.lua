@@ -3,6 +3,7 @@
 local json = require("json")
 local T = require("painel_servidor/textos")
 local graficos = require("painel_servidor/graficos")
+local reconectar = require("painel_servidor/reconectar")
 
 local NOME = "painel_servidor"
 local PADRAO = { medidor = 1, avisar = false, juntar = true, tamanho = 2 } -- x e y só existem depois que ele arrasta o ícone
@@ -10,7 +11,7 @@ local SEGUIDAS = 3              -- medidas ruins seguidas para avisar
 local DESCANSO = 120            -- segundos entre um aviso e outro
 local TRAVA = 700               -- ms parado que merece aviso
 
-local C = { textos = T, graficos = graficos, versao = "?", opcoes = {}, srv = nil, m = nil, icone = nil, tela = nil, fps = nil }
+local C = { textos = T, graficos = graficos, reconectar = reconectar, versao = "?", opcoes = {}, srv = nil, m = nil, icone = nil, tela = nil, fps = nil }
 
 ------------------------------------------------------------------
 -- opções do jogador
@@ -43,6 +44,11 @@ function C.mudar(nome, valor)
     C.redesenhar()
 end
 
+-- Os filtros de tela entram com o mundo ainda nascendo, para saber tudo o que o jogo pediu desde o começo.
+function C.preparar(mundo)
+    graficos.preparar(mundo)
+end
+
 function C.mudar_grafico(nome, valor)
     graficos.mudar(nome, valor)
     C.guardar()
@@ -59,6 +65,8 @@ function C.compensar_atraso(ligar)
     Profile:Save()
     if ThePlayer ~= nil and ThePlayer.EnableMovementPrediction ~= nil then ThePlayer:EnableMovementPrediction(ligar) end
 end
+
+reconectar.ligar()
 
 function C.redesenhar()
     if C.icone ~= nil and C.icone.inst:IsValid() then C.icone:Atualizar() end

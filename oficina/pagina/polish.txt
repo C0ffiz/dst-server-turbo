@@ -21,13 +21,17 @@ Każdy wybiera po swojemu, a wybór zapisuje się na jego komputerze:
 [*][b]Rozmiar ikony[/b]: aby przenieść ikonę, przytrzymaj ją i przeciągnij.
 [/list]
 
-[h1]Grafika[/h1]
-Każdy gracz wybiera swoje, na własnym ekranie i tylko na tym serwerze, żeby zyskać FPS na słabszym komputerze:
+[h1]Świat i Ekran[/h1]
+Każdy gracz wyłącza to, co mu przeszkadza, na własnym ekranie i tylko na tym serwerze:
 [list]
-[*][b]Zestawy[/b]: Normalny, Lekki, Wydajność lub Minimum, wszystko naraz.
-[*][b]Albo po kolei[/b]: cienie, cienie koron drzew, liście na ekranie, spadające liście, ciemne brzegi, poświata, zniekształcenia, deszcz, śnieg, pyłek, ogień i dym, fale morskie i małe tekstury.
-[*]Twoje FPS widać tuż obok, więc od razu wiadomo, co daje każda zmiana.
+[*][b]Świat[/b]: cienie, kołyszące się drzewa i rośliny, spadające liście, fale, ogień i dym, deszcz, pyłek, padający śnieg i ten, który leży na wszystkim. Dzień, zmierzch, noc i jaskinie mogą też być jaśniejsze.
+[*][b]Ekran[/b]: liście, krople, ciemne brzegi, ramki obrażeń, zimna i gorąca, chmury, wstrząsy, błyski, kolory szaleństwa i pory roku, poświata, zniekształcenia i małe tekstury.
+[*][b]Obrót kamery[/b]: obracanie widoku najbardziej obniża FPS. Na komputerze autora przy ciągłym obracaniu było to 61 FPS, 93 z opcją Szybki i 105 z opcją Od razu.
+[*][b]Zestawy[/b]: Normalny, Lekki, Wydajność lub Minimum, wszystko naraz, z twoimi FPS na widoku.
 [/list]
+
+[h1]Mody[/h1]
+Mody klienta zainstalowane na twoim komputerze, na jednej liście. Włączaj je i wyłączaj bez wychodzenia z gry, a [b]Połącz i zastosuj[/b] wyprowadzi cię i sprowadzi w to samo miejsce ze zmienionymi modami, w około 20 sekund i bez menu. Jeśli serwer ma hasło, gra zapyta o nie ponownie; mod nigdy go nie zapisuje.
 
 [h1]Serwer[/h1]
 Jak bardzo jest teraz obciążony, najgorszy cykl, szybkość gry, pamięć, kto jest w twojej części świata i co jest włączone.
@@ -38,7 +42,7 @@ Widzi to tylko administrator. Włącza i wyłącza optymalizacje w trakcie gry, 
 [h1]Warto wiedzieć[/h1]
 [list]
 [*]Otwiera się też przez [b]/panel[/b] na czacie albo z poleceń serwera w menu pauzy, dla grających na padzie.
-[*]Obciążenie serwera i „zapis bez zacięć” wymagają programu działającego obok serwera autora. Na innych serwerach te części są oznaczone jako niedostępne.
+[*]Działa na serwerach dedykowanych na Windowsie i Linuksie. „Zapis bez zacięć” wymaga programu, który działa tylko obok serwera autora na Linuksie; na innych się nie pokazuje.
 [*]Ten mod nie zmienia nikomu limitu FPS.
 [*]We wszystkich językach gry.
 [/list]

@@ -25,7 +25,7 @@ T.test("tudo cabe, com os números no maior tamanho", function()
     conferir(H.cliente.icone, "medidor")
     H.cliente.abrir()
     H.cliente.medida(1, 134.5, 1234, .05, 15360, 64)
-    for i = 1, 4 do
+    for i = 1, 6 do
         H.aba(i)
         conferir(H.pagina(), "aba " .. i)
         for _, l in ipairs(H.pagina().linhas) do
@@ -38,7 +38,7 @@ T.test("tudo cabe, com os números no maior tamanho", function()
         local r = ENGINE.rec_of(aba.text)
         T.ok(HOST.text_width(tostring(r.font), r.tsize, r.text) <= 158, "aba " .. i .. " larga demais: " .. r.text)
     end
-    H.aba(3)
+    H.aba(5)
     H.pagina().fechar:SetFocus()
     -- na página do servidor, nome e valor dividem a mesma linha
     local por_y = {}
@@ -56,7 +56,7 @@ end)
 T.test("vitrine", function()
     H.cliente.mudar("tamanho", 2)
     H.cliente.medida(.08, 2.6, 19, 1, 1536, 3)
-    for i = 1, 4 do
+    for i = 1, 6 do
         H.aba(i)
         H.cliente.fps = 60
         H.pagina():Numeros()

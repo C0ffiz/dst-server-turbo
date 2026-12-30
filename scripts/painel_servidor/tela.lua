@@ -1,4 +1,4 @@
--- O menu: "Para mim", "Gráficos", "Servidor" e, só para o administrador, "Para todos". A partida continua com ele aberto.
+-- O menu: "Para mim", "Mundo", "Tela", "Mods", "Servidor" e, só para o administrador, "Para todos". A partida continua com ele aberto.
 local Screen = require("widgets/screen")
 local Widget = require("widgets/widget")
 local Image = require("widgets/image")
@@ -8,8 +8,7 @@ local HeaderTabs = require("widgets/redux/headertabs")
 local TEMPLATES = require("widgets/redux/templates")
 local T = require("painel_servidor/textos")
 
-local JANELA_W, JANELA_H = 680, 470
-local LARGA_W = 830                     -- na página dos gráficos, que tem duas colunas
+local JANELA_W, JANELA_H = 1000, 470
 local LINHA_W, LINHA_H, PASSO = 590, 46, 50
 local TOPO = 98                         -- centro da primeira linha
 local COLUNA, LADO = 268, 160           -- na página do servidor: largura e centro das duas colunas
@@ -35,6 +34,7 @@ local Tela = Class(Screen, function(self, cliente)
     self.janela:SetBackgroundTint(.09, .07, .05, .92)
 
     self.dica = self.raiz:AddChild(Text(CHATFONT, 21, "", UICOLOURS.IVORY))
+    self.dica:SetRegionSize(JANELA_W - 70, 48)
     self.dica:SetPosition(0, -168)
     self.dica:EnableWordWrap(true)
     self.dica:SetHAlign(ANCHOR_MIDDLE)
@@ -57,6 +57,11 @@ function Tela:Dica()
     local texto = self.nota
     for _, l in ipairs(self.linhas) do
         if l.focus then texto = l.dica end
+    end
+    if self.lista ~= nil then
+        for _, w in ipairs(self.lista:GetListWidgets()) do
+            if w.fundo.focus and w.mod ~= nil then texto = w.mod.aviso or w.dica end
+        end
     end
     self.dica:SetString(texto or "")
 end
@@ -149,25 +154,43 @@ function Tela:Mim()
     self:Opcao(5, T.tamanho, T.tamanho_dica, lista(T.tamanho_opcoes, 1), o.tamanho, function(v) c.mudar("tamanho", v) end)
 end
 
-function Tela:Graficos()
+-- As duas páginas do que cada um vê: na primeira linha, o preset e o FPS; embaixo, as opções em duas colunas.
+local PAGINA_DE = {
+    mundo = { { "sombras", "copas", "arvores", "plantas", "folhas", "ondas", "particulas" },
+        { "chuva", "neve", "neve_chao", "polen", "luz_dia", "luz_tarde", "luz_noite" } },
+    tela = { { "copas_tela", "gotas_tela", "bordas", "dano", "frio_calor", "nuvens", "tremor" },
+        { "sanidade", "cores", "brilho", "distorcao", "claroes", "giro", "texturas" } },
+}
+-- as que o jogo também tem usam o nome e a explicação dele
+local DO_JOGO = { copas = "DYNAMIC_TREE_SHADOWS", brilho = "BLOOM", distorcao = "DISTORTION", tremor = "SCREENSHAKE", claroes = "SCREEN_FLASH_INTENSITY",
+    texturas = "SMALLTEXTURES" }
+
+-- os valores de uma opção com os textos deles
+local function escolhas(nome, valores)
+    local r = {}
+    for i, v in ipairs(valores) do
+        local texto
+        if type(v) == "boolean" then
+            texto = v and T.ligado or T.desligado
+        elseif nome == "giro" then
+            texto = T.giros[i]
+        elseif nome:find("^luz_") then
+            texto = v == 0 and T.quantias[1] or string.format("+%d%%", v)
+        else
+            texto = v > 0 and T.quantias[i] or T.desligado
+        end
+        r[i] = { text = texto, data = v }
+    end
+    return r
+end
+
+function Tela:Visual(qual)
     local c, G = self.c, self.c.graficos
     self.nota = T.nota_graficos
-    self.grade = { {}, {} } -- na primeira linha, o preset e o FPS; embaixo, as opções em duas colunas
-    local liga = sim_nao(T.ligado, T.desligado)
-    local quanto = {}
-    for i, v in ipairs(G.QUANTIAS) do quanto[i] = { text = v > 0 and T.quantias[i] or T.desligado, data = v } end
-
+    self.grade = { {}, {} }
     local function linha(coluna, n, ...)
         local l = self:Linha((coluna * 2 - 3) * (METADE.w / 2 + 4), TOPO + 12 - (n - 1) * 33, METADE, ...)
         self.grade[coluna][n] = l
-        return l
-    end
-    local function opcao(coluna, n, nome, texto, dica, opcoes)
-        local l = linha(coluna, n, texto, dica, opcoes, G.opcoes[nome], function(v)
-            c.mudar_grafico(nome, v)
-            self:Preset()
-        end)
-        l.grafico = nome
         return l
     end
 
@@ -182,28 +205,106 @@ function Tela:Graficos()
         self:Preset()
     end)
     self.preset.nome:SetColour(unpack(UICOLOURS.GOLD_SELECTED))
-
-    local dicas = STRINGS.UI.OPTIONS.TOOLTIPS
-    local sombras = opcao(1, 2, "sombras", T.sombras, G.tem_sombras() and T.sombras_dica or T.indisponivel, liga)
-    if not G.tem_sombras() then sombras.giro:Disable() end
-    opcao(1, 3, "copas", nome_do_jogo("DYNAMIC_TREE_SHADOWS"), dicas.DYNAMIC_TREE_SHADOWS, liga)
-    opcao(1, 4, "copas_tela", T.copas_tela, T.copas_tela_dica, liga)
-    opcao(1, 5, "folhas", T.folhas, T.folhas_dica, liga)
-    opcao(1, 6, "bordas", T.bordas, T.bordas_dica, liga)
-    opcao(1, 7, "brilho", nome_do_jogo("BLOOM"), dicas.BLOOM, liga)
-    opcao(1, 8, "distorcao", nome_do_jogo("DISTORTION"), dicas.DISTORTION, liga)
-    opcao(2, 2, "chuva", T.chuva, T.chuva_dica, quanto)
-    opcao(2, 3, "neve", T.neve, T.neve_dica, quanto)
-    opcao(2, 4, "polen", T.polen, T.polen_dica, quanto)
-    opcao(2, 5, "particulas", T.particulas, T.particulas_dica, quanto)
-    opcao(2, 6, "ondas", T.ondas, T.ondas_dica, quanto)
-    linha(2, 7, nome_do_jogo("SMALLTEXTURES"), T.texturas_dica, liga, G.texturas_pequenas(), function(v) G.texturas_pequenas(v) end)
-
     -- para ver o efeito de cada escolha na hora
     self.quadros = rotulo(self.pagina, "", METADE.w / 2 + 4, TOPO + 12, METADE.w - 30, nil, UICOLOURS.IVORY, 23)
+
+    for coluna, nomes in ipairs(PAGINA_DE[qual]) do
+        for i, nome in ipairs(nomes) do
+            local jogo = DO_JOGO[nome]
+            local titulo = jogo ~= nil and nome_do_jogo(jogo) or T[nome]
+            local dica = T[nome .. "_dica"] or jogo ~= nil and STRINGS.UI.OPTIONS.TOOLTIPS[jogo] or T.luz_dica
+            if nome == "texturas" then
+                linha(coluna, i + 1, titulo, dica, escolhas(nome, { false, true }), G.texturas_pequenas(), function(v) G.texturas_pequenas(v) end)
+            else
+                local pode = G.pode(nome)
+                local l = linha(coluna, i + 1, titulo, pode and dica or T.indisponivel, escolhas(nome, G.VALORES[nome]), G.opcoes[nome], function(v)
+                    c.mudar_grafico(nome, v)
+                    self:Preset()
+                end)
+                l.grafico = nome
+                if not pode then l.giro:Disable() end
+            end
+        end
+    end
     self:Quadros()
     self:Preset()
 end
+
+local MOD_W, MOD_H = 460, 40
+
+-- Os mods de cliente do próprio jogador. Clicar troca; vale quando ele reconectar.
+function Tela:Mods()
+    local M = require("painel_servidor/mods")
+    local mods = M.lista() or {}
+    self.nota = #mods > 0 and T.nota_mods or T.mods_nenhum
+
+    local function pintar(w)
+        local mod = w.mod
+        local sim = M.ligado(mod)
+        w.estado:SetString(sim and T.ligado or T.desligado)
+        w.estado:SetColour(unpack(sim and CORES[1] or UICOLOURS.IVORY_70))
+        w.nome:SetColour(unpack(M.mudou(mod) and UICOLOURS.GOLD_SELECTED or UICOLOURS.GOLD))
+    end
+    local function criar(_, i)
+        local w = Widget("mod" .. i)
+        w.fundo = w:AddChild(TEMPLATES.ListItemBackground(MOD_W - 10, MOD_H - 4, function()
+            if w.mod == nil then return end
+            local faltam = M.trocar(w.mod) or {}
+            w.mod.aviso = #faltam > 0 and string.format(T.mods_faltam, #faltam) or nil
+            for _, outra in ipairs(self.lista:GetListWidgets()) do if outra.mod ~= nil then pintar(outra) end end
+            self:Aplicar(M.mudancas(mods))
+            self:Dica()
+        end))
+        w.fundo.move_on_click = true
+        w.nome = rotulo(w, "", -55, 0, MOD_W - 150, nil, nil, 22)
+        w.estado = rotulo(w, "", MOD_W / 2 - 65, 0, 100, ANCHOR_RIGHT, UICOLOURS.IVORY, 22)
+        w.fundo:SetOnGainFocus(function() self:Dica() end)
+        w.fundo:SetOnLoseFocus(function() self:Dica() end)
+        w.focus_forward = w.fundo
+        return w
+    end
+    local function mostrar(_, w, mod)
+        w.mod = mod
+        if mod == nil then return w:Hide() end
+        w.dica = mod.titulo .. (mod.versao ~= "" and "  " .. mod.versao or "") .. (mod.autor ~= "" and "  (" .. mod.autor .. ")" or "")
+            .. (mod.barrado and "\n" .. T.mods_barrado or "")
+        w.nome:ResetRegionSize() -- com a caixa posta, o jogo mede a caixa em vez do texto, e não corta
+        w.nome:SetTruncatedString(mod.titulo, MOD_W - 160, nil, true)
+        w.nome:SetRegionSize(MOD_W - 150, 34)
+        w:Show()
+        pintar(w)
+        if w.fundo.focus and self.lista ~= nil then self:Dica() end -- rolou debaixo do mouse
+    end
+    self.lista = self.pagina:AddChild(TEMPLATES.ScrollingGrid(mods, { context = {}, widget_width = MOD_W, widget_height = MOD_H, num_visible_rows = 6,
+        num_columns = 2, item_ctor_fn = criar, apply_fn = mostrar, scrollbar_offset = 12, scrollbar_height_offset = -50, peek_percent = 0 }))
+    self.lista:SetPosition(-8, -4)
+
+    self.aplicar = self.pagina:AddChild(TEMPLATES.StandardButton(function() self:Reconectar() end, T.reconectar_aplicar, { 300, 42 }))
+    self.aplicar:SetPosition(290, -JANELA_H / 2 + 4)
+    self:Aplicar(M.mudancas(mods))
+end
+
+function Tela:Aplicar(quantas)
+    local pode = quantas > 0 and self.c.reconectar.pode()
+    if quantas > 0 and not pode then self.nota = self.c.reconectar.falta_superficie() and T.mods_suba or T.mods_sem_volta end
+    if pode then self.aplicar:Show() else self.aplicar:Hide() end
+    self.fechar:SetFocusChangeDir(MOVE_RIGHT, pode and self.aplicar or nil)
+end
+
+function Tela:Reconectar()
+    local R = self.c.reconectar
+    local texto = T.reconectar_texto .. (R.tem_senha() and " " .. T.reconectar_senha or "")
+    TheFrontEnd:PushScreen(require("screens/redux/popupdialog")(T.reconectar_aplicar, texto, {
+        { text = T.reconectar, cb = function()
+            TheFrontEnd:PopScreen()
+            R.reconectar()
+        end },
+        { text = STRINGS.UI.SERVERLISTINGSCREEN.CANCEL, cb = function() TheFrontEnd:PopScreen() end },
+    }))
+end
+
+function Tela:Mundo() self:Visual("mundo") end
+function Tela:NaTela() self:Visual("tela") end
 
 -- "Do meu jeito" só aparece na lista enquanto as escolhas não são as de nenhum preset
 function Tela:Preset()
@@ -238,6 +339,7 @@ function Tela:Servidor()
         return v
     end
     local info, op = self.c.srv.info or {}, self.c.srv.opcoes
+    local programa = info.motor ~= nil -- o que só existe com ele não aparece nos outros servidores
     linha("carga", T.carga, -1, 1)
     local fundo = barra(self.pagina, { 1, 1, 1, .12 })
     fundo:SetSize(COLUNA, 8)
@@ -247,20 +349,26 @@ function Tela:Servidor()
     linha("ciclo", T.ciclo, -1, 2.3)
     linha("pior", T.pior, -1, 3.3)
     linha("ritmo", T.ritmo, -1, 4.3)
-    linha("memoria", T.memoria, -1, 5.3)
-    linha("jogadores", T.jogadores, -1, 6.3)
-    linha(nil, T.rede, -1, 7.3):SetString(info.rede ~= nil and tostring(info.rede) or "-")
-    linha(nil, T.parte, -1, 8.3):SetString(self.c.srv.caverna and T.caverna or T.superficie)
+    if programa then
+        linha("memoria", T.memoria, -1, 5.3)
+        linha(nil, T.rede, -1, 7.3):SetString(info.rede ~= nil and tostring(info.rede) or "-")
+    end
+    linha("jogadores", T.jogadores, -1, programa and 6.3 or 5.3)
+    linha(nil, T.parte, -1, programa and 8.3 or 6.3):SetString(self.c.srv.caverna and T.caverna or T.superficie)
 
     rotulo(self.pagina, T.otimizacoes, LADO, TOPO + 6, COLUNA, nil, UICOLOURS.GOLD_SELECTED, 25)
-    for i, l in ipairs({ { T.motor, (info.motor or "") ~= "" }, { T.paginas, info.paginas == true }, { T.salvar, op.salvar_sem_travar == true },
-        { T.leve, op.leve == true }, { T.juntar_todos, op.juntar_itens == true } }) do
+    local otimizacoes = { { T.leve, op.leve == true }, { T.juntar_todos, op.juntar_itens == true } }
+    if programa then
+        otimizacoes = { { T.motor, info.motor ~= "" }, { T.paginas, info.paginas == true }, { T.salvar, op.salvar_sem_travar == true },
+            otimizacoes[1], otimizacoes[2] }
+    end
+    for i, l in ipairs(otimizacoes) do
         local v = linha(nil, l[1], 1, i + 1)
         v:SetString(l[2] and T.ligado or T.desligado)
         v:SetColour(unpack(l[2] and CORES[1] or UICOLOURS.IVORY_70))
     end
-    linha("ping", T.ping, 1, 7.3)
-    linha("fps", T.fps, 1, 8.3)
+    linha("ping", T.ping, 1, programa and 7.3 or 5.3)
+    linha("fps", T.fps, 1, programa and 8.3 or 6.3)
     self:Numeros()
 end
 
@@ -268,8 +376,9 @@ function Tela:Todos()
     local c, op = self.c, self.c.srv.opcoes
     self.nota = T.nota_todos
     local n = 0
-    for _, l in ipairs({ { "juntar_itens", T.juntar_todos, T.juntar_todos_dica }, { "leve", T.leve, T.leve_dica },
-        { "salvar_sem_travar", T.salvar, T.salvar_dica } }) do
+    local todas = { { "juntar_itens", T.juntar_todos, T.juntar_todos_dica }, { "leve", T.leve, T.leve_dica } }
+    if (self.c.srv.info or {}).motor ~= nil then todas[3] = { "salvar_sem_travar", T.salvar, T.salvar_dica } end
+    for _, l in ipairs(todas) do
         n = n + 1
         local nome = l[1]
         self[nome] = self:Opcao(n, l[2], op[nome] ~= nil and l[3] or T.indisponivel, sim_nao(T.ligado, T.desligado), op[nome] == true, function(v)
@@ -280,11 +389,11 @@ function Tela:Todos()
     self:Botao(4.3, T.salvar_agora, T.salvar_agora_dica, function() c.salvar_agora() end)
 end
 
-local PAGINAS = { mim = "Mim", graficos = "Graficos", servidor = "Servidor", todos = "Todos" }
+local PAGINAS = { mim = "Mim", mundo = "Mundo", tela = "NaTela", mods = "Mods", servidor = "Servidor", todos = "Todos" }
 
 function Tela:Montar(qual)
-    local abas = { "mim", "graficos", "servidor", self.c.srv.admin and "todos" or nil }
-    if qual == "todos" and #abas < 4 then qual = "mim" end
+    local abas = { "mim", "mundo", "tela", "mods", "servidor", self.c.srv.admin and "todos" or nil }
+    if qual == "todos" and #abas < 6 then qual = "mim" end
     if self.abas == nil or #self.nomes ~= #abas then
         if self.abas ~= nil then self.abas:Kill() end
         local itens = {}
@@ -299,9 +408,8 @@ function Tela:Montar(qual)
     if self.pagina ~= nil then self.pagina:Kill() end
     self.atual, self.linhas, self.nota = qual, {}, nil
     self.numeros, self.barra, self.juntar, self.grade, self.preset, self.quadros = nil, nil, nil, nil, nil, nil
-    local largura = qual == "graficos" and LARGA_W or JANELA_W
-    self.janela:SetSize(largura, JANELA_H)
-    self.dica:SetRegionSize(largura - 70, 48)
+    self.lista, self.aplicar = nil, nil
+    self.fechar:SetFocusChangeDir(MOVE_RIGHT, nil)
     self.pagina = self.raiz:AddChild(Widget("pagina"))
     self[PAGINAS[qual]](self)
     self:Dica()
@@ -328,7 +436,15 @@ function Tela:Montar(qual)
         end
         self.fechar:SetFocusChangeDir(MOVE_UP, e[#e])
     end
-    self.default_focus = self.linhas[1] or self.abas
+    if self.lista ~= nil then
+        self.abas:SetFocusChangeDir(MOVE_DOWN, self.lista)
+        self.lista:SetFocusChangeDir(MOVE_UP, self.abas)
+        self.lista:SetFocusChangeDir(MOVE_DOWN, self.fechar)
+        self.fechar:SetFocusChangeDir(MOVE_UP, self.lista)
+        self.aplicar:SetFocusChangeDir(MOVE_LEFT, self.fechar)
+        self.aplicar:SetFocusChangeDir(MOVE_UP, self.lista)
+    end
+    self.default_focus = self.linhas[1] or self.lista or self.abas
 end
 
 ------------------------------------------------------------------
@@ -337,7 +453,7 @@ end
 
 function Tela:Atualizar()
     local srv = self.c.srv
-    if (srv.admin and 4 or 3) ~= #self.nomes then return self:Montar(self.atual) end
+    if (srv.admin and 6 or 5) ~= #self.nomes then return self:Montar(self.atual) end
     local op = srv.opcoes
     if self.atual == "mim" then
         -- depende da opção para todos: sem ela, mostra Desligado e guarda a escolha do jogador para quando voltar
@@ -354,7 +470,7 @@ function Tela:Atualizar()
         self:Dica()
     elseif self.atual == "todos" then
         for _, nome in ipairs({ "juntar_itens", "leve", "salvar_sem_travar" }) do
-            if op[nome] ~= nil then escolher(self[nome].giro, op[nome]) end
+            if op[nome] ~= nil and self[nome] ~= nil then escolher(self[nome].giro, op[nome]) end
         end
     end
 end
@@ -375,7 +491,7 @@ function Tela:Numeros()
     n.ciclo:SetString(string.format(T.de_limite, T.numero(m.ms, 1)))
     n.pior:SetString(T.numero(m.pior) .. " ms")
     n.ritmo:SetString(T.porcento(m.ritmo))
-    n.memoria:SetString(T.numero(m.memoria / 1024, 1) .. " GB")
+    if n.memoria ~= nil then n.memoria:SetString(m.memoria > 0 and T.numero(m.memoria / 1024, 1) .. " GB" or "-") end
     n.jogadores:SetString(tostring(m.jogadores))
     local w = math.max(2, COLUNA * m.uso)
     self.barra:SetSize(w, 8)

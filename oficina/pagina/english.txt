@@ -21,13 +21,17 @@ Everyone picks their own, saved on their own PC:
 [*][b]Icon size[/b]: to move the icon, hold and drag it.
 [/list]
 
-[h1]Graphics[/h1]
-Each player picks their own, on their own screen and only on this server, to gain FPS on a weaker PC:
+[h1]World and Screen[/h1]
+Each player turns off whatever gets in the way, on their own screen and only on this server:
 [list]
-[*][b]Presets[/b]: Normal, Light, Performance or Minimum, all at once.
-[*][b]Or one by one[/b]: shadows, canopy shadows, leaves on screen, falling leaves, dark edges, bloom, distortion, rain, snow, pollen, fire and smoke, sea waves and small textures.
-[*]Your FPS shows right there, so you see what each choice gives you.
+[*][b]World[/b]: shadows, swaying trees and plants, falling leaves, waves, fire and smoke, rain, pollen, falling snow and the snow lying on everything. Days, dusks, nights and caves can also look brighter.
+[*][b]Screen[/b]: leaves, water drops, dark edges, damage, cold and heat frames, clouds, shaking, flashes, sanity and season colors, bloom, distortion and small textures.
+[*][b]Camera turn[/b]: turning the view is what lowers FPS the most. On the author's PC, turning nonstop went from 61 to 93 FPS with Fast and to 105 with Instant.
+[*][b]Presets[/b]: Normal, Light, Performance or Minimum, all at once, with your FPS in sight.
 [/list]
+
+[h1]Mods[/h1]
+The client mods installed on your own PC, in one list. Turn them on or off without leaving the game, and [b]Reconnect and apply[/b] takes you out and back to the same place with the change done, in about 20 seconds and without the menu. If the server has a password, the game asks for it again; the mod never saves it.
 
 [h1]Server[/h1]
 How hard it is working right now, the worst tick, the game speed, memory, who is on your side of the world and what is turned on.
@@ -38,7 +42,7 @@ Only the admin sees it. Turns the optimizations on and off live, on the surface 
 [h1]Good to know[/h1]
 [list]
 [*]It also opens with [b]/panel[/b] in the chat, or from the server commands in the pause menu, for controller players.
-[*]The server load and "save without freezing" need a program that runs next to the author's server. On other servers those parts show as unavailable.
+[*]Works on dedicated servers on Windows and on Linux. "Save without freezing" needs a program that only runs next to the author's Linux server; on other servers it does not show.
 [*]This mod does not change anyone's FPS limit.
 [*]Available in all the languages of the game.
 [/list]

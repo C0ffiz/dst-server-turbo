@@ -1,6 +1,6 @@
 -- Mod único do servidor: as otimizações, o medidor e o menu de cada jogador.
 --   partes/turbo.lua    contas que o jogo repete sem precisar      partes/itens.lua   junta itens iguais no chão
---   partes/salvar.lua   salvar sem travar
+--   partes/salvar.lua   salvar sem travar                          partes/medidor.lua a carga, sem programa de fora
 --   scripts/painel_servidor/: servidor.lua (escolhas de cada um, medidas, pedidos do administrador), cliente.lua (as opções
 --   do jogador e a conversa com o servidor), icone.lua, tela.lua, textos.lua e proteger.lua (um erro nosso nunca fecha o jogo)
 -- O otimizador.py escreve em data/otimizador/ligadas.lua o que fica ligado: fora da pasta de mods, porque o jogo só deixa
@@ -81,7 +81,7 @@ if no_servidor then
         return e
     end
     -- Medidas do programa: relógio e trabalho em segundos, pior ciclo em ms desde a última pergunta, memória em MB. O
-    -- relógio vem daqui porque o do jogo, no Linux, conta tempo de processador. Sem o medidor ligado devolve nil.
+    -- relógio vem daqui porque o do jogo, no Linux, conta tempo de processador. Sem o programa devolve nil.
     function O.medida()
         local f = G.io.open(MODROOT .. "otm.medida", "r")
         if f == nil then return nil end
@@ -91,8 +91,13 @@ if no_servidor then
         if quando == nil then return nil end
         return { quando = G.tonumber(quando) / 1000000, trabalho = G.tonumber(trabalho) / 1000000, pior = G.tonumber(pior) / 1000, memoria = G.tonumber(memoria) }
     end
-    -- O que só muda com reinício: motor, páginas grandes, medidor e envios por segundo.
+    -- o mesmo, medido só com os scripts: funciona em qualquer servidor, mas não vê a memória
+    local medidor = com_menu and ler(MODROOT .. "partes/medidor.lua") or nil
+    if medidor ~= nil then AddSimPostInit(medidor.instalar) end
+    function O.medida_dos_scripts() return medidor ~= nil and medidor.ler() or nil end
+    -- O que só muda com reinício: motor, páginas grandes, medidor e envios por segundo. Sem o programa, só o medidor.
     O.info = ligadas.info or {}
+    O.info.medidor = O.info.medidor or medidor ~= nil
     function O.prova() return PROVA_SALVAR ~= nil and PROVA_SALVAR() or "o salvar_sem_travar não está carregado" end
     for nome in pairs(partes) do
         if ligadas[nome] == true then O.ligar(nome, true) end
@@ -134,6 +139,7 @@ end
 
 if cliente ~= nil then
     cliente.versao = modinfo.version
+    AddComponentPostInit("colourcube", function(_, mundo) seguro(cliente, "preparar", mundo) end) -- o mundo está nascendo
     AddClassPostConstruct("widgets/controls", function(controles) seguro(cliente, "entrar", controles) end)
     -- Para quem joga com controle, ou perdeu o ícone de vista.
     AddUserCommand("painel", {

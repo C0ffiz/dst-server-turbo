@@ -97,7 +97,23 @@ end
 -- a bancada não tem a classe da sombra, e o mod a procura ao carregar
 DynamicShadow = DynamicShadow ~= nil and DynamicShadow.SetSize ~= nil and DynamicShadow or { SetSize = function() end, Enable = function() end }
 ENGINE.is_client = true
+-- Os efeitos de tela são numerados e desenhados pelo programa. Aqui, cada um atende pelo nome, e H.efeitos guarda o último pedido.
+H.efeitos = {}
+local carregar = require
+function require(nome, ...)
+    local r = carregar(nome, ...)
+    if nome == "postprocesseffects" and H.numerado == nil then
+        H.numerado = true
+        local classe = getmetatable(PostProcessor).__index
+        classe.EnablePostProcessEffect = function(_, qual, ligar) H.efeitos[qual or "?"] = ligar == true end
+        classe.SetColourCubeData = function(_, canal, de, para) H.efeitos["cubo" .. canal] = tostring(para):match("([%w_]+)%.tex") end
+        classe.SetColourCubeLerp = function(_, canal, quanto) H.efeitos["forca" .. canal] = quanto end
+        classe.SetOverlayBlend = function(_, quanto) H.efeitos.veu = quanto end
+    end
+    return r
+end
 boot_game({ enabled = { ["otimizador-servidor"] = true } }) -- a bancada só abre o menu do jogo, que carrega mods de cliente: a cópia do teste se declara um
+for _, n in ipairs({ "Bloom", "Distort", "ZoomBlur", "Lunacy" }) do PostProcessorEffects[n] = n end
 json = require("json")
 -- A bancada inventa um método que o programa do jogo não tem; usá-lo derrubou uma partida de verdade.
 require("widgets/widget").GetWorldScale = function() error("O JOGO FECHARIA: o programa não tem GetWorldScale") end

@@ -19,7 +19,7 @@ local servidor = rede.GetIsServer
 tenta("esconder e devolver as sombras de tudo", function()
     rede.GetIsServer = function() return false end -- como no PC de um jogador; só durante estas linhas
     local ok, erro = pcall(function()
-        assert(G.tem_sombras(), "sem sombras")
+        assert(G.pode("sombras"), "sem sombras")
         G.mudar("sombras", false)
         G.mudar("sombras", true)
     end)
@@ -35,6 +35,11 @@ end)
 tenta("efeitos de tela", function()
     local p = getmetatable(PostProcessor).__index
     return type(p.EnablePostProcessEffect) == "function" and type(p.SetBloomEnabled) == "function" and type(p.IsDistortionEnabled) == "function"
+end)
+tenta("chão, luz e animação", function()
+    local s, a = getmetatable(TheSim).__index, getmetatable(SpawnPrefab("evergreen").AnimState).__index
+    for _, n in ipairs({ "Pause", "Resume", "GetCurrentAnimationHash", "Hide", "Show" }) do assert(type(a[n]) == "function", n) end
+    return type(Map.SetOverlayLerp) == "function" and type(Map.SetOverlayTexture) == "function" and type(s.SetVisualAmbientColour) == "function"
 end)
 tenta("sombra das copas", function() return type(EnableShadeRenderer) == "function" and type(getmetatable(ShadeRenderer).__index.Enable) == "function" end)
 tenta("chave das bordas", function() return type(TheConfig.Enable) == "function" and type(TheConfig.Disable) == "function" end)
@@ -54,6 +59,7 @@ tenta("a chuva do jogo respeita a quantia", function()
     chuva:Remove()
     assert(n == 10, n .. " de 10")
 end)
+G.preparar(TheWorld) -- no jogo de cada um isto acontece com o mundo nascendo
 for _, p in ipairs(G.PRESETS) do G.escolher_preset(p.nome) ve("preset " .. p.nome, G.preset() == p.nome) end
 G.escolher_preset("normal")
 print("GRAF FIM, falhas: " .. falhas)

@@ -21,13 +21,17 @@ Cada um escolhe o seu, e fica guardado no próprio PC:
 [*][b]Tamanho do ícone[/b]: para mudar o ícone de lugar, segure e arraste.
 [/list]
 
-[h1]Gráficos[/h1]
-Cada jogador escolhe o seu, na própria tela e só neste servidor, para ganhar FPS num PC mais fraco:
+[h1]Mundo e Tela[/h1]
+Cada jogador desliga o que atrapalha, na própria tela e só neste servidor:
 [list]
-[*][b]Presets[/b]: Normal, Leve, Desempenho ou Mínimo, tudo de uma vez.
-[*][b]Ou um por um[/b]: sombras, sombras de folhagem, folhas na tela, folhas caindo, bordas escuras, brilho, distorção, chuva, neve, pólen, fogo e fumaça, ondas do mar e texturas pequenas.
-[*]O seu FPS aparece ali mesmo, para ver o que cada escolha rende.
+[*][b]Mundo[/b]: sombras, árvores e plantas balançando, folhas caindo, ondas, fogo e fumaça, chuva, pólen, a neve que cai e a que fica em cima de tudo. O dia, a tarde, a noite e as cavernas também podem ficar mais claros.
+[*][b]Tela[/b]: folhas, gotas, bordas escuras, molduras de dano, frio e calor, nuvens, tremor, clarões, cores da sanidade e da estação, brilho, distorção e texturas pequenas.
+[*][b]Giro da câmera[/b]: girar a vista é o que mais derruba o FPS. No PC do autor, girando sem parar, foi de 61 para 93 FPS no Rápido e 105 no Direto.
+[*][b]Presets[/b]: Normal, Leve, Desempenho ou Mínimo, tudo de uma vez, com o seu FPS à vista.
 [/list]
+
+[h1]Mods[/h1]
+Os mods de cliente instalados no seu próprio PC, numa lista só. Ligue ou desligue sem sair da partida, e o [b]Reconectar e aplicar[/b] tira você e traz de volta ao mesmo lugar, já com a troca feita, em uns 20 segundos e sem passar pelo menu. Se o servidor tem senha, o jogo pergunta de novo; o mod nunca a guarda.
 
 [h1]Servidor[/h1]
 Quanto ele está trabalhando agora, o pior ciclo, a velocidade do jogo, a memória, quem está na sua parte do mundo e o que está ligado.
@@ -38,7 +42,7 @@ Só o administrador vê. Liga e desliga as otimizações na hora, na superfície
 [h1]Bom saber[/h1]
 [list]
 [*]Também abre com [b]/painel[/b] no chat, ou pelos comandos do servidor no menu de pausa, para quem joga com controle.
-[*]A carga do servidor e o "salvar sem travar" dependem de um programa que roda junto com o servidor do autor. Nos outros, essas partes aparecem como indisponíveis.
+[*]Funciona em servidores dedicados no Windows e no Linux. O "salvar sem travar" precisa de um programa que só roda junto com o servidor Linux do autor; nos outros ele não aparece.
 [*]Este mod não muda o limite de FPS de ninguém.
 [*]Em todos os idiomas do jogo.
 [/list]

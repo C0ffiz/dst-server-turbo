@@ -75,11 +75,19 @@ end
 -- medidas
 ------------------------------------------------------------------
 
--- { quando e trabalho em segundos, pior em ms desde a leitura anterior, memoria em MB, ciclo }; nil = medidor desligado
+-- As duas medidas: a do programa de fora, se houver, e a dos scripts. Cada uma é { quando e trabalho em segundos, pior em ms
+-- desde a leitura anterior, memoria em MB, ciclo }.
 local function ler()
-    local m = OTIMIZADOR.medida()
-    if m ~= nil then m.ciclo = GetTick() end
-    return m
+    local fora, dentro = OTIMIZADOR.medida(), OTIMIZADOR.medida_dos_scripts()
+    if fora ~= nil then fora.ciclo = GetTick() end
+    return { fora = fora, dentro = dentro }
+end
+
+local function entre(a, b)
+    if a == nil or b == nil then return nil end
+    local tempo, ciclos, trabalho = b.quando - a.quando, b.ciclo - a.ciclo, b.trabalho - a.trabalho
+    if tempo < INTERVALO / 2 or ciclos <= 0 then return nil end
+    return { uso = trabalho / tempo, ms = trabalho * 1000 / ciclos, pior = b.pior, ritmo = ciclos * FRAMES / tempo, memoria = b.memoria }
 end
 
 local function medir()
@@ -93,12 +101,16 @@ local function medir()
     end
     local a, b = antes, ler()
     antes = b
-    if a == nil or b == nil then return end
-    local tempo, ciclos = b.quando - a.quando, b.ciclo - a.ciclo
-    if tempo < INTERVALO / 2 or ciclos <= 0 then return end
-    local trabalho = b.trabalho - a.trabalho
-    SendModRPCToClient(GetClientModRPC(NOME, "medida"), quem, math.clamp(trabalho / tempo, 0, 1), trabalho * 1000 / ciclos, b.pior,
-        math.clamp(ciclos * FRAMES / tempo, 0, 1), b.memoria, #AllPlayers)
+    if a == nil then return end
+    -- O programa soma o trabalho entre um descanso e outro. Sem descanso nenhum ele marca zero, e aí vale a dos scripts.
+    local fora, dentro = entre(a.fora, b.fora), entre(a.dentro, b.dentro)
+    local m = fora or dentro
+    if m == nil then return end
+    if fora ~= nil and dentro ~= nil then
+        for _, k in ipairs({ "uso", "ms", "pior" }) do m[k] = math.max(fora[k], dentro[k]) end
+    end
+    SendModRPCToClient(GetClientModRPC(NOME, "medida"), quem, math.clamp(m.uso, 0, 1), m.ms, m.pior, math.clamp(m.ritmo, 0, 1),
+        m.memoria or 0, #AllPlayers) -- memória 0 = não dá para saber
 end
 
 ------------------------------------------------------------------

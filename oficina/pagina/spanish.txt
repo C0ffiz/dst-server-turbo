@@ -21,13 +21,17 @@ Cada uno elige lo suyo, y se guarda en su propio PC:
 [*][b]Tamaño del icono[/b]: para mover el icono, mantenlo pulsado y arrastra.
 [/list]
 
-[h1]Gráficos[/h1]
-Cada jugador elige lo suyo, en su propia pantalla y solo en este servidor, para ganar FPS en un PC más modesto:
+[h1]Mundo y Pantalla[/h1]
+Cada jugador quita lo que le estorba, en su propia pantalla y solo en este servidor:
 [list]
-[*][b]Preajustes[/b]: Normal, Ligero, Rendimiento o Mínimo, todo de una vez.
-[*][b]O uno por uno[/b]: sombras, sombras del follaje, hojas en pantalla, hojas que caen, bordes oscuros, resplandor, distorsión, lluvia, nieve, polen, fuego y humo, olas del mar y texturas pequeñas.
-[*]Tus FPS aparecen ahí mismo, para ver qué aporta cada cambio.
+[*][b]Mundo[/b]: sombras, árboles y plantas meciéndose, hojas que caen, olas, fuego y humo, lluvia, polen, la nieve que cae y la que cubre todo. El día, la tarde, la noche y las cuevas también pueden verse más claros.
+[*][b]Pantalla[/b]: hojas, gotas, bordes oscuros, marcos de daño, frío y calor, nubes, temblor, destellos, colores de la cordura y de la estación, resplandor, distorsión y texturas pequeñas.
+[*][b]Giro de la cámara[/b]: girar la vista es lo que más baja los FPS. En el PC del autor, girando sin parar, pasó de 61 a 93 FPS con Rápido y a 105 con Directo.
+[*][b]Preajustes[/b]: Normal, Ligero, Rendimiento o Mínimo, todo de una vez, con tus FPS a la vista.
 [/list]
+
+[h1]Mods[/h1]
+Los mods de cliente instalados en tu propio PC, en una sola lista. Actívalos o desactívalos sin salir de la partida, y [b]Reconectar y aplicar[/b] te saca y te devuelve al mismo sitio con el cambio hecho, en unos 20 segundos y sin pasar por el menú. Si el servidor tiene contraseña, el juego la pide otra vez; el mod nunca la guarda.
 
 [h1]Servidor[/h1]
 Cuánto trabaja ahora mismo, el peor ciclo, la velocidad del juego, la memoria, quién está en tu parte del mundo y qué está activado.
@@ -38,7 +42,7 @@ Solo lo ve el administrador. Activa y desactiva las optimizaciones al momento, e
 [h1]Conviene saber[/h1]
 [list]
 [*]También se abre con [b]/panel[/b] en el chat, o desde los comandos del servidor en el menú de pausa, para quien juega con mando.
-[*]La carga del servidor y "guardar sin parones" necesitan un programa que funciona junto al servidor del autor. En los demás, esas partes aparecen como no disponibles.
+[*]Funciona en servidores dedicados en Windows y en Linux. "Guardar sin parones" necesita un programa que solo funciona junto al servidor Linux del autor; en los demás no aparece.
 [*]Este mod no cambia el límite de FPS de nadie.
 [*]En todos los idiomas del juego.
 [/list]
