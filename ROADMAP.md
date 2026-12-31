@@ -11,8 +11,8 @@ Written on 2026-12-31 for game version 770015 and [StarveJIT](https://github.com
 
 One step at a time. A step is done when its check passes, and nothing is published before that.
 
-- [ ] **1. Client mod: faster loading.** The base of the mod, working from the main menu, plus a record of how long each part of a loading takes. Then keep the game's own list of files it has already located, which it throws away when going from the menu to a world ([why](#where-loading-time-goes)). The list is only reused with the same game version and the same mods, versions and order.
-  *Check:* the reused list is identical to a fresh one; the same trip timed 5 times with and without it.
+- [x] **1. Client mod: faster loading.** Done on 2026-12-31, [measured below](#where-loading-time-goes), not on the Workshop yet. The mod works from the main menu, times every loading, and remembers where the game's files and scripts are instead of asking every mod again. Going further than planned, it knows what each version of each mod replaces, so it also helps the first time on a new server.
+  *Checked:* all 10,784 files and 2,283 scripts compared with a full search inside the game, none different, also after a mod started and stopped replacing a file, with the saved list damaged, and going from the caves to the surface. Outside the game, 360,000 random searches, none different. Not tested yet: a hosted world without caves, and someone else's PC.
 - [ ] **2. Windows with the whole engine.** On the author's PC the engine only runs its scripts half ([why](#why-windows-shows-fewer-optimizations)). Play the same world with the other DLL and without it, and compare time per tick, FPS and smoothness.
   *Decides:* whether the client mod's FPS page is built on the engine's FPS and smooth animation controls.
 - [ ] **3. Server mod: save without freezing on Windows too.** Linux copies the process, which Windows cannot do. Measure the three parts of a save (collect, turn into text, write). If turning into text is the big one, spread it over several ticks using scripts only, so that it works on every server with nothing to install.
@@ -66,7 +66,7 @@ There is a second difference that the menu does not show. The engine has two hal
 | FPS limit, smooth animation | does not apply | engine | no | steps 2 and 5 |
 | Path finding (A*) | the game's | the game's | the game's | step 7 |
 | Decompression (libdeflate) | the game's, called less | the game's, called less | the game's | step 7 |
-| Locating files | engine, for the game's scripts | engine, for the game's scripts | no | step 1 |
+| Locating files | engine, for the game's scripts | client mod | client mod | step 1, done |
 | Save without freezing | our package | no | no | step 3 |
 | Network updates per second | 60 on the author's server | 15 unless changed | 15 unless changed | step 4 |
 | Priority of network messages | no | no | no | step 7 |
@@ -77,25 +77,17 @@ There is a second difference that the menu does not show. The engine has two hal
 
 ## Where loading time goes
 
-From the log of one play session on the author's PC (33 client mods, SSD, 8 GB of memory), with 13 script loads after the game was open. The log counts whole seconds.
+To use a file, the game asks every mod that is on whether it has one with that name, and then uses its own. On the author's PC that is 390,000 questions for files and 83,000 for scripts in each loading: 12 µs each for a Workshop mod, 42 for one in the `mods` folder. The game keeps the answers in a list, but only passes it along when going from one world to another. To or from the menu, it starts over.
 
-| Trip | Total | Probably spent locating files again |
+| On the author's PC, with 35 client mods | Without | With |
 | --- | ---: | ---: |
-| Main menu to the dedicated server | 46 s | 17 s |
-| Main menu to a world hosted on the PC | 40 s | 15 s |
-| World back to the main menu | 16 to 23 s | 8 to 12 s |
-| Surface to caves | 15 s | none |
+| Main menu to a world | 27 s | 17 s |
+| Main menu to a world, with the character in the caves | 43 s | 25 s |
+| World back to the main menu | 21 s | 11 s |
 
-To use a file, the game looks for it in the folder of every mod that is on, and then in its own. It keeps the answers in a list, but only passes the list along when going from one world to another. To or from the menu, it starts over.
+Counted from the loading screen on. The first and the last are medians of 5 trips each way, alternating, with no overlap between the two; the caves are one trip each.
 
-| Part of the loading | Without the list | With the list |
-| --- | ---: | ---: |
-| `prefabs/global`, in every script load | 5 to 8 s (9 loads) | 0 to 1 s (4 loads) |
-| Registering the prefabs | 5 to 8 s (7 times) | 2 to 3 s (2 times) |
-
-The rest is the game's scripts (2 to 3 s each time), the mods (about 1 s), and textures and sounds (8 to 10 s when leaving the menu). The game already keeps the textures between surface and caves.
-
-The list is the difference that the game's code shows between the two cases, but the lookups themselves have not been timed yet, and this is one PC. That is how step 1 starts.
+What is left is the game restarting its scripts (3 s), running the prefabs (2 s), and textures and sounds (9 s when entering a world). The game already keeps the textures between surface and caves.
 
 ## Other ideas considered
 
@@ -105,7 +97,8 @@ The list is the difference that the game's code shows between the two cases, but
 | Cached light queries | step 7 |
 | Missing-file cache, fixed CPU cores, finer timer | measured on the Linux server: no gain there. The loading on the player's PC is another case, in step 1 |
 | Atomic saves | the game writes each save to a new file, and our Linux copy is checked before it counts |
-| Preloading textures, second cache | memory is the limit on an 8 GB PC. Look again after step 1 |
+| Preloading textures, second cache | now the largest part of entering a world (9 s), but keeping them takes memory, the limit on an 8 GB PC |
+| The same memory of files in dedicated servers | a server also asks every mod when it starts. Worth measuring on servers with many mods |
 | Network, more than 60 updates | no gain: the game computes 30 times per second |
 | Network load | on the author's server: 2.4% used and no packet lost, so there is nothing to recover there |
 | Bloom, shader values, bones off screen | already in the whole engine |
