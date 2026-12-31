@@ -27,7 +27,7 @@ After a game update, do the same again. To uninstall, do it too, and choose Unin
 - **Optimizations**: skip repeated work, merge dropped items, save without freezing.
 - **Updates per second**: 30 or 60 instead of the game's 15, in worlds opened from the game's menu. It is an option of the mod, and by default it changes nothing. The more updates, the more each player costs the server: see [the measurements](ROADMAP.md#what-each-real-player-costs).
 - **For me**: on-screen meter, a warning when the server struggles, whether what you drop merges into piles, lag compensation and icon size. Saved on each player's PC and sent to the server whenever they join.
-- **World** and **Screen**: 28 things each player can turn off or change, only on their own screen: snow, rain, swaying trees, sanity colors, screen frames, how bright the night looks, how the camera turns. One by one or with four presets.
+- **World** and **Screen**: 29 things each player can turn off or change, only on their own screen: snow, rain, swaying trees, sanity colors, screen frames, how bright the night looks, how fast the camera turns, and whether it stays right on the character instead of catching up. One by one or with four presets.
 - **Mods**: the player's own client mods, to turn on and off during the game. "Reconnect and apply" leaves and comes back to the same place with the change done, without the menu, from the caves and in worlds you host too. If the server has a password, the game's own window asks for it; it is never saved.
 - **Server**: load, time per tick, game speed, updates per second, ping, FPS and what is turned on. It also tells whether the player has the optional [client mod](https://github.com/C0ffiz/dst-client-turbo), and how to get it; an option hides that.
 - **For everyone**: admin only. Turns the optimizations on and off live, on the surface and in the caves, until the server restarts.
@@ -75,7 +75,7 @@ The files are the same: `modinfo.lua` decides by the folder's name.
 | --- | --- |
 | `modservercreationmain.lua` | updates per second, when a world is opened from the game's menu |
 | `modmain.lua` | connects the parts to the game; the `OTIMIZADOR` table (`estado`, `ligar`, `medida`, `info`) |
-| `partes/` | `turbo.lua`, `itens.lua` and `salvar.lua`, the optimizations; `medidor.lua`, the load measured with the game's scripts only |
+| `partes/` | `turbo.lua`, `itens.lua` and `salvar.lua`, the optimizations; `medidor.lua`, the load measured with the game's scripts only. In a world hosted without caves it leaves out the frames in which the world did not move, or the load would go up with the FPS |
 | `scripts/painel_servidor/servidor.lua` | each player's choices, measurements, the admin's requests |
 | `scripts/painel_servidor/cliente.lua` | the player's options, the conversation with the server, notices |
 | `scripts/painel_servidor/graficos.lua` | each player's graphics: what each option changes in the game, and the presets |
@@ -108,8 +108,9 @@ Rules of the game, measured here:
 - The graphics options do not write anything to the game's options: what the game asks for goes through a filter, and leaving the server puts everything back. Only small textures are the game's own option, and that is why they are not in the presets.
 - The game's program offers scripts no control over the FPS limit.
 - Players made with `SpawnPrefab` cost the server nothing in network. The game sends the news after the scripts are done, so the load meter made with scripts only does not see it either: with one real player in a big fight, it said 22.6 ms and the tick took 31.8.
-- Measured in the owner's game, with 460 things on screen, turning nonstop: 61 FPS with the normal turn, 93 with the fast one and 105 with the instant one. Hiding all creatures and trees, the interface, the snow or the effects hardly changes that number; everything else in Minimum together gives 4 FPS.
+- Measured in the owner's game, with 460 things on screen, turning nonstop: 61 FPS with the normal turn, 93 with it about three times shorter and 105 with the instant one. Hiding all creatures and trees, the interface, the snow or the effects hardly changes that number; everything else in Minimum together gives 4 FPS.
 - `HandleAllSnowSymbols` and `HideAnimOnEntitiesWithTag` have no effect in the player's program: the snow comes off each thing, one by one.
+- The game's camera covers about 4 times per second what is left to the character, so it trails by 1.5 units while running.
 - A paused animation stays paused when the server sends another one: it has to be released, or the tree is chopped without moving.
 
 ## Testing

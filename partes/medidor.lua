@@ -4,11 +4,15 @@
 --
 -- No Linux o os.clock conta tempo de processador, e não de relógio. Por isso o tempo que passou vem do os.time, que só tem
 -- segundos inteiros: guardamos uma foto dos números no instante em que o segundo vira.
+--
+-- No mundo que alguém hospeda sem cavernas, o jogo dele é o servidor, e estas funções rodam a cada quadro da tela. Só contam os
+-- quadros em que o mundo andou um ciclo: senão, quanto mais FPS, mais "pesado" o servidor pareceria.
 local G = GLOBAL
 local clock, time, tick = G.os.clock, G.os.time, G.GetTick
 
 local inicio, soma, pior = nil, 0, 0    -- em segundos
 local foto                              -- { quando, trabalho, ciclo }
+local com_tela, ciclo = not G.TheNet:IsDedicated(), nil
 
 local function comecou()
     local s = time()
@@ -20,6 +24,9 @@ local function acabou()
     if inicio == nil then return end
     local t = clock() - inicio
     inicio = nil
+    local antes = ciclo
+    ciclo = tick()
+    if com_tela and ciclo == antes then return end
     if t > 0 then
         soma = soma + t
         if t > pior then pior = t end

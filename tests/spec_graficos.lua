@@ -295,22 +295,28 @@ T.test("luz: cada período com a sua, sem pulo na troca, e sem mexer na escurid�
     mudar("luz_noite", 0) mudar("luz_dia", 0)
 end)
 
-T.test("giro da câmera: rápido e direto, sem estragar o giro contínuo do controle", function()
+T.test("giro da câmera em porcentagem, em qualquer FPS, sem estragar o giro contínuo do controle", function()
     local Camera = require("cameras/followcamera")
-    local function quadros(como)
+    local function quadros(como, fps)
+        fps = fps or 60
         mudar("giro", como)
         local c = Camera()
         c:SetTarget(ThePlayer)
         c.heading, c.headingtarget = 45, 45
         c:SetHeadingTarget(90)
         local n = 0
-        while c.heading ~= c.headingtarget and n < 200 do c:Update(1 / 60) n = n + 1 end
+        while math.abs(c.heading - c.headingtarget) > 1 and n < 900 do c:Update(1 / fps) n = n + 1 end
         T.eq(c.headinggain, 20, "deixou o ganho mudado")
         return n
     end
-    local normal, rapido, direto = quadros("normal"), quadros("rapido"), quadros("direto")
-    T.ok(rapido < normal / 3, "rápido " .. rapido .. " de " .. normal)
-    T.eq(direto, 1, "direto")
+    local normal = quadros(100)
+    for _, p in ipairs({ 50, 75, 125, 150, 200, 300, 400 }) do
+        for _, fps in ipairs({ 30, 60, 120, 240 }) do
+            local s, certo = quadros(p, fps) / fps, normal / 60 * 100 / p
+            T.ok(math.abs(s - certo) <= 1 / fps + 1 / 60, ("%d%% a %d FPS: %.3f s, esperado %.3f"):format(p, fps, s, certo))
+        end
+    end
+    T.eq(quadros(0), 1, "direto")
     local c = Camera()
     c.heading = 350
     c:SetHeadingTarget(20)
@@ -319,7 +325,44 @@ T.test("giro da câmera: rápido e direto, sem estragar o giro contínuo do cont
     c:SetContinuousHeadingTarget(90, 3)
     c:Update(1 / 60)
     T.eq(c.heading, 23, "giro contínuo")
-    mudar("giro", "normal")
+    mudar("giro", 100)
+end)
+
+T.test("câmera junto do personagem: sem atraso, e o resto continua suave", function()
+    local Camera = require("cameras/followcamera")
+    local onde = { x = 0, z = 0 }
+    local alvo = { components = {}, IsValid = function() return true end, Transform = { GetWorldPosition = function() return onde.x, 0, onde.z end } }
+    local function correr(ligado, fps) -- a maior distância entre a câmera e o personagem, correndo 2 s a 6 passos por segundo
+        mudar("seguir", ligado)
+        onde.x, onde.z = 0, 0
+        local c, pior = Camera(), 0
+        c:SetTarget(alvo) c:Snap() c:Update(1 / fps)
+        for _ = 1, fps * 2 do
+            onde.x, onde.z = onde.x + 6 / fps, onde.z - 3 / fps
+            c:Update(1 / fps)
+            pior = math.max(pior, math.abs(c.currentpos.x - onde.x), math.abs(c.currentpos.z - onde.z))
+        end
+        return pior, c
+    end
+    T.ok(correr(false, 60) > 1.3, "o jogo mudou: a câmera já não atrasa")
+    for _, fps in ipairs({ 30, 60, 144 }) do T.ok(correr(true, fps) < .001, "atrasou a " .. fps) end
+    local _, c = correr(true, 60)
+    onde.x = 500 -- teletransporte: o jogo chama Snap
+    c:Snap()
+    c:Update(1 / 60)
+    T.ok(math.abs(c.currentpos.x - 500) < .001, "saiu do lugar depois do Snap: " .. c.currentpos.x)
+    c:SetOffset(Vector3(10, 1.5, 0)) -- foco em outra coisa: vai devagar, como no jogo
+    c:Update(1 / 60)
+    local x = c.currentpos.x
+    T.ok(x > 500.1 and x < 502, "o foco pulou: " .. x)
+    c.cutscene = true
+    onde.x = 600
+    c:Update(1 / 60)
+    T.ok(c.currentpos.x < 520, "mexeu numa cena")
+    preset("minimo")
+    T.eq(G.opcoes.seguir, true, "o preset mexeu na câmera")
+    preset("normal")
+    mudar("seguir", false)
 end)
 
 T.test("tremor e clarões", function()
@@ -455,13 +498,14 @@ T.test("as duas páginas: preset no topo, cada opção separada, e o FPS à vist
     linha("Luz da noite"):SetFocus()
     shot("21-mundo-meu-jeito")
     H.aba(3)
-    T.eq(#pagina().linhas, 15, "linhas da tela")
+    T.eq(#pagina().linhas, 16, "linhas da tela")
     p = linha("Preset").giro
     T.ok(H.mostra(p, "Do meu jeito"), "a outra página não soube")
     p:Next()
     T.eq(G.preset(), "normal", "saindo do meu jeito")
     linha("Giro da").giro:Next()
-    T.eq(G.opcoes.giro, "rapido", "giro")
+    T.eq(G.opcoes.giro, 125, "giro")
+    T.ok(H.mostra(linha("Giro da").giro, "125%"), "texto do giro")
     linha("Giro da"):SetFocus()
     shot("22-tela")
     p:Next()
@@ -500,13 +544,15 @@ end)
 
 T.test("as escolhas ficam no PC, valem ao entrar de novo, e um arquivo estragado não atrapalha", function()
     local salvas = json.decode(ENGINE.storage.painel_servidor).graficos
-    T.eq(salvas.ondas, 0, "guardou") T.eq(salvas.sombras, false, "guardou") T.eq(salvas.giro, "direto", "guardou")
+    T.eq(salvas.ondas, 0, "guardou") T.eq(salvas.sombras, false, "guardou") T.eq(salvas.giro, 0, "guardou")
     esquecer()
     H.jogar()
     T.eq(pedidos.Bloom, false, "valeu ao entrar") T.eq(pedidos.copas, false, "valeu ao entrar")
     G.ler({ chuva = 33, neve = "50", brilho = 1, polen = 25, luz_noite = 75, giro = "torto", inventada = true })
     T.eq(G.opcoes.chuva .. " " .. G.opcoes.neve .. " " .. tostring(G.opcoes.brilho) .. " " .. G.opcoes.polen .. " " .. G.opcoes.luz_noite .. " " .. G.opcoes.giro,
-        "0 0 false 25 75 direto", "leu o que não devia")
+        "0 0 false 25 75 0", "leu o que não devia")
+    G.ler({ giro = "rapido" })
+    T.eq(G.opcoes.giro, 300, "a escolha da 1.4.0")
     T.eq(G.opcoes.inventada, nil, "inventou opção")
     G.ler("estragado")
     preset("normal")

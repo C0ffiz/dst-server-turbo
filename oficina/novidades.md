@@ -10,7 +10,11 @@ New option for whoever opens worlds on their own PC: 30 or 60 updates per second
 
 The Server page also tells when only half of the accelerated engine is on. "Reconnect and apply" now works on servers without caves too.
 
-There is now an optional client mod, for each player who wants it: faster loading, FPS limit, graphics on any server and what each mod weighs. With both on, there is a single menu. The panel shows whether you have it; the server's owner can hide that.
+The Screen page got "Camera stays with you": the game's camera leaves after you and arrives after you; with it on, your character is always in the middle. "Camera turn" is now a percentage, from 50% to 400%, or instant.
+
+In worlds you host without caves, the load meter no longer goes up just because your FPS is higher.
+
+There is now an optional client mod, for each player who wants it: faster loading, faster response to your keys, FPS limit, graphics on any server and what each mod weighs. With both on, there is a single menu. The panel shows whether you have it; the server's owner can hide that.
 
 ## 1.4.0
 

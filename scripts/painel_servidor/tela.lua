@@ -160,7 +160,7 @@ end
 local PAGINA_DE = {
     mundo = { { "sombras", "copas", "arvores", "plantas", "folhas", "ondas", "particulas" },
         { "chuva", "neve", "neve_chao", "polen", "luz_dia", "luz_tarde", "luz_noite" } },
-    tela = { { "copas_tela", "gotas_tela", "bordas", "dano", "frio_calor", "nuvens", "tremor" },
+    tela = { { "copas_tela", "gotas_tela", "bordas", "dano", "frio_calor", "nuvens", "tremor", "seguir" },
         { "sanidade", "cores", "brilho", "distorcao", "claroes", "giro", "texturas" } },
 }
 -- as que o jogo também tem usam o nome e a explicação dele
@@ -175,7 +175,7 @@ local function escolhas(nome, valores)
         if type(v) == "boolean" then
             texto = v and T.ligado or T.desligado
         elseif nome == "giro" then
-            texto = T.giros[i]
+            texto = v == 0 and T.direto or string.format("%d%%", v)
         elseif nome:find("^luz_") then
             texto = v == 0 and T.quantias[1] or string.format("+%d%%", v)
         else
@@ -190,8 +190,11 @@ function Tela:Visual(qual)
     local c, G = self.c, self.c.graficos
     self.nota = c.nota_graficos or T.nota_graficos
     self.grade = { {}, {} }
+    -- cabem 8 linhas de 33; com mais, ficam mais juntas
+    local passo = math.min(33, 7 * 33 / math.max(#PAGINA_DE[qual][1], #PAGINA_DE[qual][2]))
+    local medida = { w = METADE.w, h = math.min(METADE.h, passo - 1), giro = METADE.giro, giro_h = math.min(METADE.giro_h, passo - 1), letra = METADE.letra }
     local function linha(coluna, n, ...)
-        local l = self:Linha((coluna * 2 - 3) * (METADE.w / 2 + 4), TOPO + 12 - (n - 1) * 33, METADE, ...)
+        local l = self:Linha((coluna * 2 - 3) * (METADE.w / 2 + 4), TOPO + 12 - (n - 1) * passo, medida, ...)
         self.grade[coluna][n] = l
         return l
     end

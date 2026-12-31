@@ -5,34 +5,36 @@ local easing = require("easing")
 local Camera = require("cameras/followcamera")
 local proteger = require("painel_servidor/proteger")
 
-local LIGA, QUANTO, LUZ, GIRO = { true, false }, { 100, 50, 25, 0 }, { 0, 25, 50, 75, 100 }, { "normal", "rapido", "direto" }
+local LIGA, QUANTO, LUZ = { true, false }, { 100, 50, 25, 0 }, { 0, 25, 50, 75, 100 }
+local GIRO = { 50, 75, 100, 125, 150, 200, 300, 400, 0 } -- % da velocidade do jogo; 0 = direto para o novo ângulo
 local VALORES = {
     -- o mundo
     sombras = LIGA, copas = LIGA, arvores = LIGA, plantas = LIGA, folhas = LIGA, ondas = QUANTO, particulas = QUANTO,
     chuva = QUANTO, neve = QUANTO, neve_chao = LIGA, polen = QUANTO, luz_dia = LUZ, luz_tarde = LUZ, luz_noite = LUZ,
     -- a tela
     copas_tela = LIGA, gotas_tela = LIGA, bordas = LIGA, dano = LIGA, frio_calor = LIGA, nuvens = LIGA, tremor = LIGA,
-    sanidade = LIGA, cores = LIGA, brilho = LIGA, distorcao = LIGA, claroes = LIGA, giro = GIRO,
+    sanidade = LIGA, cores = LIGA, brilho = LIGA, distorcao = LIGA, claroes = LIGA, giro = GIRO, seguir = { false, true },
 }
 local NORMAL, op = {}, {}
 for nome, valores in pairs(VALORES) do NORMAL[nome], op[nome] = valores[1], valores[1] end
+NORMAL.giro, op.giro = 100, 100
 
 local G = { opcoes = op, VALORES = VALORES }
 
--- Os presets não mexem na luz: é gosto, e muda a dificuldade da noite.
-local FORA = { luz_dia = true, luz_tarde = true, luz_noite = true }
+-- Os presets não mexem na luz, que é gosto e muda a dificuldade da noite, nem em como a câmera acompanha.
+local FORA = { luz_dia = true, luz_tarde = true, luz_noite = true, seguir = true }
 
 -- só o que muda em relação ao normal
 G.PRESETS = {
     { nome = "normal" },
-    { nome = "leve", copas = false, gotas_tela = false, distorcao = false, giro = "rapido", chuva = 50, neve = 50, polen = 50, ondas = 50 },
+    { nome = "leve", copas = false, gotas_tela = false, distorcao = false, giro = 300, chuva = 50, neve = 50, polen = 50, ondas = 50 },
     { nome = "desempenho", copas = false, arvores = false, plantas = false, folhas = false, copas_tela = false, gotas_tela = false,
-        bordas = false, nuvens = false, tremor = false, brilho = false, distorcao = false, claroes = false, giro = "direto",
+        bordas = false, nuvens = false, tremor = false, brilho = false, distorcao = false, claroes = false, giro = 0,
         chuva = 25, neve = 25, polen = 0, particulas = 50, ondas = 0 },
     -- o fogo não some: sem chama não dá para ver se a tocha está acesa
     { nome = "minimo", sombras = false, copas = false, arvores = false, plantas = false, folhas = false, copas_tela = false,
         gotas_tela = false, bordas = false, dano = false, frio_calor = false, nuvens = false, tremor = false, sanidade = false, cores = false,
-        brilho = false, distorcao = false, claroes = false, giro = "direto", chuva = 0, neve = 0, neve_chao = false, polen = 0,
+        brilho = false, distorcao = false, claroes = false, giro = 0, chuva = 0, neve = 0, neve_chao = false, polen = 0,
         particulas = 25, ondas = 0 },
 }
 
@@ -290,20 +292,53 @@ aplicar.luz_tarde, aplicar.luz_noite = aplicar.luz_dia, aplicar.luz_dia
 ------------------------------------------------------------------
 -- câmera. Medido no jogo do dono, com 460 coisas na tela: enquanto a vista gira, cada quadro leva quase o dobro do tempo, e não é
 -- por causa do que está na tela. O giro do jogo leva 0,54 s, e a maior parte é o fim, que mal se vê. Girando sem parar: 61 FPS no
--- normal, 93 no rápido e 105 no direto.
+-- normal, 93 com o giro em um terço do tempo e 105 no direto.
 ------------------------------------------------------------------
 
 local mover, tremer = Camera.Update, Camera.Shake
 
-Camera.Update = function(self, ...)
-    if op.giro == "normal" or self.headingdelta ~= nil or self.lastheadingdelta ~= nil then return mover(self, ...) end
+-- A câmera do jogo anda, a cada segundo, umas 4 vezes o que falta até o personagem: correndo, fica 1,5 passo atrás e só chega
+-- quando ele para. Aqui ela anda antes o mesmo tanto que ele andou; o que sobra para o jogo suavizar é o resto, como o foco num
+-- chefe e o tremor. Na altura não mexemos. Se alguém a pôs em outro lugar (Snap, num teletransporte), recomeça de lá.
+local function acompanhar(self)
+    local alvo, antes = self.target, self.junto
+    if antes == nil or alvo == nil or antes.alvo ~= alvo or self.cutscene or self.paused then return end
+    local onde = self.currentpos
+    if onde.x ~= antes.cx or onde.z ~= antes.cz then return end
+    local x, _, z = alvo.Transform:GetWorldPosition()
+    onde.x, onde.z = onde.x + x - antes.x, onde.z + z - antes.z
+end
+
+local function lembrar(self)
+    local alvo = self.target
+    if alvo == nil or not alvo:IsValid() then self.junto = nil return end
+    local a = self.junto or {}
+    local x, _, z = alvo.Transform:GetWorldPosition()
+    a.alvo, a.x, a.z, a.cx, a.cz = alvo, x, z, self.currentpos.x, self.currentpos.z
+    self.junto = a
+end
+
+local function girar(self, dt, ...)
+    if op.giro == 100 or self.headingdelta ~= nil or self.lastheadingdelta ~= nil or not (dt > 0) then return mover(self, dt, ...) end
     local falta = math.abs(self.heading - self.headingtarget)
     if falta > 180 then falta = 360 - falta end
-    if op.giro == "direto" or falta < 1 then self.heading = self.headingtarget end
+    if op.giro == 0 or falta < 1 and op.giro > 100 then self.heading = self.headingtarget end
+    -- a 60 quadros por segundo, sobra a cada quadro 1 - ganho/60 do giro; 200% = a metade do tempo, em qualquer FPS
     local ganho = self.headinggain
-    self.headinggain = ganho * 2.25
-    local r = mover(self, ...)
+    self.headinggain = (1 - math.max(1 - ganho / 60, .05) ^ (dt * 60 * op.giro / 100)) / dt
+    local r = mover(self, dt, ...)
     self.headinggain = ganho
+    return r
+end
+
+Camera.Update = function(self, dt, ...)
+    if not op.seguir then
+        self.junto = nil
+        return girar(self, dt, ...)
+    end
+    acompanhar(self)
+    local r = girar(self, dt, ...)
+    lembrar(self)
     return r
 end
 
@@ -487,10 +522,13 @@ proteger("graficos.aplicar", aplicar) -- uma opção com problema não impede as
 ------------------------------------------------------------------
 
 -- as escolhas guardadas no PC do jogador
+local GIRO_ANTIGO = { normal = 100, rapido = 300, direto = 0 } -- como era até a 1.4.0
 function G.ler(salvas)
     if type(salvas) ~= "table" then return end
     for nome, valores in pairs(VALORES) do
-        if table.contains(valores, salvas[nome]) then op[nome] = salvas[nome] end
+        local v = salvas[nome]
+        if nome == "giro" then v = GIRO_ANTIGO[v] or v end
+        if table.contains(valores, v) then op[nome] = v end
     end
 end
 
