@@ -2,7 +2,7 @@
 
 A server mod for *Don't Starve Together*: it makes the server lighter and gives every player an on-screen gauge and their own menu. **Only the server installs it.** Players get everything automatically when they join. In all 11 languages of the game, on Windows and Linux.
 
-[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3866275545)
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3866275545) · [Roadmap](ROADMAP.md)
 
 ## Install the extras
 
@@ -109,4 +109,4 @@ The real server, isolated: `servidor/testes/painel.sh`, with `painel_prova.lua`,
 
 ## Publishing
 
-With Steam open on the author's account: `python oficina/publicar.py` shows what will go; with `--enviar`, it publishes. It also sends the version's tag, and GitHub builds the package and creates the release. Then, `sudo dstctl atualizar` on the author's server, which restarts the game with the new version.
+With Steam open on the author's account: `python oficina/publicar.py` shows what will go; with `--enviar`, it publishes. It also sends the version's tag. Then, `sudo dstctl atualizar` on the author's server, which restarts the game with the new version.
