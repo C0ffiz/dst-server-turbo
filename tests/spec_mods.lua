@@ -20,6 +20,11 @@ classe.GetServerListing = function() return lista end
 classe.GetServerHasPassword = function() return senha end
 classe.Disconnect = function() saiu = saiu + 1 end
 rawset(_G, "StartNextInstance", function(p) entrou[#entrou + 1] = p end)
+classe.StartClient = function(_, ip, porta, _, s) entrou[#entrou + 1] = { direto = true, serverIp = ip, serverPort = porta, serverPassword = s } return true end
+-- a tela de carregamento do próprio jogo; as dicas dela leem as teclas, que aqui não existem
+TheLoadingTips.PickLoadingTip = function() end
+rawset(_G, "global_loading_widget", require("widgets/redux/loadingwidget")())
+local function chegou() T.eq(TheFrontEnd:GetActiveScreen().name, "PainelEspera") TheFrontEnd:PopScreen() end
 rawset(_G, "SerializeUserSession", function() end)
 
 -- mods de mentira no lugar dos instalados
@@ -119,9 +124,30 @@ T.test("reconectar sem senha: confirma, sai, espera e só então entra", functio
     T.eq(saiu, 0, "cancelou e saiu")
     pagina().aplicar.onclick()
     botao(tela(), T_.reconectar).onclick()
+    T.ok(global_loading_widget.shown, "sem carregamento na tela") T.eq(saiu, 0, "parou para salvar antes de a tela aparecer")
+    H.passar(.15)
     T.eq(saiu, 1, "não saiu") T.eq(#entrou, 0, "não esperou")
+    R.reconectar()
+    T.eq(tela():OnControl(CONTROL_CANCEL, false), true)
     H.passar(R.ESPERA + .2)
-    T.eq(entrou[1].serverIp .. ":" .. entrou[1].serverPort .. " " .. entrou[1].serverPassword .. " " .. entrou[1].ww_try, "10.0.0.7:10999  1", "pedido")
+    T.eq(#entrou, 1, "um segundo clique recomeçou tudo") T.eq(saiu, 1)
+    T.eq(entrou[1].serverIp .. ":" .. entrou[1].serverPort .. " " .. entrou[1].serverPassword .. tostring(entrou[1].direto), "10.0.0.7:10999 true", "pedido")
+    T.ok(global_loading_widget.shown and global_loading_widget.is_enabled, "o carregamento se escondeu sozinho")
+    ShowConnectingToGamePopup()
+    T.eq(tela().name, "PainelEspera", "a janela Conectando do jogo entrou por cima")
+    -- ocupado: insiste; senha errada: pergunta, sem o carregamento na frente; outro erro: vai como o jogo faz
+    OnNetworkDisconnect("ID_DST_INCOMING_CONNECTIONS_DISABLED", true)
+    H.passar(R.REPETE + .2)
+    T.eq(#entrou, 2)
+    OnNetworkDisconnect("ID_INVALID_PASSWORD", true)
+    T.eq(tela().name, "InputDialogScreen") T.eq(global_loading_widget.shown, false, "taparia a janela da senha")
+    tela().edit_text:SetString("outra")
+    botao(tela(), STRINGS.UI.SERVERLISTINGSCREEN.JOIN).onclick()
+    T.eq(entrou[3].serverPassword, "outra") T.eq(global_loading_widget.shown, true, "não voltou")
+    OnNetworkDisconnect("ID_CONNECTION_ATTEMPT_FAILED", true)
+    H.passar(.1)
+    T.eq(entrou[4].reset_action, RESET_ACTION.JOIN_SERVER) T.eq(entrou[4].ww_try, 1)
+    chegou()
 end)
 
 T.test("com senha: pede antes, cancelar fica no mundo, e ela não é guardada", function()
@@ -139,6 +165,7 @@ T.test("com senha: pede antes, cancelar fica no mundo, e ela não é guardada", 
     botao(tela(), STRINGS.UI.SERVERLISTINGSCREEN.JOIN).onclick()
     H.passar(R.ESPERA + .2)
     T.eq(entrou[1].serverPassword, "segredo-de-teste", "senha")
+    chegou()
     for nome, texto in pairs(ENGINE.storage) do T.ok(not tostring(texto):find("segredo-de-teste", 1, true), "guardou a senha em " .. nome) end
     for _, l in ipairs(T.log) do T.ok(not l:find("segredo-de-teste", 1, true), "senha no registro") end
 end)
@@ -191,6 +218,7 @@ T.test("no mundo que ele hospeda: com cavernas volta pelo endereço do PC; sem e
     R.reconectar()
     H.passar(R.ESPERA + .2)
     T.eq(entrou[1].serverPassword, "senha-do-dono", "senha")
+    chegou()
     T.ok(not ENGINE.storage.reconnect_address:find("senha-do-dono", 1, true), "guardou a senha")
     rawset(_G, "ShardSaveGameIndex", indice)
     classe.GetIsHosting = function() return false end

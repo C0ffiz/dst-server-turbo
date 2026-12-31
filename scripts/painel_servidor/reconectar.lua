@@ -132,6 +132,81 @@ local function entrar(para, senha, vez)
         serverNetId = para.net or "", ww_try = vez })
 end
 
+------------------------------------------------------------------
+-- Entrar sem recomeçar o jogo antes. O entrar acima faz como o jogo ao trocar de mundo: recomeça os scripts, conecta, e recomeça
+-- de novo para abrir o mundo. O menu conecta direto, e de dentro de um mundo também funciona, desde que já desconectado: uns 12 s
+-- em vez de 20. Se for recusado, vai pelo entrar.
+-- Do clique até o mundo fica acesa a tela de carregamento do próprio jogo. Sozinha ela se esconde no primeiro quadro, porque a
+-- tela não está escurecida (LoadingWidget:KeepAlive), e a pessoa ficava olhando o mundo antigo parado.
+------------------------------------------------------------------
+
+local espera, tentando, com_ganchos, conectar
+
+local function acesa(w) w:KeepAlive() end
+local function carregando(sim)
+    local g = rawget(_G, "global_loading_widget")
+    if g == nil then return end
+    if sim then
+        g.OnUpdate = acesa
+        g:SetEnabled(true)
+    elseif rawget(g, "OnUpdate") == acesa then -- pode ser a de outro mod
+        g.OnUpdate = nil
+        g:SetEnabled(false)
+    end
+end
+
+local function esperando() return espera ~= nil and espera.inst:IsValid() end
+
+-- Fica à frente e não deixa passar clique nem tecla. Se o jogo abrir um aviso por cima, o carregamento sai da frente dele.
+local function esperar()
+    if esperando() then return false end
+    local Screen = require("widgets/screen")
+    local Espera = Class(Screen, function(self)
+        Screen._ctor(self, "PainelEspera")
+        self.preto = self:AddChild(require("widgets/redux/templates").BackgroundTint(1))
+    end)
+    function Espera:OnBecomeActive() self._base.OnBecomeActive(self) pcall(carregando, true) end
+    function Espera:OnBecomeInactive() self._base.OnBecomeInactive(self) pcall(carregando, false) end
+    function Espera:OnControl() return true end
+    function Espera:OnRawKey() return true end
+    espera = Espera()
+    TheFrontEnd:PushScreen(espera)
+    return true
+end
+
+local function ganchos()
+    if com_ganchos then return end
+    com_ganchos = true
+    local janela = ShowConnectingToGamePopup
+    rawset(_G, "ShowConnectingToGamePopup", function(...)
+        if not esperando() then return janela(...) end -- a tela de carregamento já diz isso
+    end)
+    local avisar = OnNetworkDisconnect
+    rawset(_G, "OnNetworkDisconnect", function(motivo, ...)
+        local t, args, n = tentando, { ... }, select("#", ...)
+        tentando = nil
+        local function desistir() return avisar(motivo, unpack(args, 1, n)) end
+        if t == nil then return desistir() end
+        if motivo == "ID_INVALID_PASSWORD" then
+            if pcall(R.pedir_senha, function(senha) conectar(t.para, senha, t.vez) end, desistir) then return end
+            return desistir()
+        elseif motivo == "ID_DST_INCOMING_CONNECTIONS_DISABLED" and t.vez < R.VEZES then
+            return depois(R.REPETE, function() conectar(t.para, t.senha, t.vez + 1) end)
+        end
+        print("[Painel] a entrada direta falhou (" .. tostring(motivo) .. "); tentando como o jogo faz")
+        depois(0, function() entrar(t.para, t.senha, 1) end)
+    end)
+end
+
+function conectar(para, senha, vez)
+    ganchos()
+    tentando = { para = para, senha = senha or "", vez = vez or 1 }
+    if not TheNet:StartClient(para.ip, para.port, nil, senha or "", para.net or "") then
+        tentando = nil
+        entrar(para, senha, 1)
+    end
+end
+
 -- a janela de senha do próprio jogo
 function R.pedir_senha(pronto, desistiu)
     local S = STRINGS.UI.SERVERLISTINGSCREEN
@@ -166,11 +241,12 @@ function R.reconectar()
     if para == nil then return end
     local function ir(senha)
         KnownModIndex:Save(function()
-            local carregando = rawget(_G, "ShowLoading")
-            if carregando ~= nil then carregando() end
-            if ThePlayer ~= nil then SerializeUserSession(ThePlayer) end -- o mapa já visto, como ao trocar de mundo
-            TheNet:Disconnect(true)
-            depois(R.ESPERA, function() entrar(para, senha, 1) end)
+            if not esperar() then return end -- já está indo
+            depois(.1, function() -- a tela aparece antes de o jogo parar para salvar
+                if ThePlayer ~= nil then SerializeUserSession(ThePlayer) end -- o mapa já visto, como ao trocar de mundo
+                TheNet:Disconnect(true)
+                depois(R.ESPERA, function() conectar(para, senha, 1) end)
+            end)
         end)
     end
     if R.tem_senha() then R.pedir_senha(ir) else ir(senha_propria() or "") end
