@@ -27,8 +27,11 @@ One step at a time. A step is done when its check passes, and nothing is publish
   - The server mod's menu lists the client mod as On or Off for each player and, when it is off, opens the short instructions. The server's owner can hide this.
   - With both on, a single menu appears and each choice is saved in one place.
   *Checked in the game:* the main menu, worlds hosted with and without caves, a server without our mod, and one with version 1.4.0 of it, where the client mod shows its own icon with only its page. All 11 languages on the bench. Reconnecting with this version was tried on a server without caves, with its address written by hand because a test server is not in the game's list; the rest is the server mod's code, already in use. **Publish the client mod first**, then the server mod, so that the instructions lead somewhere.
-- [ ] **7. Measure what needs native code.** Path finding, decompression, light and network, as a share of the server's time in a fight with many creatures. Whatever takes less than 5% is dropped. The rest is offered to StarveJIT, which already has the structure for it, instead of a second engine of our own to repair at every game update.
-- [ ] **8. Small things in the client mod, only if they show up in the measurements:** menu and scrolling speed at high FPS, main menu news delay, reading the information of mods that are off.
+- [x] **7. Measure what needs native code.** Done on 2026-12-31, [measured below](#what-needs-native-code). Path finding, light and decompression are far below the 5% line and are dropped. Only the network passes it, and only with real players. StarveJIT already has the structure for that and already takes most of it away, so there is no reason for a second engine. What is left could be offered to its author, which has not been done.
+- [x] **8. Small things in the client mod, only if they show up in the measurements.** Done on 2026-12-31. One of the three showed up:
+  - **Scrolling at high FPS:** the game's lists move a fixed part per frame, so the speed followed the FPS. Now it does not: 90% of the way took 301, 150 and 77 ms at 30, 60 and 120 FPS, and takes 168, 151 and 143. Above 60 FPS it stays out of the way when the FPS belongs to another program. The other movements of the menus already count time.
+  - **Main menu news:** dropped. They are ready 5 s before the menu opens. Those 5 s are the game signing in to the Klei account and fetching its items.
+  - **Information of mods that are off:** dropped. 15 ms for 28 mods, each time the game reads them.
 
 Publishing either mod on the Workshop is a separate decision each time.
 
@@ -74,6 +77,36 @@ On the screen the first of the three rounds was a tie, so "about the same, somet
 
 A trap for anyone repeating this: a game started by a low-priority program starts with low priority too, and stutters. The first screen measurements were thrown away because of it.
 
+## What needs native code
+
+Share of the server's main thread, on a copy of the author's world on the Linux server, with 6 made-up players and 300 creatures fighting. Without symbols in the game's program, each sample was assigned by the address of the function.
+
+| | The game's original | Whole engine |
+| --- | ---: | ---: |
+| Path finding, open field | 0.1% | 0.1% |
+| Path finding, between 670 walls | 0.4% | 0.2% |
+| Light, at night | 0.1% | less than 0.1% |
+| Decompression | 0 | 0 |
+| Network, with **one** real player, 30 updates per second | 22% | 12% |
+
+In the open field the creatures do not search for paths at all: they only ask "is the way clear?", 15 times per tick. The engine runs part of the game's functions in its own code, which this cannot tell apart, so its column is a minimum for the first three.
+
+Decompression only shows up when a world opens: about 2 s of processor, once, out of 13 to 17.
+
+### What each real player costs
+
+Made-up players receive nothing, so earlier measurements with them left this out. Here a real game was connected, through a tunnel, to the same isolated servers. Milliseconds per tick, out of the 33 there are, outside the scripts, with the player minus without:
+
+| Updates per second | The game's original | Whole engine |
+| --- | ---: | ---: |
+| 15, the game's | 3.4 | 1.0 |
+| 30 | about 7 | 1.9 |
+| 60 | not measured | 2.7 |
+
+In a calm world it is nearly the same, 1.3 at 15 and 2.7 at 60, so it is mostly the cost of going through what exists, not of what changed. Only one player could be measured: whether the sixth costs as much as the first is not known. If so, six of them at 60 take half of the tick, and 30 is the better choice for a full server.
+
+The game computes 30 times per second, so at 60 half of the rounds come with no new tick behind them. Whether they could be skipped is the question for StarveJIT.
+
 ## Saving little by little
 
 On the author's PC, on day 48 of a world with 15,800 things and a 4 MB save:
@@ -103,13 +136,13 @@ The longest piece is the one that collects everything that moves, which has to b
 | `FindEntities` | engine | engine | no | done, without the other DLL |
 | Serialization and replication | engine | engine | no | done, without the other DLL |
 | FPS limit, smooth animation | does not apply | engine | no | step 5, done |
-| Path finding (A*) | the game's | the game's | the game's | step 7 |
-| Decompression (libdeflate) | the game's, called less | the game's, called less | the game's | step 7 |
+| Path finding (A*) | the game's | the game's | the game's | step 7, dropped: 0.4% at most |
+| Decompression (libdeflate) | the game's, called less | the game's, called less | the game's | step 7, dropped: only when a world opens |
 | Locating files | engine, for the game's scripts | client mod | client mod | step 1, done |
 | Save without freezing | our package | little by little | little by little | step 3, done |
 | Network updates per second | 60 on the author's server | 15, or 30 and 60 by option | 15, or 30 and 60 by option | step 4, done |
-| Priority of network messages | no | no | no | step 7 |
-| Process priority | on the author's server | no | no | step 7 |
+| Priority of network messages | no | no | no | not doing: no packet lost, nothing shows it is needed |
+| Process priority | on the author's server | no | no | not doing: a mod cannot |
 | Status over HTTP | the author's server panel | no | no | the menu in the game covers it |
 | Freeze and crash record | our package | freezes, client mod | freezes, client mod | step 5, done, only on the player's PC |
 | 60 Hz simulation | no | no | no | [not doing](#not-doing) |
@@ -133,7 +166,7 @@ What is left is the game restarting its scripts (3 s), running the prefabs (2 s)
 | Topic | Where it stands |
 | --- | --- |
 | Native JSON and table writing | the engine already compiles the game's own scripts for this, and step 3 spreads what is left |
-| Cached light queries | step 7 |
+| Cached light queries | measured in step 7: 0.1% at most. Dropped |
 | Missing-file cache, fixed CPU cores, finer timer | measured on the Linux server: no gain there. The loading on the player's PC is another case, in step 1 |
 | Atomic saves | the game writes each save to a new file, and our Linux copy is checked before it counts |
 | Preloading textures, second cache | now the largest part of entering a world (9 s), but keeping them takes memory, the limit on an 8 GB PC |
