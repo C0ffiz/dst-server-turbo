@@ -1,70 +1,19 @@
-# Как включить дополнительные оптимизации
+# Install
 
-[English](en.md) · [Português](pt.md) · [Español](es.md) · [Français](fr.md) · [Deutsch](de.md) · [Italiano](it.md) · [Polski](pl.md) · **Русский** · [한국어](ko.md) · [简体中文](zh.md) · [繁體中文](zht.md)
-
-Мод [Оптимизатор сервера](https://steamcommunity.com/sharedfiles/filedetails/?id=3866275545) уже сам облегчает работу сервера. Оптимизации с этой страницы находятся в отдельной программе, которую мод установить не может.
-
-**Её устанавливает только тот, кто держит сервер или мир.** Тем, кто просто заходит поиграть, ничего делать не нужно.
-
-| Что включает | Что меняется | Windows | Linux |
-| --- | --- | --- | --- |
-| **Ускоренный движок** | Игра считает быстрее: много существ, моды и большие бои нагружают её меньше. | да | да |
-| **Сохранение без пауз** | Мир сохраняется без остановки игры. | нет | да |
-| **Большие страницы** | Процессор тратит меньше времени на работу с памятью. | нет | да |
-
-Движок — это официальный [StarveJIT](https://github.com/f1sherb0y/StarveJIT) от f1sherb0y, лицензия MIT. Установщик скачивает его со страницы автора и не ставит программу, которая отправляет автору отчёты о сбоях: ничего не отправляется.
-
-> Бесплатная программа с открытым кодом, не связана с Klei Entertainment и предоставляется **без гарантий**: вы используете её на свой риск. Перед началом сделайте копию папки со своими мирами.
+Only whoever hosts the server or the world installs it.
 
 <a name="windows"></a>
-## Windows
+**Windows**, with the game closed: open `install_windows.bat` from [dst-server-turbo-windows-x64.zip](https://github.com/C0ffiz/dst-server-turbo/releases/latest/download/dst-server-turbo-windows-x64.zip), or run this in PowerShell:
 
-1. Закройте игру и серверы, запущенные на этом компьютере.
-2. Скачайте [dst-server-turbo-windows-x64.zip](https://github.com/C0ffiz/dst-server-turbo/releases/latest/download/dst-server-turbo-windows-x64.zip) и распакуйте его в любую папку.
-3. Дважды щёлкните `install_windows.bat`. Он сам найдёт папку игры. Для выделенного сервера перетащите папку сервера на этот файл.
-4. Откройте игру и войдите в свой мир. В панели на странице **Сервер** должно быть **Ускоренный движок: Вкл.**.
-
-Чтобы удалить, закройте всё и дважды щёлкните `uninstall_windows.bat`.
-
-- Windows или антивирус может пожаловаться на файл `dbghelp.dll`, потому что у него нет цифровой подписи. Скачивайте его только по ссылке на этой странице.
-- Если вы пользуетесь другой программой, которая кладёт файлы `.dll` в папку `bin64` игры, например для снятия ограничения FPS, движок включает только часть для скриптов, чтобы они не мешали друг другу. Польза остаётся, но меньшая.
+```powershell
+iwr -useb https://raw.githubusercontent.com/C0ffiz/dst-server-turbo/main/install.ps1 | iex
+```
 
 <a name="linux"></a>
-## Linux
+**Linux dedicated server**:
 
-Для 64-разрядных выделенных серверов на Ubuntu 20.04, Debian 11 и новее (glibc 2.29 или новее). Права root не нужны, папка игры не изменяется.
+```sh
+curl -fsSL https://github.com/C0ffiz/dst-server-turbo/releases/latest/download/dst-server-turbo-linux-x64.tar.gz | tar -xz && sh dst-server-turbo-linux/install.sh
+```
 
-1. В терминале сервера, от имени того же пользователя, который запускает игру:
-
-   ```sh
-   curl -LO https://github.com/C0ffiz/dst-server-turbo/releases/latest/download/dst-server-turbo-linux-x64.tar.gz
-   tar -xzf dst-server-turbo-linux-x64.tar.gz
-   sh dst-server-turbo-linux/install.sh
-   ```
-
-2. Запустите мир командой, которую установщик покажет в конце. Ctrl+C сохраняет и закрывает всё.
-
-   ```sh
-   ~/.local/share/dst-server-turbo/start.sh Cluster_1
-   ```
-
-3. Если у вас уже есть скрипт запуска сервера, поставьте `turbo` перед командой в нём:
-
-   ```sh
-   ~/.local/share/dst-server-turbo/turbo ./dontstarve_dedicated_server_nullrenderer_x64 -cluster Cluster_1 -shard Master
-   ```
-
-4. Зайдите в игру. В панели на странице **Сервер** у трёх оптимизаций должно быть **Вкл.**.
-
-- Чтобы отключить только одну часть, замените 1 на 0 в `~/.local/share/dst-server-turbo/turbo.conf` и перезапустите сервер.
-- Чтобы удалить: `sh dst-server-turbo-linux/install.sh --uninstall`. Затем вернитесь к прежней команде.
-- Арендованный сервер: сработает, только если компания разрешает менять команду запуска. Покажите эту страницу её поддержке.
-
-## Когда игра обновится
-
-Движок включается только в тех версиях игры, которые знает. После обновления он сам остаётся выключенным, а игра работает как обычно, пока автор не выпустит новую версию. Это может занять несколько дней. Тогда просто запустите установщик ещё раз: он всегда скачивает самую новую. Известные ему версии указаны на [странице автора](https://github.com/f1sherb0y/StarveJIT/releases).
-
-## Если что-то не получилось
-
-- **По-прежнему «Неактивно»:** возможно, игра недавно обновилась. Запустите установщик ещё раз, а если ничего не изменится, повторите через несколько дней. Остальное продолжает работать.
-- **Сервер не запускается или падает:** удалите программу и проверьте, помогло ли это. Затем [расскажите, что произошло](https://github.com/C0ffiz/dst-server-turbo/issues), указав версию игры и то, что появилось на экране.
+After a game update, do the same again. Free and open source, not affiliated with Klei Entertainment, with no warranty: back up your worlds first.

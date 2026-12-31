@@ -1,18 +1,33 @@
 # DST Server Turbo for Windows: puts one file, dbghelp.dll, in the bin64 folder of Don't Starve Together, and takes it out.
+#   iwr -useb https://raw.githubusercontent.com/C0ffiz/dst-server-turbo/main/install.ps1 | iex
 # If there was another dbghelp.dll there, it is kept as dbghelp.dll.before-turbo and comes back when uninstalling.
 # The file is the official StarveJIT, downloaded from its author's page. The program that sends crash reports stays out.
-#   setup.ps1 [-Folder "C:\...\Don't Starve Together"] [-Uninstall] [-Quiet] [-Language pt]
-#             [-From https://github.com/f1sherb0y/StarveJIT/releases/download/v1.3.0]   another version of the engine
+#   install.ps1 [-Folder "C:\...\Don't Starve Together"] [-Uninstall] [-Quiet] [-Language pt]
+#               [-From https://github.com/f1sherb0y/StarveJIT/releases/download/v1.3.0]   another version of the engine
 # Exit code: 0 done, 1 the person gave up or there is nothing to do, 2 error.
 param([string]$Folder = '', [switch]$Uninstall, [switch]$Quiet, [string]$Language = '',
     [string]$From = 'https://github.com/f1sherb0y/StarveJIT/releases/latest/download')
+# Everything runs inside this block: from the terminal, nothing is left in the person's session and the window stays open.
+$turbo = {
 $ErrorActionPreference = 'Stop'
+# From the terminal: no windows, and in English.
+if (-not $PSCommandPath) { $Quiet = $true; $Language = 'en' }
 $name = 'dbghelp.dll'; $kept = 'dbghelp.dll.before-turbo'; $mark = 'dbghelp.dll.turbo'
 $exes = 'dontstarve_steam_x64.exe', 'dontstarve_dedicated_server_nullrenderer_x64.exe'
 $reportsOff = "$env:LOCALAPPDATA\StarveJIT\reporting.disabled"
 $tmp = Join-Path $env:TEMP "dst-server-turbo-$PID"
 
 $texts = @{
+    en = @{
+        ask = "This downloads the accelerated engine (StarveJIT) from its author's page and installs it in:`n`n{0}`n`nIt is a free, open source program. It is not affiliated with Klei Entertainment and comes with no warranty: you use it at your own risk. Make a copy of your worlds first.`n`nInstall?"
+        running = "Close Don't Starve Together and any server on this PC, then try again."
+        notfound = "I could not find the game. Drag the folder of the game or of the server onto install_windows.bat."
+        later = "Installed. But this engine (StarveJIT {1}) does not seem to know your version of the game ({0}) yet. In that case it stays off by itself and the game runs as usual. Run this installer again in a few days."
+        done = "Done. In the game, the panel's Server page should show the engine as On."
+        removed = "Removed. Everything is as it was before."
+        nothing = "It is not installed here."
+        failed = "It did not work, and the game still runs as before.`n`n{0}"
+    }
 #TEXTS#
 }
 if (-not $Language) {
@@ -98,23 +113,25 @@ function Find-Games {
 
 try {
     if ($Folder) { $games = @(Root $Folder | Where-Object { $_ }) } else { $games = @(Find-Games) }
-    if (-not $games.Count) { [void](Tell $t.notfound 'OK' 'Warning'); exit 2 }
+    if (-not $games.Count) { [void](Tell $t.notfound 'OK' 'Warning'); return 2 }
 
     if ($Uninstall) {
         $games = @($games | Where-Object { Test-Path -LiteralPath "$_\bin64\$mark" })
-        if (-not $games.Count) { [void](Tell $t.nothing); exit 1 }
+        if (-not $games.Count) { [void](Tell $t.nothing); return 1 }
     }
     else {
-        if (-not (Tell ($t.ask -f ($games -join "`n")) 'YesNo' 'Question')) { exit 1 }
+        if ($Quiet) { Write-Host ($games -join "`n") }
+        elseif (-not (Tell ($t.ask -f ($games -join "`n")) 'YesNo' 'Question')) { return 1 }
+    }
+    # Only what runs from these folders matters.
+    while (@(Get-Process -Name dontstarve* -ErrorAction SilentlyContinue | Where-Object { $p = $_.Path; -not $p -or ($games | Where-Object { $p.StartsWith("$_\") }) }).Count) {
+        if (-not (Tell $t.running 'RetryCancel' 'Warning') -or $Quiet) { return 1 }
+    }
+    if (-not $Uninstall) {
         Write-Host "$From ..."
         $engine = Get-Engine
         $dll = "$tmp\$name"
         $new = @($games | Where-Object { -not (Knows $dll "$_\bin64") } | ForEach-Object { Get-Content -LiteralPath "$_\version.txt" -TotalCount 1 -ErrorAction SilentlyContinue } | Sort-Object -Unique)
-    }
-
-    # Only what runs from these folders matters.
-    while (@(Get-Process -Name dontstarve* -ErrorAction SilentlyContinue | Where-Object { $p = $_.Path; -not $p -or ($games | Where-Object { $p.StartsWith("$_\") }) }).Count) {
-        if ($Quiet -or -not (Tell $t.running 'RetryCancel' 'Warning')) { exit 1 }
     }
 
     foreach ($g in $games) {
@@ -149,10 +166,14 @@ try {
     }
     if ($new) { [void](Tell ($t.later -f ($new -join ', '), $engine) 'OK' 'Warning') }
     else { [void](Tell $(if ($Uninstall) { $t.removed } else { $t.done })) }
-    exit 0
+    return 0
 }
 catch {
     [void](Tell ($t.failed -f $_.Exception.Message) 'OK' 'Error')
-    exit 2
+    return 2
 }
 finally { Remove-Item -LiteralPath $tmp -Recurse -Force -ErrorAction SilentlyContinue }
+}
+$code = @(& $turbo)[-1]
+if ($PSCommandPath) { exit $code }
+Remove-Variable turbo, code, Folder, Uninstall, Quiet, Language, From -ErrorAction SilentlyContinue

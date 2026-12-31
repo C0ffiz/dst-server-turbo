@@ -2,6 +2,12 @@
 
 One part per version, newest on top. The version's text goes to the change notes on the Workshop.
 
+## 1.4.2
+
+Only the installers on GitHub changed. The mod on the Workshop is the same.
+
+On Windows, one command in the terminal now installs it too. The instructions are down to a few lines.
+
 ## 1.4.1
 
 Only the installers on GitHub changed. The mod on the Workshop is the same.

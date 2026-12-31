@@ -1,9 +1,7 @@
-"""Os textos das janelas do instalador do Windows. montar.sh os põe em setup.ps1. {0} e {1} são trocados na hora."""
+"""Os textos das janelas do instalador do Windows, menos o inglês, que está em install.ps1. empacotar.py os põe na cópia do zip.
+{0} e {1} são trocados na hora."""
+import re
 TEXTOS = {
-"en": dict(ask="This downloads the accelerated engine (StarveJIT) from its author's page and installs it in:\n\n{0}\n\nIt is a free, open source program. It is not affiliated with Klei Entertainment and comes with no warranty: you use it at your own risk. Make a copy of your worlds first.\n\nInstall?",
-  running="Close Don't Starve Together and any server on this PC, then try again.", notfound="I could not find the game. Drag the folder of the game or of the server onto install_windows.bat.",
-  later="Installed. But this engine (StarveJIT {1}) does not seem to know your version of the game ({0}) yet. In that case it stays off by itself and the game runs as usual. Run this installer again in a few days.", done="Done. In the game, the panel's Server page should show the engine as On.",
-  removed="Removed. Everything is as it was before.", nothing="It is not installed here.", failed="It did not work, and the game still runs as before.\n\n{0}"),
 "pt": dict(ask="Isto baixa o motor acelerado (StarveJIT) da página do autor e instala em:\n\n{0}\n\nÉ um programa gratuito e de código aberto. Não tem ligação com a Klei Entertainment e vem sem garantia: o uso é por sua conta. Faça antes uma cópia dos seus mundos.\n\nInstalar?",
   running="Feche o Don't Starve Together e os servidores abertos neste PC, e tente de novo.", notfound="Não achei o jogo. Arraste a pasta do jogo ou do servidor para cima do install_windows.bat.",
   later="Instalado. Mas este motor (StarveJIT {1}) parece ainda não conhecer a sua versão do jogo ({0}). Nesse caso ele fica desligado sozinho e o jogo roda como sempre. Rode este instalador de novo daqui a alguns dias.", done="Pronto. No jogo, a página Servidor do painel deve mostrar o motor como Ligado.",
@@ -48,12 +46,13 @@ TEXTOS = {
 
 
 def escrever(origem, destino):
-    for l, t in TEXTOS.items(): assert t.keys() == TEXTOS["en"].keys(), l
+    s = open(origem, encoding="utf-8").read()
+    ingles = re.findall(r'^        (\w+) = "', s[s.index("    en = @{"):s.index("#TEXTS#")], re.M)
+    for l, t in TEXTOS.items(): assert sorted(t) == sorted(ingles), l
     def q(s):  # o PowerShell trata as aspas curvas como aspas
         for c in '`"$\u201c\u201d\u201e': s = s.replace(c, "`" + c)
         return '"' + s.replace("\n", "`n") + '"'
     linhas = "\n".join(f"    {l} = @{{ " + "; ".join(f"{k} = {q(v)}" for k, v in t.items()) + " }" for l, t in TEXTOS.items())
-    s = open(origem, encoding="utf-8").read()
     assert s.count("#TEXTS#") == 1
     # BOM e CRLF: sem eles o PowerShell que vem no Windows lê os acentos errado
     with open(destino, "w", encoding="utf-8-sig", newline="\r\n") as f: f.write(s.replace("#TEXTS#", linhas))

@@ -17,9 +17,7 @@ jobs:
           {
             sed -n "/^## ${GITHUB_REF_NAME#v}\$/,/^## /{/^## /d;p}" oficina/novidades.md
             echo
-            echo "**How to install:** [step by step, in 11 languages](https://github.com/$GITHUB_REPOSITORY/blob/main/docs/install/en.md). Only whoever hosts the server needs this. The mod itself comes from the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3866275545)."
-            echo
-            echo "Free and open source, not affiliated with Klei Entertainment, with no warranty of any kind. Back up your worlds first."
+            tail -n +2 docs/install/en.md
           } > notas.md
           cat notas.md
       - name: Publish

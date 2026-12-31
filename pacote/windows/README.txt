@@ -4,7 +4,7 @@ DST Server Turbo for Windows: the accelerated engine for Don't Starve Together (
   uninstall_windows.bat    takes it out and puts back what was there before
 
 It works for the worlds you host and for dedicated servers. Players who only join do not need it.
-Step by step, in 11 languages: https://github.com/C0ffiz/dst-server-turbo/tree/main/docs/install
+More: https://github.com/C0ffiz/dst-server-turbo
 
 The engine is the official StarveJIT, by f1sherb0y (https://github.com/f1sherb0y/StarveJIT, MIT license). The installer downloads
 the latest one from its author's page, checks it, and leaves out the program that sends crash reports: nothing is sent.

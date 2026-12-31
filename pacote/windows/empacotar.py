@@ -5,9 +5,9 @@ AQUI = pathlib.Path(__file__).resolve().parent
 saida = pathlib.Path(sys.argv[1])
 def crlf(t): return t.replace("\r\n", "\n").replace("\n", "\r\n").encode("utf-8")
 with tempfile.TemporaryDirectory() as t:
-    escrever(AQUI / "setup.ps1", pathlib.Path(t, "setup.ps1"))
-    setup = pathlib.Path(t, "setup.ps1").read_bytes()
-arquivos = {"setup.ps1": setup, "LICENSE.txt": crlf((AQUI.parent.parent / "LICENSE").read_text("utf-8"))}
+    escrever(AQUI.parent.parent / "install.ps1", pathlib.Path(t, "install.ps1"))
+    instalador = pathlib.Path(t, "install.ps1").read_bytes()
+arquivos = {"install.ps1": instalador, "LICENSE.txt": crlf((AQUI.parent.parent / "LICENSE").read_text("utf-8"))}
 for nome in ("install_windows.bat", "uninstall_windows.bat", "README.txt"):
     arquivos[nome] = crlf((AQUI / nome).read_text("utf-8"))
 with zipfile.ZipFile(saida, "w") as z:

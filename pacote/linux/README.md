@@ -6,8 +6,6 @@ Extra optimizations for 64-bit *Don't Starve Together* dedicated servers. It goe
 sh install.sh        # finds the server and installs; no root, and the game's folder is not touched
 ```
 
-Step by step, in 11 languages: <https://github.com/C0ffiz/dst-server-turbo/tree/main/docs/install>
-
 | File | What it is |
 | --- | --- |
 | `turbo` | goes in front of the server's command |

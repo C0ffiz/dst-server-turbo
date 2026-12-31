@@ -4,6 +4,26 @@ A server mod for *Don't Starve Together*: it makes the server lighter and gives 
 
 [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3866275545)
 
+## Install the extras
+
+The mod works by itself. This adds what a mod cannot do: the accelerated engine, and on Linux also saving without freezing and large memory pages. Only whoever hosts the server or the world installs it.
+
+**Windows**, with the game closed: open `install_windows.bat` from [dst-server-turbo-windows-x64.zip](https://github.com/C0ffiz/dst-server-turbo/releases/latest/download/dst-server-turbo-windows-x64.zip), or run this in PowerShell:
+
+```powershell
+iwr -useb https://raw.githubusercontent.com/C0ffiz/dst-server-turbo/main/install.ps1 | iex
+```
+
+**Linux dedicated server**:
+
+```sh
+curl -fsSL https://github.com/C0ffiz/dst-server-turbo/releases/latest/download/dst-server-turbo-linux-x64.tar.gz | tar -xz && sh dst-server-turbo-linux/install.sh
+```
+
+After a game update, do the same again. Free and open source, not affiliated with Klei Entertainment, with no warranty: back up your worlds first.
+
+## What the mod does
+
 - **Optimizations**: skip repeated work, merge dropped items, save without freezing.
 - **For me**: on-screen meter, a warning when the server struggles, whether what you drop merges into piles, lag compensation and icon size. Saved on each player's PC and sent to the server whenever they join.
 - **World** and **Screen**: 28 things each player can turn off or change, only on their own screen: snow, rain, swaying trees, sanity colors, screen frames, how bright the night looks, how the camera turns. One by one or with four presets.
@@ -21,7 +41,7 @@ It does not change anyone's FPS limit: that belongs to each player's PC and is o
 | Accelerated engine | no | yes, if it knows the game's version | yes, if it knows the game's version |
 | Save without freezing, large memory pages, memory in the meter | no | no | yes |
 
-**How to install the extras, step by step: [docs/install](docs/install/en.md)**, in 11 languages. A Workshop mod cannot do it: the game does not let mods run or install programs, and that is what keeps a mod from putting malware on someone's PC. So the menu only tells the admin what is inactive, warns about what it is, and opens the guide in the browser. Ordinary players do not see any of it.
+A Workshop mod cannot install the extras: the game does not let mods run or install programs, and that is what keeps a mod from putting malware on someone's PC. So the menu only tells the admin what is inactive, warns about what it is, and opens the guide in the browser. Ordinary players do not see any of it.
 
 On any server, "Skip repeated work" starts on and "Merge dropped items" starts off. Both can be changed in the mod's options, and live by the admin.
 
@@ -55,7 +75,8 @@ The files are the same: `modinfo.lua` decides by the folder's name.
 | `scripts/painel_servidor/proteger.lua` | an error of ours becomes a line in the log instead of closing the game |
 | `servidor/` | `nativo.c` measures the game and copies the process to save; `otimizador.py` starts the author's server, with its control panel; `testes/` |
 | `pacote/` | the packages people download: `linux/` (installer and launcher), `windows/` (installer) and `montar.sh`, which puts them together |
-| `docs/` | the installation guides. `gerar_guias.py` writes them: change it there |
+| `install.ps1` | the Windows installer, for the terminal and for the `.zip` |
+| `docs/install/` | how to install, in a few lines. The mod's button opens the file of the player's language, so all of them are copies of `en.md` |
 | `.github/` | every version tag becomes a GitHub release, with the package built there |
 | `arte/` | `desenhar.py` makes the PNGs; `converter.mjs` makes the `.tex` files |
 | `oficina/` | the Workshop page, its images and the publisher |
