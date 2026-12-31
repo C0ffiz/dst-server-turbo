@@ -1,4 +1,6 @@
--- O menu: "Para mim", "Mundo", "Tela", "Mods", "Servidor" e, só para o administrador, "Para todos". A partida continua com ele aberto.
+-- O menu: "Para mim", "Mundo", "Tela", "Mods", "Servidor" e, só para o administrador, "Para todos". Com o mod de cliente também
+-- ligado, a página "Meu PC", que é dele. A partida continua com ele aberto.
+-- O mod de cliente (dst-client-turbo) usa este mesmo arquivo: o que muda entre os dois vem do objeto cliente (abas, titulo, meu_pc).
 local Screen = require("widgets/screen")
 local Widget = require("widgets/widget")
 local Image = require("widgets/image")
@@ -11,7 +13,7 @@ local T = require("painel_servidor/textos")
 local JANELA_W, JANELA_H = 1000, 470
 local LINHA_W, LINHA_H, PASSO = 590, 46, 50
 local TOPO = 98                         -- centro da primeira linha
-local COLUNA, LADO = 268, 160           -- na página do servidor: largura e centro das duas colunas
+local COLUNA, LADO = 288, 318           -- nas páginas em três colunas: a largura, e o centro das de fora
 local CORES = { { .47, .8, .42, 1 }, { .96, .77, .3, 1 }, { .93, .36, .3, 1 } }
 
 local Tela = Class(Screen, function(self, cliente)
@@ -30,7 +32,7 @@ local Tela = Class(Screen, function(self, cliente)
     fora:SetHelpTextMessage("")
 
     self.raiz = self:AddChild(TEMPLATES.ScreenRoot("raiz"))
-    self.janela = self.raiz:AddChild(TEMPLATES.RectangleWindow(JANELA_W, JANELA_H, T.titulo))
+    self.janela = self.raiz:AddChild(TEMPLATES.RectangleWindow(JANELA_W, JANELA_H, cliente.titulo or T.titulo))
     self.janela:SetBackgroundTint(.09, .07, .05, .92)
 
     self.dica = self.raiz:AddChild(Text(CHATFONT, 21, "", UICOLOURS.IVORY))
@@ -43,7 +45,7 @@ local Tela = Class(Screen, function(self, cliente)
     self.fechar = self.raiz:AddChild(TEMPLATES.StandardButton(function() self:Fechar() end, T.fechar, { 150, 42 }))
     self.fechar:SetPosition(0, -JANELA_H / 2 + 4)
 
-    self:Montar("mim")
+    self:Montar(cliente.abas()[1])
     self.inst:DoPeriodicTask(1, function() self:Quadros() end)
 end)
 
@@ -186,7 +188,7 @@ end
 
 function Tela:Visual(qual)
     local c, G = self.c, self.c.graficos
-    self.nota = T.nota_graficos
+    self.nota = c.nota_graficos or T.nota_graficos
     self.grade = { {}, {} }
     local function linha(coluna, n, ...)
         local l = self:Linha((coluna * 2 - 3) * (METADE.w / 2 + 4), TOPO + 12 - (n - 1) * 33, METADE, ...)
@@ -328,64 +330,81 @@ local function barra(pai, cor)
     return b
 end
 
+-- Uma linha de números: nome e valor. coluna: -1, 0 ou 1; n: a altura, em linhas. Devolve o valor.
+function Tela:Numero(coluna, n, texto, valor, cor)
+    local x, y = coluna * LADO, TOPO + 6 - (n - 1) * 32
+    rotulo(self.pagina, texto, x - (COLUNA - 200) / 2, y, 200, nil, nil, 23)
+    local v = rotulo(self.pagina, valor or "-", x + (COLUNA - 140) / 2, y, 140, ANCHOR_RIGHT, cor or UICOLOURS.IVORY, 23)
+    return v
+end
+
+function Tela:Cabeca(coluna, n, texto)
+    return rotulo(self.pagina, texto, coluna * LADO, TOPO + 6 - (n - 1) * 32, COLUNA, nil, UICOLOURS.GOLD_SELECTED, 25)
+end
+
 function Tela:Servidor()
-    self.numeros = {}
-    -- lado: -1 a coluna da esquerda, 1 a da direita
-    local function linha(chave, texto, lado, n)
-        local x, y = lado * LADO, TOPO + 6 - (n - 1) * 32
-        rotulo(self.pagina, texto, x - (COLUNA - 190) / 2, y, 190, nil, nil, 23)
-        local v = rotulo(self.pagina, "-", x + (COLUNA - 140) / 2, y, 140, ANCHOR_RIGHT, UICOLOURS.IVORY, 23)
-        if chave ~= nil then self.numeros[chave] = v end
-        return v
-    end
-    local info = self.c.srv.info or {}
-    linha("carga", T.carga, -1, 1)
+    local c, n = self.c, {}
+    local info = c.srv.info or {}
+    self.numeros = n
+    n.carga = self:Numero(-1, 1, T.carga)
     local fundo = barra(self.pagina, { 1, 1, 1, .12 })
     fundo:SetSize(COLUNA, 8)
     fundo:SetPosition(-LADO, TOPO - 14)
     self.barra = barra(self.pagina, CORES[1])
     self.barra:Hide()
-    linha("ciclo", T.ciclo, -1, 2.3)
-    linha("pior", T.pior, -1, 3.3)
-    linha("ritmo", T.ritmo, -1, 4.3)
-    local n = 5.3
+    n.ciclo = self:Numero(-1, 2.3, T.ciclo)
+    n.pior = self:Numero(-1, 3.3, T.pior)
+    n.ritmo = self:Numero(-1, 4.3, T.ritmo)
+    local i = 5.3
     if info.memoria then
-        linha("memoria", T.memoria, -1, n)
-        n = n + 1
+        n.memoria = self:Numero(-1, i, T.memoria)
+        i = i + 1
     end
-    linha("jogadores", T.jogadores, -1, n)
+    n.jogadores = self:Numero(-1, i, T.jogadores)
     if info.rede ~= nil then
-        n = n + 1
-        linha(nil, T.rede, -1, n):SetString(tostring(info.rede))
+        i = i + 1
+        self:Numero(-1, i, T.rede, tostring(info.rede))
     end
-    linha(nil, T.parte, -1, n + 1):SetString(self.c.srv.caverna and T.caverna or T.superficie)
+    self:Numero(-1, i + 1, T.parte, c.srv.caverna and T.caverna or T.superficie)
 
-    rotulo(self.pagina, T.otimizacoes, LADO, TOPO + 6, COLUNA, nil, UICOLOURS.GOLD_SELECTED, 25)
-    local otimizacoes = self.c.otimizacoes()
-    for i, l in ipairs(otimizacoes) do
-        local v = linha(nil, T[l.nome], 1, i + 1)
-        v:SetString(l.ligada and T.ligado or l.falta and T.inativo or T.desligado)
-        v:SetColour(unpack(l.ligada and CORES[1] or l.falta and CORES[2] or UICOLOURS.IVORY_70))
+    self:Cabeca(0, 1, T.otimizacoes)
+    local otimizacoes = c.otimizacoes()
+    for j, l in ipairs(otimizacoes) do
+        self:Numero(0, j + 1, T[l.nome], l.valor or l.ligada and T.ligado or l.falta and T.inativo or T.desligado,
+            l.ligada and CORES[l.meia and 2 or 1] or l.falta and CORES[2] or UICOLOURS.IVORY_70)
     end
-    linha("ping", T.ping, 1, #otimizacoes + 2.3)
-    linha("fps", T.fps, 1, #otimizacoes + 3.3)
-    if self.c.falta() then
+    if info.metade ~= nil and c.srv.admin then self.nota = string.format(T.nota_scripts, info.metade) end
+    if c.falta() then
         self.nota = T.nota_ativar
-        self.ativar = self:Botao(TOPO - 214, T.como_ativar, T.nota_ativar, function() self:Ativar() end, -LADO, COLUNA)
+        self.ativar = self:Botao(TOPO - 6.4 * 32, T.como_ativar, T.nota_ativar, function() self:Ativar(T.ativar_texto, c.guia()) end, 0, COLUNA)
+    end
+
+    self:Cabeca(1, 1, T.no_seu_pc)
+    n.ping = self:Numero(1, 2, T.ping)
+    n.fps = self:Numero(1, 3, T.fps)
+    local tem, sugerir = c.mod_cliente() ~= nil, c.sugerir_cliente()
+    if tem or sugerir then self:Numero(1, 4, T.mod_cliente, tem and T.ligado or T.inativo, tem and CORES[1] or CORES[2]) end
+    if sugerir then
+        self.ativar_cliente = self:Botao(TOPO - 4.4 * 32, T.como_ativar, T.nota_cliente, function() self:Ativar(T.cliente_texto, c.guia_cliente) end, LADO, COLUNA)
     end
     self:Numeros()
 end
 
 -- O que falta vem num programa à parte, que um mod não pode instalar: o jogo não deixa, e é o que impede um mod de pôr um
--- vírus no PC de alguém. Daqui só se abre o guia, no navegador de quem administra.
-function Tela:Ativar()
-    TheFrontEnd:PushScreen(require("screens/redux/popupdialog")(T.como_ativar, T.ativar_texto, {
+-- vírus no PC de alguém. Daqui só se abre o guia, no navegador de quem pediu.
+function Tela:Ativar(texto, endereco)
+    TheFrontEnd:PushScreen(require("screens/redux/popupdialog")(T.como_ativar, texto, {
         { text = T.abrir_guia, cb = function()
             TheFrontEnd:PopScreen()
-            VisitURL(self.c.guia())
+            VisitURL(endereco)
         end },
         { text = T.agora_nao, cb = function() TheFrontEnd:PopScreen() end },
     }, nil, "big", "dark_wide"))
+end
+
+-- A página do mod de cliente: quem a desenha é ele, com as peças daqui.
+function Tela:MeuPC()
+    self.c.meu_pc().montar(self)
 end
 
 function Tela:Todos()
@@ -405,11 +424,11 @@ function Tela:Todos()
     self:Botao(TOPO - 3.3 * PASSO, T.salvar_agora, T.salvar_agora_dica, function() c.salvar_agora() end)
 end
 
-local PAGINAS = { mim = "Mim", mundo = "Mundo", tela = "NaTela", mods = "Mods", servidor = "Servidor", todos = "Todos" }
+local PAGINAS = { mim = "Mim", mundo = "Mundo", tela = "NaTela", mods = "Mods", servidor = "Servidor", todos = "Todos", meu_pc = "MeuPC" }
 
 function Tela:Montar(qual)
-    local abas = { "mim", "mundo", "tela", "mods", "servidor", self.c.srv.admin and "todos" or nil }
-    if qual == "todos" and #abas < 6 then qual = "mim" end
+    local abas = self.c.abas()
+    if not table.contains(abas, qual) then qual = abas[1] end
     if self.abas == nil or #self.nomes ~= #abas then
         if self.abas ~= nil then self.abas:Kill() end
         local itens = {}
@@ -419,12 +438,14 @@ function Tela:Montar(qual)
         self.nomes = abas
         self.abas = self.raiz:AddChild(HeaderTabs(itens))
         self.abas:SetPosition(0, JANELA_H / 2 - 88)
+        if #abas > 6 then self.abas:SetScale(6 / #abas * 1.02) end -- o jogo dá sempre a mesma largura a cada uma
+        for i, nome in ipairs(abas) do if nome == qual then self.abas:SelectButton(i) end end
     end
 
     if self.pagina ~= nil then self.pagina:Kill() end
     self.atual, self.linhas, self.nota = qual, {}, nil
     self.numeros, self.barra, self.juntar, self.grade, self.preset, self.quadros = nil, nil, nil, nil, nil, nil
-    self.lista, self.aplicar, self.ativar = nil, nil, nil
+    self.lista, self.aplicar, self.ativar, self.ativar_cliente = nil, nil, nil, nil
     self.juntar_itens, self.leve, self.salvar_sem_travar = nil, nil, nil
     self.fechar:SetFocusChangeDir(MOVE_RIGHT, nil)
     self.pagina = self.raiz:AddChild(Widget("pagina"))
@@ -470,8 +491,8 @@ end
 
 function Tela:Atualizar()
     local srv = self.c.srv
-    if (srv.admin and 6 or 5) ~= #self.nomes then return self:Montar(self.atual) end
-    local op = srv.opcoes
+    if #self.c.abas() ~= #self.nomes then return self:Montar(self.atual) end
+    local op = srv ~= nil and srv.opcoes or nil
     if self.atual == "mim" then
         -- depende da opção para todos: sem ela, mostra Desligado e guarda a escolha do jogador para quando voltar
         local l, vale = self.juntar, op.juntar_itens == true
@@ -541,5 +562,8 @@ end
 function Tela:GetHelpText()
     return TheInput:GetLocalizedControl(TheInput:GetControllerID(), CONTROL_CANCEL) .. " " .. STRINGS.UI.HELP.BACK
 end
+
+-- para a página do mod de cliente
+Tela.PECAS = { rotulo = rotulo, escolher = escolher, barra = barra, lista = lista, sim_nao = sim_nao, CORES = CORES, METADE = METADE, TOPO = TOPO, COLUNA = COLUNA, LADO = LADO }
 
 return require("painel_servidor/proteger")("tela", Tela, Screen)

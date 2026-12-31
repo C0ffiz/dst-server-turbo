@@ -14,17 +14,19 @@ One step at a time. A step is done when its check passes, and nothing is publish
 - [x] **1. Client mod: faster loading.** Done on 2026-12-31, [measured below](#where-loading-time-goes), not on the Workshop yet. The mod works from the main menu, times every loading, and remembers where the game's files and scripts are instead of asking every mod again. Going further than planned, it knows what each version of each mod replaces, so it also helps the first time on a new server.
   *Checked:* all 10,784 files and 2,283 scripts compared with a full search inside the game, none different, also after a mod started and stopped replacing a file, with the saved list damaged, and going from the caves to the surface. Outside the game, 360,000 random searches, none different. Not tested yet: a hosted world without caves, and someone else's PC.
 - [x] **2. Windows with the whole engine.** Done on 2026-12-31, [measured below](#the-whole-engine-on-windows). Without the other DLL, the engine was as good or better in everything measured. So the client mod's performance page will use the engine's own FPS limit and smooth animation. Numbers do not tell how it feels to play: that is for the author to say.
-- [ ] **3. Server mod: save without freezing on Windows too.** Linux copies the process, which Windows cannot do. Measure the three parts of a save (collect, turn into text, write). If turning into text is the big one, spread it over several ticks using scripts only, so that it works on every server with nothing to install.
-  *Check:* the file is identical to a normal save made at the same instant; players joining, leaving and the server closing in the middle of it.
-- [ ] **4. Hosted worlds: 60 updates per second.** The game's setting is `tick_rate` in the world's `cluster.ini`, and without it the game uses 15. See whether the game keeps the line when the world is edited in the menu. If so, the installer offers it and the server page shows the number.
-- [ ] **5. Client mod: the menu.** Opens from the main menu and during the game:
+- [x] **3. Server mod: save without freezing on Windows too.** Done on 2026-12-31, [measured below](#saving-little-by-little). The game's own save function runs in small pieces, with scripts only, on every server that does not have our Linux package. Collecting was as big a part as turning into text, so resting plants and rocks are collected ahead, and everything that moves is collected in one tick.
+  *Checked:* on Windows and on Linux, at least 3 saves in each compared with a normal one of the same instant, 127,000 to 138,000 values each: none different, apart from timers up to 4 s behind. Also with forced failures, a second request in the middle, two in a row, and, on Windows, the world opened again in the original game with the same number of things. Someone joining or leaving in the middle was not tested with real people.
+- [x] **4. Hosted worlds: 60 updates per second.** Done on 2026-12-31. The game rewrites `cluster.ini` every time a world is opened, so an installer could not do it. But it copies the number from its own settings, which a mod can change with the same function the Options screen uses: it became an option of the server mod (15, 30 or 60; it starts changing nothing) and a line in the client mod's page. The server page shows the number.
+  *Checked:* 60 with and without caves, and 30 without, in what the game wrote and in its log.
+- [x] **5. Client mod: the menu.** Done on 2026-12-31, not on the Workshop yet. Opens from the main menu and during the game:
   - **Graphics**: the same World and Screen options and presets as the server mod, now on any server.
   - **Performance**: engine on or off, FPS limit and smooth animation, with the engine's own controls.
   - **What weighs**: how much time each client mod takes, and the freezes, kept on the player's PC.
   - **Mods**: turn client mods on and off and reconnect, as in the server mod.
-- [ ] **6. The two mods together.** The client mod comes in two halves, like the server mod: the Workshop item, and the engine installed by one command from GitHub. It is the same engine and the same installer, so whoever has already run it has nothing more to do.
+- [x] **6. The two mods together.** Done on 2026-12-31. The client mod comes in two halves, like the server mod: the Workshop item, and the engine installed by one command from GitHub. It is the same engine and the same installer, so whoever has already run it has nothing more to do.
   - The server mod's menu lists the client mod as On or Off for each player and, when it is off, opens the short instructions. The server's owner can hide this.
   - With both on, a single menu appears and each choice is saved in one place.
+  *Checked in the game:* the main menu, worlds hosted with and without caves, a server without our mod, and one with version 1.4.0 of it, where the client mod shows its own icon with only its page. All 11 languages on the bench. Reconnecting with this version was tried on a server without caves, with its address written by hand because a test server is not in the game's list; the rest is the server mod's code, already in use. **Publish the client mod first**, then the server mod, so that the instructions lead somewhere.
 - [ ] **7. Measure what needs native code.** Path finding, decompression, light and network, as a share of the server's time in a fight with many creatures. Whatever takes less than 5% is dropped. The rest is offered to StarveJIT, which already has the structure for it, instead of a second engine of our own to repair at every game update.
 - [ ] **8. Small things in the client mod, only if they show up in the measurements:** menu and scrolling speed at high FPS, main menu news delay, reading the information of mods that are off.
 
@@ -38,12 +40,12 @@ The server page only lists what exists on that system.
 | --- | --- | --- | --- |
 | Accelerated engine | yes | yes | |
 | Skip repeated work, merge items | yes | yes | scripts only, the same everywhere |
-| Save without freezing | yes | no | uses `fork`, which Windows does not have. Step 3 |
+| Save without freezing | yes | yes, little by little | `fork` does not exist on Windows. Step 3 found another way |
 | Large memory pages | yes | no | on Windows it needs a special permission given by the PC's administrator, and a change in how the game asks for memory |
 | Memory | yes | no | read by the Linux program |
-| Updates per second | yes | no | only filled in by the author's server. Step 4 |
+| Updates per second | yes | yes | since step 4 |
 
-There is a second difference that the menu does not show. The engine has two halves: scripts (Lua) and the game's program (physics, searches, network). When it finds certain other DLLs in the game's `bin64` folder (`dinput8.dll`, `winmm.dll`, `version.dll` and a few more), it turns on only the first half, so that two programs do not change the same place. That is the case on the author's PC, and "Accelerated engine: On" does not tell the two apart. The server mod should say "scripts only" in that case (goes with step 4).
+There is a second difference that the menu does not show. The engine has two halves: scripts (Lua) and the game's program (physics, searches, network). When it finds certain other DLLs in the game's `bin64` folder (`dinput8.dll`, `winmm.dll`, `version.dll` and a few more), it turns on only the first half, so that two programs do not change the same place. That is the case on the author's PC, and "Accelerated engine: On" does not tell the two apart. The server mod now says so in that case.
 
 ## The whole engine on Windows
 
@@ -72,6 +74,17 @@ On the screen the first of the three rounds was a tie, so "about the same, somet
 
 A trap for anyone repeating this: a game started by a low-priority program starts with low priority too, and stutters. The first screen measurements were thrown away because of it.
 
+## Saving little by little
+
+On the author's PC, on day 48 of a world with 15,800 things and a 4 MB save:
+
+| | All at once | Little by little: longest pause | Spread over |
+| --- | ---: | ---: | ---: |
+| The game's original | 560 ms | 141 ms | 108 ticks |
+| Whole engine | 230 ms | 64 ms | 47 ticks |
+
+The longest piece is the one that collects everything that moves, which has to be a single tick: otherwise an item could go from a chest to a pocket in the middle and be saved twice, or not at all. On the author's Linux server without our package, 91 to 100 ms; with it, the process is copied and the pause is 5 to 10 ms.
+
 ## What each system has today
 
 "Scripts only" is Windows with one of those DLLs present.
@@ -89,16 +102,16 @@ A trap for anyone repeating this: a game started by a low-priority program start
 | Entity by GUID | engine | engine | no | done, without the other DLL |
 | `FindEntities` | engine | engine | no | done, without the other DLL |
 | Serialization and replication | engine | engine | no | done, without the other DLL |
-| FPS limit, smooth animation | does not apply | engine | no | step 5 |
+| FPS limit, smooth animation | does not apply | engine | no | step 5, done |
 | Path finding (A*) | the game's | the game's | the game's | step 7 |
 | Decompression (libdeflate) | the game's, called less | the game's, called less | the game's | step 7 |
 | Locating files | engine, for the game's scripts | client mod | client mod | step 1, done |
-| Save without freezing | our package | no | no | step 3 |
-| Network updates per second | 60 on the author's server | 15 unless changed | 15 unless changed | step 4 |
+| Save without freezing | our package | little by little | little by little | step 3, done |
+| Network updates per second | 60 on the author's server | 15, or 30 and 60 by option | 15, or 30 and 60 by option | step 4, done |
 | Priority of network messages | no | no | no | step 7 |
 | Process priority | on the author's server | no | no | step 7 |
 | Status over HTTP | the author's server panel | no | no | the menu in the game covers it |
-| Freeze and crash record | our package | freeze warning | freeze warning | step 5, only on the player's PC |
+| Freeze and crash record | our package | freezes, client mod | freezes, client mod | step 5, done, only on the player's PC |
 | 60 Hz simulation | no | no | no | [not doing](#not-doing) |
 
 ## Where loading time goes
@@ -119,7 +132,7 @@ What is left is the game restarting its scripts (3 s), running the prefabs (2 s)
 
 | Topic | Where it stands |
 | --- | --- |
-| Native JSON and table writing | the engine already compiles the game's own scripts for this. Look again only if step 3 shows it is still slow |
+| Native JSON and table writing | the engine already compiles the game's own scripts for this, and step 3 spreads what is left |
 | Cached light queries | step 7 |
 | Missing-file cache, fixed CPU cores, finer timer | measured on the Linux server: no gain there. The loading on the player's PC is another case, in step 1 |
 | Atomic saves | the game writes each save to a new file, and our Linux copy is checked before it counts |
@@ -129,9 +142,9 @@ What is left is the game restarting its scripts (3 s), running the prefabs (2 s)
 | Network load | on the author's server: 2.4% used and no packet lost, so there is nothing to recover there |
 | Bloom, shader values, bones off screen | already in the whole engine |
 | Animation mesh cache | exists in the engine, experimental and off. Not tried yet |
-| Camera turn, screen effects | already in the server mod. Step 5 takes them to any server |
+| Camera turn, screen effects | in both mods, so on any server |
 | Input delay, cursor, text input | belongs to the FPS part of the engine. Not measured |
-| Per-mod time | step 5 |
+| Per-mod time | in the client mod, step 5 |
 | Fewer creature decisions, spread tasks | measured: at most 0.09 ms of a 33 ms tick when calm. Dropped |
 
 ## Not doing

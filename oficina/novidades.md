@@ -2,6 +2,16 @@
 
 One part per version, newest on top. The version's text goes to the change notes on the Workshop.
 
+## 1.5.0
+
+Saving the world stops the game for much less time on any server, on Windows and on Linux, with nothing to install: the work is spread over a couple of seconds. On a world with 15,800 things, the longest pause went from 560 to 141 ms, and from 230 to 64 with the accelerated engine. On Linux with our package it is still 5 to 10 ms.
+
+New option for whoever opens worlds on their own PC: 30 or 60 updates per second instead of the game's 15, for smoother movement. The Server page shows the number on any server.
+
+The Server page also tells when only half of the accelerated engine is on. "Reconnect and apply" now works on servers without caves too.
+
+There is now an optional client mod, for each player who wants it: faster loading, FPS limit, graphics on any server and what each mod weighs. With both on, there is a single menu. The panel shows whether you have it; the server's owner can hide that.
+
 ## 1.4.0
 
 The Server page now tells whoever hosts what is still inactive, and a button opens a step-by-step guide in your language. The accelerated engine, saving without freezing and large memory pages come in a separate, free and open source program, because a mod cannot install programs. There are now ready-made packages, with an installer, for Windows and for Linux servers.

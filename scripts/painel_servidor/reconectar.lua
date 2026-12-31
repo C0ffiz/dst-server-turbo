@@ -57,6 +57,11 @@ local function sessao()
     local estado = mundo ~= nil and mundo.net ~= nil and mundo.net.components.shardstate or nil
     local id = estado ~= nil and estado:GetMasterSessionId() or nil
     if type(id) == "string" and id ~= "" then return id, id == TheNet:GetSessionIdentifier() end
+    -- um servidor de uma parte só não diz qual é a superfície: é onde se está
+    if mundo ~= nil and not mundo:HasTag("cave") then
+        id = TheNet:GetSessionIdentifier()
+        if type(id) == "string" and id ~= "" then return id, true end
+    end
 end
 
 -- o jogo dele é o servidor: um mundo hospedado sem cavernas

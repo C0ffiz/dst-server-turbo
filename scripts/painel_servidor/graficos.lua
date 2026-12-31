@@ -525,7 +525,7 @@ end
 function G.mudar(nome, valor)
     if NORMAL[nome] == nil or op[nome] == valor then return end
     op[nome] = valor
-    if aplicar[nome] ~= nil then aplicar[nome](nome) end
+    if aplicar[nome] ~= nil and TheWorld ~= nil then aplicar[nome](nome) end -- no menu do jogo, só guarda
 end
 
 function G.escolher_preset(nome)

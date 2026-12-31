@@ -46,6 +46,18 @@ T.test("tudo cabe, com os números no maior tamanho", function()
     conferir(TheFrontEnd:GetActiveScreen(), "aviso")
     shot("idioma-" .. (LOC.GetLocaleCode() or "en") .. "-aviso")
     TheFrontEnd:GetActiveScreen().buttons[2].cb()
+    -- no Windows, com meio motor, salvando aos poucos, e sem o mod de cliente
+    H.responder({ info = { sistema = "windows", motor = "1.3.0", metade = "dinput8.dll, version.dll", medidor = true, rede = 60, aos_poucos = true, cliente = true } })
+    H.aba(5)
+    conferir(H.pagina(), "Windows")
+    H.pagina().ativar_cliente:SetFocus()
+    conferir(H.pagina(), "mod de cliente, dica")
+    shot("idioma-" .. (LOC.GetLocaleCode() or "en") .. "-windows")
+    H.pagina().ativar_cliente.onclick()
+    H.passar()
+    conferir(TheFrontEnd:GetActiveScreen(), "mod de cliente, aviso")
+    shot("idioma-" .. (LOC.GetLocaleCode() or "en") .. "-cliente")
+    TheFrontEnd:GetActiveScreen().buttons[2].cb()
     H.responder()
     for i, aba in ipairs(H.pagina().abas.menu.items) do
         local r = ENGINE.rec_of(aba.text)
@@ -58,11 +70,11 @@ T.test("tudo cabe, com os números no maior tamanho", function()
     for w in pairs(H.pagina().pagina.children) do
         local r = ENGINE.rec_of(w)
         if r.kind == "text" and r.text ~= "" and not r.wrap then
-            local k = (r.x < 0 and "e" or "d") .. math.floor(r.y + .5)
+            local k = (r.x < -160 and "e" or r.x > 160 and "d" or "m") .. math.floor(r.y + .5)
             por_y[k] = (por_y[k] or 0) + HOST.text_width(tostring(r.font), r.tsize, r.text)
         end
     end
-    for k, w in pairs(por_y) do T.ok(w <= 268 - 6, "linha " .. k .. " tem " .. math.floor(w)) end
+    for k, w in pairs(por_y) do T.ok(w <= 288 - 6, "linha " .. k .. " tem " .. math.floor(w)) end
 end)
 
 -- as imagens da página da Oficina

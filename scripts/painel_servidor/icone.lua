@@ -6,7 +6,7 @@ local ImageButton = require("widgets/imagebutton")
 local Text = require("widgets/text")
 local T = require("painel_servidor/textos")
 
-local ATLAS = "images/painel_servidor.xml"
+local ATLAS = "images/painel_servidor.xml" -- o mod de cliente usa este arquivo com o desenho dele
 local FIGURA = { "leve.tex", "puxado.tex", "pesado.tex" } -- por C.nivel(); sem medida, apagado.tex
 local ESCALA = { .34, .45, .6 }         -- da figura, que tem 128 x 128
 local LETRA = { 19, 22, 27 }
@@ -18,7 +18,7 @@ local ARRASTOU = 7                      -- pixels; menos que isso é um clique t
 
 local Icone = Class(Widget, function(self, cliente)
     Widget._ctor(self, "painel_servidor")
-    self.c = cliente
+    self.c, self.atlas = cliente, cliente.atlas or ATLAS
     -- dois pontos para converter pixels em unidades, seja qual for o tamanho do HUD
     self.p0, self.p1 = self:AddChild(Widget("p0")), self:AddChild(Widget("p1"))
     self.p1:SetPosition(100, 0)
@@ -29,9 +29,9 @@ local Icone = Class(Widget, function(self, cliente)
     self.texto:SetVAlign(ANCHOR_MIDDLE)
     self.texto:Hide() -- até saber de que lado ele fica
 
-    self.botao = self:AddChild(ImageButton(ATLAS, "apagado.tex"))
+    self.botao = self:AddChild(ImageButton(self.atlas, "apagado.tex"))
     self.botao.clickoffset = Vector3(0, 0, 0)
-    self.botao:SetTooltip(T.dica_icone)
+    self.botao:SetTooltip(cliente.dica_icone or T.dica_icone)
     self.botao:SetOnDown(function() self:Segurar() end)
     self.botao:SetOnClick(function()
         if not self:Soltar() then cliente.abrir() end
@@ -161,7 +161,7 @@ function Icone:Atualizar()
     local figura = FIGURA[c.nivel()] or "apagado.tex"
     if self.figura ~= figura then
         self.figura = figura
-        self.botao:SetTextures(ATLAS, figura)
+        self.botao:SetTextures(self.atlas, figura)
     end
     self:Medidor()
 end

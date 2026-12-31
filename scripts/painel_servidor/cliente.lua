@@ -12,6 +12,8 @@ local DESCANSO = 120            -- segundos entre um aviso e outro
 local TRAVA = 700               -- ms parado que merece aviso
 local GUIA = "https://github.com/C0ffiz/dst-server-turbo/blob/main/docs/install/%s.md#%s" -- fixo aqui: o servidor não escolhe a página
 
+local GUIA_CLIENTE = "https://github.com/C0ffiz/dst-client-turbo#install"
+
 local C = { textos = T, graficos = graficos, reconectar = reconectar, versao = "?", opcoes = {}, srv = nil, m = nil, icone = nil, tela = nil, fps = nil }
 
 ------------------------------------------------------------------
@@ -77,17 +79,18 @@ end
 -- o que está ligado no servidor, e o que falta
 ------------------------------------------------------------------
 
--- { nome = texto, ligada, falta }, na ordem da tela. falta = vem num programa à parte que não está lá. Só o administrador vê
+-- { nome = texto, ligada, falta, valor = o que escrever no lugar de Ligado, meia = ligada pela metade }, na ordem da tela. falta = vem num programa à parte que não está lá. Só o administrador vê
 -- as que faltam, e só as que existem para o sistema do servidor: os outros não podem fazer nada.
 function C.otimizacoes()
     local info, op, r = C.srv.info or {}, C.srv.opcoes, {}
-    local function de_fora(nome, existe, ligada, sistema)
-        if existe or C.srv.admin and sistema then r[#r + 1] = { nome = nome, ligada = existe and ligada, falta = not existe } end
+    local function de_fora(nome, existe, ligada, sistema, valor)
+        if existe or C.srv.admin and sistema then r[#r + 1] = { nome = nome, ligada = existe and ligada, falta = not existe, valor = existe and ligada and valor or nil } end
     end
     local motor, linux = info.motor ~= nil and info.motor ~= "", info.sistema == "linux"
-    de_fora("motor", motor, true, linux or info.sistema == "windows")
+    de_fora("motor", motor, true, linux or info.sistema == "windows", info.metade ~= nil and T.so_scripts or nil)
+    if motor and info.metade ~= nil then r[#r].meia = true end
     de_fora("paginas", info.paginas == true, true, linux)
-    de_fora("salvar", op.salvar_sem_travar ~= nil, op.salvar_sem_travar == true, linux)
+    de_fora("salvar", op.salvar_sem_travar ~= nil, op.salvar_sem_travar == true, linux, info.aos_poucos and T.aos_poucos or nil)
     r[#r + 1] = { nome = "leve", ligada = op.leve == true }
     r[#r + 1] = { nome = "juntar_todos", ligada = op.juntar_itens == true }
     return r
@@ -102,6 +105,30 @@ end
 
 function C.guia()
     return string.format(GUIA, T.idioma, C.srv.info.sistema)
+end
+
+-- O nosso mod de cliente, que é opcional e cada um instala no próprio PC (dst-client-turbo). Os dois rodam no mesmo programa:
+-- basta olhar se ele está lá. Com os dois, há um menu só, este, e a página dele entra aqui.
+C.guia_cliente = GUIA_CLIENTE
+
+function C.mod_cliente()
+    local m = rawget(_G, "CLIENT_TURBO")
+    return type(m) == "table" and m or nil
+end
+
+function C.sugerir_cliente() return C.mod_cliente() == nil and (C.srv.info or {}).cliente == true end
+
+function C.meu_pc()
+    local m = C.mod_cliente()
+    return m ~= nil and type(m.pagina) == "table" and m.pagina or nil
+end
+
+function C.abas()
+    local r = { "mim", "mundo", "tela", "mods" }
+    if C.meu_pc() ~= nil then r[#r + 1] = "meu_pc" end
+    r[#r + 1] = "servidor"
+    if C.srv.admin then r[#r + 1] = "todos" end
+    return r
 end
 
 -- Uma vez só, para quem administra: sem isto ele nunca saberia que há mais para ligar.

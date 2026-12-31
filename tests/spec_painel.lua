@@ -328,6 +328,33 @@ T.test("HUD destruído com medida a caminho, e saída do mundo com o menu aberto
     ThePlayer = jogador
 end)
 
+T.test("o mod de cliente: quem não tem vê que existe e como instalar; o dono pode calar", function()
+    H.jogar()
+    H.responder({ admin = false, info = { sistema = "windows", motor = "1.3.0", medidor = true, cliente = true } })
+    H.cliente.abrir()
+    H.aba(5)
+    T.ok(H.mostra(H.pagina(), "Mod de cliente") and H.mostra(H.pagina(), "Inativo"), "não conta")
+    H.pagina().ativar_cliente.onclick()
+    H.passar()
+    TheFrontEnd:GetActiveScreen().buttons[1].cb()
+    T.ok(H.site:find("dst%-client%-turbo"), tostring(H.site))
+    H.responder({ admin = false, info = { sistema = "windows", motor = "1.3.0", medidor = true, cliente = false } })
+    H.aba(1) H.aba(5)
+    T.ok(not H.mostra(H.pagina(), "Mod de cliente") and H.pagina().ativar_cliente == nil, "o dono pediu para não contar")
+    H.pagina():Fechar()
+    H.passar()
+end)
+
+T.test("motor pela metade e salvar aos poucos aparecem como são", function()
+    H.responder({ info = { sistema = "windows", motor = "1.3.0", metade = "dinput8.dll", medidor = true, aos_poucos = true, rede = 15 } })
+    H.cliente.abrir()
+    H.aba(5)
+    T.ok(H.mostra(H.pagina(), "Só os scripts") and H.mostra(H.pagina(), "Aos poucos"), table.concat(H.textos(H.pagina()), " | "))
+    T.ok(H.mostra(H.pagina(), "dinput8.dll"), "não diz por quê")
+    H.pagina():Fechar()
+    H.passar()
+end)
+
 T.test("nada do que foi feito até aqui deu erro escondido", H.sem_erros)
 
 T.test("um erro nosso não fecha o jogo: vira uma linha no registro, e o resto continua", function()

@@ -1,6 +1,7 @@
 -- Mod único do servidor: as otimizações, o medidor e o menu de cada jogador.
 --   partes/turbo.lua    contas que o jogo repete sem precisar      partes/itens.lua   junta itens iguais no chão
 --   partes/salvar.lua   salvar sem travar                          partes/medidor.lua a carga, sem programa de fora
+--   modservercreationmain.lua, na tela de abrir o mundo: quantas atualizações por segundo
 --   scripts/painel_servidor/: servidor.lua (escolhas de cada um, medidas, pedidos do administrador), cliente.lua (as opções
 --   do jogador e a conversa com o servidor), icone.lua, tela.lua, textos.lua e proteger.lua (um erro nosso nunca fecha o jogo)
 -- No servidor do autor, o otimizador.py escreve em data/otimizador/ligadas.lua o que fica ligado: fora da pasta de mods, porque
@@ -101,15 +102,22 @@ if no_servidor then
     if medidor ~= nil then AddSimPostInit(medidor.instalar) end
     function O.medida_dos_scripts() return medidor ~= nil and medidor.ler() or nil end
     -- O que só muda com reinício. sistema = "linux", "windows" ou nada; motor = versão do StarveJIT que está rodando, ou "";
-    -- memoria = dá para medir; rede = envios por segundo, só no servidor do autor.
+    -- metade = as DLLs que não deixam o motor ligar inteiro; memoria = dá para medir; rede = envios por segundo.
     local starvejit, sistema, info = G.rawget(G, "starvejit"), G.tostring(G.PLATFORM), ligadas.info or {}
+    if G.type(starvejit) ~= "table" then starvejit = nil end
+    -- Com certas DLLs de outros mods na pasta do jogo, o motor liga só a metade dos scripts. Ele diz quais são.
+    local conflito = starvejit ~= nil and starvejit.conflict_dlls or nil
+    local _, rede = G.pcall(function() return G.tonumber((G.TheSim:GetSetting("network", "tick_rate"))) end)
     O.info = {
         sistema = sistema:find("LINUX") and "linux" or sistema:find("WIN32") and "windows" or nil,
-        motor = G.type(starvejit) == "table" and G.tostring(starvejit.version):match("%d[%d%.]*") or "",
+        motor = starvejit ~= nil and G.tostring(starvejit.version):match("%d[%d%.]*") or "",
+        metade = G.type(conflito) == "string" and conflito ~= "" and conflito or nil,
+        aos_poucos = perguntar("existe") ~= "sim",
         paginas = info.paginas == true or perguntar("paginas") == "sim",
         medidor = info.medidor == true or medidor ~= nil,
         memoria = O.medida() ~= nil,
-        rede = info.rede,
+        rede = G.type(rede) == "number" and rede or info.rede or 15, -- 15 é o que o jogo usa sozinho
+        cliente = GetModConfigData("CLIENTE") ~= false, -- contar do mod de cliente a quem não tem
     }
     function O.prova() return PROVA_SALVAR ~= nil and PROVA_SALVAR() or "o salvar_sem_travar não está carregado" end
     for nome in pairs(partes) do
