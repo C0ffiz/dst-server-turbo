@@ -7,6 +7,7 @@ Mod serwerowy: instaluje go tylko serwer. Gracze dostają wszystko automatycznie
 [h1]Co optymalizuje[/h1]
 [list]
 [*][b]Zbędne obliczenia[/b]: to, co gra niepotrzebnie powtarza 30 razy na sekundę, działa rzadziej, z tym samym wynikiem. Na początku włączone.
+[*][b]Zapis[/b]: świat zapisuje się po trochu, więc gra staje na znacznie krócej. W każdym systemie, bez instalowania czegokolwiek.
 [*][b]Łączenie leżących przedmiotów[/b]: takie same przedmioty, które spadną blisko siebie, tworzą jeden stos. Na początku wyłączone, bo trochę zmienia grę.
 [/list]
 To, co jest włączone na początku, wybierzesz w opcjach moda. Administrator może zmienić oba ustawienia w trakcie gry z menu.
@@ -15,7 +16,7 @@ To, co jest włączone na początku, wybierzesz w opcjach moda. Administrator mo
 Są w osobnym, darmowym programie o otwartym kodzie, bo mod nie może instalować programów. Instaluje go tylko ten, kto hostuje serwer lub świat; gracze nie muszą nic robić.
 [list]
 [*][b]Szybszy silnik[/b]: Windows i Linux.
-[*][b]Zapis bez zacięć[/b] i [b]duże strony pamięci[/b]: tylko Linux.
+[*][b]Zapis bez żadnej przerwy[/b] i [b]duże strony pamięci[/b]: tylko Linux.
 [/list]
 Panel pokazuje, co jest aktywne, i ma przycisk otwierający [url=https://github.com/C0ffiz/dst-server-turbo/blob/main/docs/install/pl.md]poradnik krok po kroku[/url]. Program nie jest powiązany z Klei i nie ma gwarancji.
 
@@ -34,7 +35,7 @@ Każdy gracz wyłącza to, co mu przeszkadza, na własnym ekranie i tylko na tym
 [list]
 [*][b]Świat[/b]: cienie, kołyszące się drzewa i rośliny, spadające liście, fale, ogień i dym, deszcz, pyłek, padający śnieg i ten, który leży na wszystkim. Dzień, zmierzch, noc i jaskinie mogą też być jaśniejsze.
 [*][b]Ekran[/b]: liście, krople, ciemne brzegi, ramki obrażeń, zimna i gorąca, chmury, wstrząsy, błyski, kolory szaleństwa i pory roku, poświata, zniekształcenia i małe tekstury.
-[*][b]Obrót kamery[/b]: obracanie widoku najbardziej obniża FPS. Na komputerze autora przy ciągłym obracaniu było to 61 FPS, 93 z opcją Szybki i 105 z opcją Od razu.
+[*][b]Kamera[/b]: może być zawsze przy postaci, zamiast ją doganiać, i obracać się z prędkością od 50% do 400% tej z gry albo od razu. Obracanie widoku najbardziej obniża FPS: na komputerze autora przy ciągłym obracaniu było 61 FPS, 93 z krótkim obrotem i 105 z opcją Od razu.
 [*][b]Zestawy[/b]: Normalny, Lekki, Wydajność lub Minimum, wszystko naraz, z twoimi FPS na widoku.
 [/list]
 
@@ -52,5 +53,7 @@ Widzi to tylko administrator. Włącza i wyłącza optymalizacje w trakcie gry, 
 [*]Otwiera się też przez [b]/panel[/b] na czacie albo z poleceń serwera w menu pauzy, dla grających na padzie.
 [*]Działa na Windowsie i Linuksie, na serwerach dedykowanych i w światach, które hostujesz z gry.
 [*]Ten mod nie zmienia nikomu limitu FPS.
+[*]W światach otwieranych z gry opcja wysyła 30 lub 60 aktualizacji na sekundę zamiast 15, dla płynniejszego ruchu.
+[*]Kto chce więcej, może zainstalować dodatkowy mod klienta, [url=https://github.com/C0ffiz/dst-client-turbo]Optymalizator klienta[/url]: szybsze wczytywanie i szybsza reakcja, na każdym serwerze.
 [*]We wszystkich językach gry.
 [/list]

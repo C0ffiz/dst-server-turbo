@@ -7,6 +7,7 @@ Mod de servidor: só o servidor instala. Quem entra recebe tudo sozinho.
 [h1]O que ele otimiza[/h1]
 [list]
 [*][b]Contas repetidas[/b]: o que o jogo refaz 30 vezes por segundo sem precisar passa a rodar menos vezes, com o mesmo resultado. Começa ligado.
+[*][b]Salvar[/b]: o mundo é salvo aos poucos, e o jogo para por muito menos tempo. Em qualquer sistema, sem instalar nada.
 [*][b]Juntar itens do chão[/b]: itens iguais que caem perto viram uma pilha só. Começa desligado, porque muda um pouco o jogo.
 [/list]
 Escolha o que começa ligado nas opções do mod. O administrador pode mudar os dois na hora, pelo menu.
@@ -15,7 +16,7 @@ Escolha o que começa ligado nas opções do mod. O administrador pode mudar os 
 Vêm num programa à parte, gratuito e de código aberto, porque um mod não pode instalar programas. Só quem hospeda o servidor ou o mundo instala; os jogadores não fazem nada.
 [list]
 [*][b]Motor acelerado[/b]: Windows e Linux.
-[*][b]Salvar sem travar[/b] e [b]páginas grandes de memória[/b]: só Linux.
+[*][b]Salvar sem pausa nenhuma[/b] e [b]páginas grandes de memória[/b]: só Linux.
 [/list]
 O painel mostra o que está ativo e tem um botão que abre o [url=https://github.com/C0ffiz/dst-server-turbo/blob/main/docs/install/pt.md]guia passo a passo[/url]. O programa não tem ligação com a Klei e vem sem garantia.
 
@@ -34,7 +35,7 @@ Cada jogador desliga o que atrapalha, na própria tela e só neste servidor:
 [list]
 [*][b]Mundo[/b]: sombras, árvores e plantas balançando, folhas caindo, ondas, fogo e fumaça, chuva, pólen, a neve que cai e a que fica em cima de tudo. O dia, a tarde, a noite e as cavernas também podem ficar mais claros.
 [*][b]Tela[/b]: folhas, gotas, bordas escuras, molduras de dano, frio e calor, nuvens, tremor, clarões, cores da sanidade e da estação, brilho, distorção e texturas pequenas.
-[*][b]Giro da câmera[/b]: girar a vista é o que mais derruba o FPS. No PC do autor, girando sem parar, foi de 61 para 93 FPS no Rápido e 105 no Direto.
+[*][b]Câmera[/b]: pode ficar sempre junto do personagem, em vez de chegar depois, e girar de 50% a 400% da velocidade do jogo, ou de uma vez. Girar a vista é o que mais derruba o FPS: no PC do autor, girando sem parar, foi de 61 para 93 FPS com o giro curto e 105 no Direto.
 [*][b]Presets[/b]: Normal, Leve, Desempenho ou Mínimo, tudo de uma vez, com o seu FPS à vista.
 [/list]
 
@@ -52,5 +53,7 @@ Só o administrador vê. Liga e desliga as otimizações na hora, na superfície
 [*]Também abre com [b]/painel[/b] no chat, ou pelos comandos do servidor no menu de pausa, para quem joga com controle.
 [*]Funciona no Windows e no Linux, em servidores dedicados e nos mundos que você hospeda pelo jogo.
 [*]Este mod não muda o limite de FPS de ninguém.
+[*]Nos mundos que você abre pelo jogo, uma opção manda 30 ou 60 atualizações por segundo em vez de 15, para um movimento mais liso.
+[*]Quem quiser mais pode instalar o mod de cliente, opcional, [url=https://github.com/C0ffiz/dst-client-turbo]Otimizador do Cliente[/url]: carregamento e resposta mais rápidos, em qualquer servidor.
 [*]Em todos os idiomas do jogo.
 [/list]

@@ -7,6 +7,7 @@ Server mod: only the server installs it. Players get everything automatically wh
 [h1]What it optimizes[/h1]
 [list]
 [*][b]Repeated work[/b]: what the game needlessly redoes 30 times per second runs less often, with the same result. Starts on.
+[*][b]Saving[/b]: the world is saved little by little, so the game stops for much less time. On any system, with nothing to install.
 [*][b]Merge dropped items[/b]: matching items that fall close together become a single pile. Starts off, because it changes the game a little.
 [/list]
 Choose what starts on in the mod's options. The admin can switch both live from the menu.
@@ -15,7 +16,7 @@ Choose what starts on in the mod's options. The admin can switch both live from 
 They come in a separate, free and open source program, because a mod cannot install programs. Only whoever hosts the server or the world installs it; players do nothing.
 [list]
 [*][b]Accelerated engine[/b]: Windows and Linux.
-[*][b]Save without freezing[/b] and [b]large memory pages[/b]: Linux only.
+[*][b]Saving with no pause at all[/b] and [b]large memory pages[/b]: Linux only.
 [/list]
 The panel shows what is active and has a button that opens the [url=https://github.com/C0ffiz/dst-server-turbo/blob/main/docs/install/en.md]step-by-step guide[/url]. The program is not affiliated with Klei and comes with no warranty.
 
@@ -34,7 +35,7 @@ Each player turns off whatever gets in the way, on their own screen and only on 
 [list]
 [*][b]World[/b]: shadows, swaying trees and plants, falling leaves, waves, fire and smoke, rain, pollen, falling snow and the snow lying on everything. Days, dusks, nights and caves can also look brighter.
 [*][b]Screen[/b]: leaves, water drops, dark edges, damage, cold and heat frames, clouds, shaking, flashes, sanity and season colors, bloom, distortion and small textures.
-[*][b]Camera turn[/b]: turning the view is what lowers FPS the most. On the author's PC, turning nonstop went from 61 to 93 FPS with Fast and to 105 with Instant.
+[*][b]Camera[/b]: it can stay right with your character instead of catching up, and turn from 50% to 400% of the game's speed, or at once. Turning the view is what lowers FPS the most: on the author's PC, turning nonstop went from 61 FPS to 93 with a short turn and to 105 with Instant.
 [*][b]Presets[/b]: Normal, Light, Performance or Minimum, all at once, with your FPS in sight.
 [/list]
 
@@ -52,5 +53,7 @@ Only the admin sees it. Turns the optimizations on and off live, on the surface 
 [*]It also opens with [b]/panel[/b] in the chat, or from the server commands in the pause menu, for controller players.
 [*]Works on Windows and on Linux, on dedicated servers and in the worlds you host from the game.
 [*]This mod does not change anyone's FPS limit.
+[*]In the worlds you open from the game, an option sends 30 or 60 updates per second instead of 15, for smoother movement.
+[*]Whoever wants more can install the optional client mod, [url=https://github.com/C0ffiz/dst-client-turbo]Client Optimizer[/url]: faster loading and faster response, on any server.
 [*]Available in all the languages of the game.
 [/list]

@@ -7,6 +7,7 @@ Server-Mod: Nur der Server installiert ihn. Wer beitritt, bekommt alles automati
 [h1]Was er optimiert[/h1]
 [list]
 [*][b]Doppelarbeit[/b]: was das Spiel unnötig 30-mal pro Sekunde wiederholt, läuft seltener, mit demselben Ergebnis. Anfangs an.
+[*][b]Speichern[/b]: Die Welt wird nach und nach gespeichert, das Spiel steht viel kürzer still. Auf jedem System, ohne etwas zu installieren.
 [*][b]Gegenstände am Boden stapeln[/b]: gleiche Gegenstände, die nah beieinander landen, werden ein Stapel. Anfangs aus, weil es das Spiel etwas verändert.
 [/list]
 Was anfangs an ist, bestimmst du in den Mod-Optionen. Der Admin kann beides im laufenden Spiel über das Menü umschalten.
@@ -15,7 +16,7 @@ Was anfangs an ist, bestimmst du in den Mod-Optionen. Der Admin kann beides im l
 Sie stecken in einem eigenen, kostenlosen Open-Source-Programm, denn eine Mod kann keine Programme installieren. Nur wer den Server oder die Welt hostet, installiert es; Mitspieler müssen nichts tun.
 [list]
 [*][b]Schnellere Engine[/b]: Windows und Linux.
-[*][b]Ruckelfrei speichern[/b] und [b]große Speicherseiten[/b]: nur Linux.
+[*][b]Speichern ganz ohne Pause[/b] und [b]große Speicherseiten[/b]: nur Linux.
 [/list]
 Das Panel zeigt, was aktiv ist, und hat eine Schaltfläche, die die [url=https://github.com/C0ffiz/dst-server-turbo/blob/main/docs/install/de.md]Schritt-für-Schritt-Anleitung[/url] öffnet. Das Programm steht in keiner Verbindung zu Klei und kommt ohne Garantie.
 
@@ -34,7 +35,7 @@ Jeder Spieler schaltet aus, was stört, auf dem eigenen Bildschirm und nur auf d
 [list]
 [*][b]Welt[/b]: Schatten, wiegende Bäume und Pflanzen, fallende Blätter, Wellen, Feuer und Rauch, Regen, Pollen, der fallende Schnee und der, der auf allem liegt. Tag, Abend, Nacht und Höhlen können auch heller aussehen.
 [*][b]Bildschirm[/b]: Blätter, Tropfen, dunkle Ränder, Rahmen für Schaden, Kälte und Hitze, Wolken, Wackeln, Blitze, Wahnsinns- und Jahreszeitfarben, Leuchteffekt, Verzerrung und kleine Texturen.
-[*][b]Kameradrehung[/b]: Die Ansicht zu drehen kostet die meisten FPS. Auf dem PC des Autors stieg es bei ständigem Drehen von 61 auf 93 FPS mit Schnell und auf 105 mit Sofort.
+[*][b]Kamera[/b]: Sie kann immer bei deiner Figur bleiben, statt sie einzuholen, und sich mit 50 % bis 400 % des Spieltempos drehen, oder sofort. Die Ansicht zu drehen kostet die meisten FPS: Auf dem PC des Autors stieg es bei ständigem Drehen von 61 auf 93 FPS mit kurzer Drehung und auf 105 mit Sofort.
 [*][b]Voreinstellungen[/b]: Normal, Leicht, Leistung oder Minimum, alles auf einmal, mit deinen FPS im Blick.
 [/list]
 
@@ -52,5 +53,7 @@ Nur für den Admin sichtbar. Schaltet die Optimierungen im laufenden Spiel ein u
 [*]Öffnet sich auch mit [b]/panel[/b] im Chat oder über die Serverbefehle im Pausenmenü, für Spieler mit Controller.
 [*]Läuft unter Windows und Linux, auf dedizierten Servern und in den Welten, die du im Spiel hostest.
 [*]Dieser Mod ändert bei niemandem das FPS-Limit.
+[*]In Welten, die du im Spiel öffnest, schickt eine Option 30 oder 60 statt 15 Aktualisierungen pro Sekunde, für flüssigere Bewegung.
+[*]Wer mehr will, kann den freiwilligen Client-Mod [url=https://github.com/C0ffiz/dst-client-turbo]Client-Optimierer[/url] installieren: schnelleres Laden und schnellere Reaktion, auf jedem Server.
 [*]In allen Sprachen des Spiels.
 [/list]

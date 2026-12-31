@@ -7,6 +7,7 @@ Mod serveur : seul le serveur l'installe. Les joueurs reçoivent tout automatiqu
 [h1]Ce qu'il optimise[/h1]
 [list]
 [*][b]Calculs répétés[/b] : ce que le jeu refait 30 fois par seconde sans raison est fait moins souvent, avec le même résultat. Activé au départ.
+[*][b]Sauvegarde[/b] : le monde est sauvegardé petit à petit, et le jeu s'arrête bien moins longtemps. Sur tout système, sans rien installer.
 [*][b]Regrouper les objets au sol[/b] : les objets identiques tombés côte à côte forment une seule pile. Désactivé au départ, car cela change un peu le jeu.
 [/list]
 Choisissez ce qui est activé au départ dans les options du mod. L'admin peut changer les deux en direct depuis le menu.
@@ -15,7 +16,7 @@ Choisissez ce qui est activé au départ dans les options du mod. L'admin peut c
 Elles viennent d'un programme séparé, gratuit et open source, car un mod ne peut pas installer de programmes. Seule la personne qui héberge le serveur ou le monde l'installe ; les joueurs n'ont rien à faire.
 [list]
 [*][b]Moteur accéléré[/b] : Windows et Linux.
-[*][b]Sauvegarde fluide[/b] et [b]grandes pages mémoire[/b] : Linux uniquement.
+[*][b]Sauvegarde sans aucune pause[/b] et [b]grandes pages mémoire[/b] : Linux uniquement.
 [/list]
 Le panneau montre ce qui est actif et a un bouton qui ouvre le [url=https://github.com/C0ffiz/dst-server-turbo/blob/main/docs/install/fr.md]guide pas à pas[/url]. Le programme n'a aucun lien avec Klei et vient sans garantie.
 
@@ -34,7 +35,7 @@ Chaque joueur retire ce qui le gêne, sur son propre écran et seulement sur ce 
 [list]
 [*][b]Monde[/b] : ombres, arbres et plantes qui bougent, chute des feuilles, vagues, feu et fumée, pluie, pollen, la neige qui tombe et celle qui recouvre tout. Le jour, le soir, la nuit et les grottes peuvent aussi être plus clairs.
 [*][b]Écran[/b] : feuilles, gouttes, bords sombres, cadres de dégâts, de froid et de chaleur, nuages, secousses, flashs, couleurs de la folie et de saison, flou lumineux, distorsion et petites textures.
-[*][b]Rotation de caméra[/b] : tourner la vue fait le plus chuter les FPS. Sur le PC de l'auteur, en tournant sans arrêt, on passe de 61 à 93 FPS avec Rapide et à 105 avec Direct.
+[*][b]Caméra[/b] : elle peut rester avec votre personnage au lieu de le rattraper, et tourner de 50 % à 400 % de la vitesse du jeu, ou d'un coup. Tourner la vue fait le plus chuter les FPS : sur le PC de l'auteur, en tournant sans arrêt, on passe de 61 à 93 FPS avec une rotation courte et à 105 avec Direct.
 [*][b]Préréglages[/b] : Normal, Léger, Performance ou Minimum, d'un seul coup, avec vos FPS sous les yeux.
 [/list]
 
@@ -52,5 +53,7 @@ Visible par l'admin seulement. Active et désactive les optimisations en direct,
 [*]S'ouvre aussi avec [b]/panel[/b] dans le chat, ou depuis les commandes du serveur dans le menu pause, pour les joueurs à la manette.
 [*]Fonctionne sous Windows et sous Linux, sur les serveurs dédiés et dans les mondes que vous hébergez depuis le jeu.
 [*]Ce mod ne change la limite de FPS de personne.
+[*]Dans les mondes que vous ouvrez depuis le jeu, une option envoie 30 ou 60 mises à jour par seconde au lieu de 15, pour des mouvements plus fluides.
+[*]Pour aller plus loin, il y a le mod client, facultatif, [url=https://github.com/C0ffiz/dst-client-turbo]Optimiseur client[/url] : chargement et réponse plus rapides, sur tout serveur.
 [*]Dans toutes les langues du jeu.
 [/list]
