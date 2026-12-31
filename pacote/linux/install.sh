@@ -3,6 +3,7 @@
 #   sh install.sh                      finds the server and installs
 #   sh install.sh /path/to/server      the folder that has bin64 and data
 #   sh install.sh --uninstall
+# Where it is already installed, the first form asks whether to update or to uninstall.
 # Everything goes to one folder of yours. The game's folder is not touched and root is not needed.
 # Run it again after a game update: it downloads the latest accelerated engine from its author's page.
 # To pick another version: ENGINE_FROM=https://github.com/f1sherb0y/StarveJIT/releases/download/v1.3.0 sh install.sh
@@ -11,6 +12,16 @@ to=${TURBO_HOME:-${XDG_DATA_HOME:-${HOME:?}/.local/share}/dst-server-turbo}
 exe=bin64/dontstarve_dedicated_server_nullrenderer_x64
 from=${ENGINE_FROM:-https://github.com/f1sherb0y/StarveJIT/releases/latest/download}
 fail() { echo "ERROR: $*" >&2; exit 1; }
+
+# Only when there is someone to answer: from a script, or with the folder given, it updates.
+if [ $# = 0 ] && [ -f "$to/turbo" ] && [ -t 0 ]; then
+  printf 'The optimizations are already installed in %s\n\n  1  Update\n  2  Uninstall\n  3  Cancel\n\n' "$to"
+  while :; do
+    printf '1, 2 or 3 (Enter = 1): '
+    read -r i || exit 1
+    case $i in '' | 1) break ;; 2) set -- --uninstall; break ;; 3) exit 1 ;; esac
+  done
+fi
 
 if [ "${1:-}" = --uninstall ]; then
   [ -f "${to:?}/turbo" ] || fail "nothing installed in $to"
@@ -92,4 +103,4 @@ echo
 echo "If you already have a start script, put this in front of the server's command:"
 echo "  $to/turbo"
 echo
-echo "In the game, the panel's Server page shows what is on. To remove: sh install.sh --uninstall"
+echo "In the game, the panel's Server page shows what is on. To update or uninstall, run this again."

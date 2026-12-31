@@ -13,6 +13,6 @@ sh install.sh        # finds the server and installs; no root, and the game's fo
 | `turbo.conf` | what to turn on and off |
 | `lib/nativo.so` | saving without freezing, large pages and the meter. Source: `servidor/nativo.c` |
 
-The accelerated engine is the official [StarveJIT](https://github.com/f1sherb0y/StarveJIT), by f1sherb0y, MIT license. `install.sh` downloads the latest one from its author's page, checks it, and leaves out the program that sends crash reports: nothing is sent. After a game update, run `install.sh` again.
+The accelerated engine is the official [StarveJIT](https://github.com/f1sherb0y/StarveJIT), by f1sherb0y, MIT license. `install.sh` downloads the latest one from its author's page, checks it, and leaves out the program that sends crash reports: nothing is sent. After a game update, run `install.sh` again. It also offers to uninstall.
 
 Not affiliated with Klei Entertainment. Free, open source, with no warranty of any kind: see `LICENSE`. Back up your worlds first.

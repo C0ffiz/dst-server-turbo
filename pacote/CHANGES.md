@@ -2,6 +2,10 @@
 
 The installers have their own number, apart from the mod's version on the Steam Workshop. Newest on top; the text goes to the release on GitHub.
 
+## 5
+
+Where the optimizations are already installed, the installers now ask whether to update or to uninstall, on Windows and on Linux. To uninstall, run the same command again.
+
 ## 4
 
 The installers now have a name and number of their own, so nobody mistakes them for a version of the mod. At the end, the one for Windows also shows the version of the engine it installed.

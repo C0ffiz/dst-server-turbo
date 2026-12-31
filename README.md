@@ -20,7 +20,7 @@ iwr -useb https://raw.githubusercontent.com/C0ffiz/dst-server-turbo/main/install
 curl -fsSL https://github.com/C0ffiz/dst-server-turbo/releases/latest/download/dst-server-turbo-linux-x64.tar.gz | tar -xz && sh dst-server-turbo-linux/install.sh
 ```
 
-After a game update, do the same again. Free and open source, not affiliated with Klei Entertainment, with no warranty: back up your worlds first.
+After a game update, do the same again. To uninstall, do it too, and choose Uninstall. Free and open source, not affiliated with Klei Entertainment, with no warranty: back up your worlds first.
 
 ## What the mod does
 

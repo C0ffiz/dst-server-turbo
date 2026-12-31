@@ -1,5 +1,6 @@
 # DST Server Turbo for Windows: puts one file, dbghelp.dll, in the bin64 folder of Don't Starve Together, and takes it out.
 #   iwr -useb https://raw.githubusercontent.com/C0ffiz/dst-server-turbo/main/install.ps1 | iex
+# Where it is already installed, it asks whether to update or to uninstall (with -Quiet, it updates).
 # If there was another dbghelp.dll there, it is kept as dbghelp.dll.before-turbo and comes back when uninstalling.
 # The file is the official StarveJIT, downloaded from its author's page. The program that sends crash reports stays out.
 #   install.ps1 [-Folder "C:\...\Don't Starve Together"] [-Uninstall] [-Quiet] [-Language pt]
@@ -11,7 +12,8 @@ param([string]$Folder = '', [switch]$Uninstall, [switch]$Quiet, [string]$Languag
 $turbo = {
 $ErrorActionPreference = 'Stop'
 # From the terminal: no windows, and in English.
-if (-not $PSCommandPath) { $Quiet = $true; $Language = 'en' }
+$terminal = -not $PSCommandPath
+if ($terminal) { $Quiet = $true; $Language = 'en' }
 $name = 'dbghelp.dll'; $kept = 'dbghelp.dll.before-turbo'; $mark = 'dbghelp.dll.turbo'
 $exes = 'dontstarve_steam_x64.exe', 'dontstarve_dedicated_server_nullrenderer_x64.exe'
 $reportsOff = "$env:LOCALAPPDATA\StarveJIT\reporting.disabled"
@@ -27,6 +29,10 @@ $texts = @{
         removed = "Removed. Everything is as it was before."
         nothing = "It is not installed here."
         failed = "It did not work, and the game still runs as before.`n`n{0}"
+        already = "The optimizations are already installed in:`n`n{0}"
+        update = "Update"
+        remove = "Uninstall"
+        cancel = "Cancel"
     }
 #TEXTS#
 }
@@ -49,6 +55,32 @@ function Tell([string]$text, [string]$buttons = 'OK', [string]$icon = 'Informati
     Add-Type -AssemblyName System.Windows.Forms
     $r = [System.Windows.Forms.MessageBox]::Show($text, 'DST Server Turbo', $buttons, $icon)
     return ($r -eq 'OK' -or $r -eq 'Yes' -or $r -eq 'Retry')
+}
+# Already installed: answers update, remove or cancel. In the terminal, Enter alone updates.
+function Choose([string]$text) {
+    Write-Host $text
+    if ($terminal) {
+        Write-Host "`n  1  $($t.update)`n  2  $($t.remove)`n  3  $($t.cancel)`n"
+        while ($true) {
+            try { $r = "$(Read-Host '1, 2 or 3 (Enter = 1)')".Trim() } catch { $r = '' }
+            switch ($r) { '' { return 'update' } '1' { return 'update' } '2' { return 'remove' } '3' { return 'cancel' } }
+        }
+    }
+    Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+    $f = New-Object System.Windows.Forms.Form -Property @{ Text = 'DST Server Turbo'; Font = [System.Drawing.SystemFonts]::MessageBoxFont; AutoSize = $true; AutoSizeMode = 'GrowAndShrink'
+        FormBorderStyle = 'FixedDialog'; MaximizeBox = $false; MinimizeBox = $false; StartPosition = 'CenterScreen'; TopMost = $true; Padding = '12, 12, 12, 8' }
+    $all = New-Object System.Windows.Forms.FlowLayoutPanel -Property @{ FlowDirection = 'TopDown'; AutoSize = $true; WrapContents = $false; Dock = 'Fill' }
+    $all.Controls.Add((New-Object System.Windows.Forms.Label -Property @{ Text = $text; AutoSize = $true; MaximumSize = '560, 0'; Margin = '3, 3, 3, 16'; UseMnemonic = $false }))
+    $row = New-Object System.Windows.Forms.FlowLayoutPanel -Property @{ AutoSize = $true; WrapContents = $false; Anchor = 'Right' }
+    $buttons = foreach ($b in @($t.update, 'Yes'), @($t.remove, 'No'), @($t.cancel, 'Cancel')) {
+        New-Object System.Windows.Forms.Button -Property @{ Text = $b[0]; DialogResult = $b[1]; AutoSize = $true; MinimumSize = '100, 28'; Margin = '4, 0, 4, 0' }
+    }
+    $row.Controls.AddRange($buttons); $all.Controls.Add($row); $f.Controls.Add($all)
+    $f.AcceptButton = $buttons[0]; $f.CancelButton = $buttons[2]
+    $r = $f.ShowDialog(); $f.Dispose()
+    if ($r -eq 'Yes') { return 'update' }
+    if ($r -eq 'No') { return 'remove' }
+    return 'cancel'
 }
 function Hash([string]$file) { (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash }
 
@@ -115,13 +147,20 @@ try {
     if ($Folder) { $games = @(Root $Folder | Where-Object { $_ }) } else { $games = @(Find-Games) }
     if (-not $games.Count) { [void](Tell $t.notfound 'OK' 'Warning'); return 2 }
 
+    $installed = @($games | Where-Object { Test-Path -LiteralPath "$_\bin64\$mark" })
+    $choice = ''
+    if ($installed.Count -and -not $Uninstall -and ($terminal -or -not $Quiet)) {
+        $choice = Choose ($t.already -f ($installed -join "`n"))
+        if ($choice -eq 'cancel') { return 1 }
+        if ($choice -eq 'remove') { $Uninstall = $true }
+    }
     if ($Uninstall) {
-        $games = @($games | Where-Object { Test-Path -LiteralPath "$_\bin64\$mark" })
+        $games = $installed
         if (-not $games.Count) { [void](Tell $t.nothing); return 1 }
     }
     else {
         if ($Quiet) { Write-Host ($games -join "`n") }
-        elseif (-not (Tell ($t.ask -f ($games -join "`n")) 'YesNo' 'Question')) { return 1 }
+        elseif (($choice -ne 'update' -or $installed.Count -ne $games.Count) -and -not (Tell ($t.ask -f ($games -join "`n")) 'YesNo' 'Question')) { return 1 }
     }
     # Only what runs from these folders matters.
     while (@(Get-Process -Name dontstarve* -ErrorAction SilentlyContinue | Where-Object { $p = $_.Path; -not $p -or ($games | Where-Object { $p.StartsWith("$_\") }) }).Count) {
@@ -166,6 +205,7 @@ try {
     }
     if ($new) { [void](Tell ($t.later -f ($new -join ', '), $engine) 'OK' 'Warning') }
     else { [void](Tell $(if ($Uninstall) { $t.removed } else { "$($t.done)`n`nStarveJIT $engine" })) }
+    if ($terminal -and -not $Uninstall) { Write-Host "`nTo update or uninstall, run the same command again." }
     return 0
 }
 catch {
