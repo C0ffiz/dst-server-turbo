@@ -8,7 +8,7 @@ Saving the world stops the game for much less time on any server, on Windows and
 
 New option for whoever opens worlds on their own PC: 30 or 60 updates per second instead of the game's 15, for smoother movement. The Server page shows the number on any server.
 
-The Server page also tells when only half of the accelerated engine is on. "Reconnect and apply" now works on servers without caves too.
+The Server page also tells when only half of the accelerated engine is on. "Reconnect and apply" now works on servers without caves too, and shows a single loading screen. What the game's own options have off now appears as off on the Screen and World pages.
 
 The Screen page got "Camera stays with you": the game's camera leaves after you and arrives after you; with it on, your character is always in the middle. "Camera turn" is now a percentage: off, 10% to 400% faster than the game, or instant.
 
