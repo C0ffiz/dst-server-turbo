@@ -26,7 +26,7 @@ One step at a time. A step is done when its check passes, and nothing is publish
 - [ ] **6. The two mods together.** The client mod comes in two halves, like the server mod: the Workshop item, and the engine installed by one command from GitHub. It is the same engine and the same installer, so whoever has already run it has nothing more to do.
   - The server mod's menu lists the client mod as On or Off for each player and, when it is off, opens the short instructions. The server's owner can hide this.
   - With both on, a single menu appears and each choice is saved in one place.
-- [ ] **7. Measure what needs native code.** Path finding, decompression, light, missing files and network, as a share of the server's time in a fight with many creatures. Whatever takes less than 5% is dropped. The rest is offered to StarveJIT, which already has the structure for it, instead of a second engine of our own to repair at every game update.
+- [ ] **7. Measure what needs native code.** Path finding, decompression, light and network, as a share of the server's time in a fight with many creatures. Whatever takes less than 5% is dropped. The rest is offered to StarveJIT, which already has the structure for it, instead of a second engine of our own to repair at every game update.
 - [ ] **8. Small things in the client mod, only if they show up in the measurements:** menu and scrolling speed at high FPS, main menu news delay, reading the information of mods that are off.
 
 Publishing either mod on the Workshop is a separate decision each time.
@@ -103,6 +103,7 @@ The list is the difference that the game's code shows between the two cases, but
 | --- | --- |
 | Native JSON and table writing | the engine already compiles the game's own scripts for this. Look again only if step 3 shows it is still slow |
 | Cached light queries | step 7 |
+| Missing-file cache, fixed CPU cores, finer timer | measured on the Linux server: no gain there. The loading on the player's PC is another case, in step 1 |
 | Atomic saves | the game writes each save to a new file, and our Linux copy is checked before it counts |
 | Preloading textures, second cache | memory is the limit on an 8 GB PC. Look again after step 1 |
 | Network, more than 60 updates | no gain: the game computes 30 times per second |
