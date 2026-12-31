@@ -26,8 +26,4 @@ jobs:
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
-        run: |
-          gh release create "$GITHUB_REF_NAME" saida/* --verify-tag --title "Installer ${GITHUB_REF_NAME#installer-}" --notes-file notas.md
-          # Only this once: the names of the releases that looked like versions of the mod.
-          gh release edit v1.4.2 --title "Installer 3 (was 1.4.2)"
-          gh release edit v1.4.1 --title "Installer 2 (was 1.4.1)"
+        run: gh release create "$GITHUB_REF_NAME" saida/* --verify-tag --title "Installer ${GITHUB_REF_NAME#installer-}" --notes-file notas.md
