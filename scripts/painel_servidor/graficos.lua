@@ -6,7 +6,8 @@ local Camera = require("cameras/followcamera")
 local proteger = require("painel_servidor/proteger")
 
 local LIGA, QUANTO, LUZ = { true, false }, { 100, 50, 25, 0 }, { 0, 25, 50, 75, 100 }
-local GIRO = { 50, 75, 100, 125, 150, 200, 300, 400, 0 } -- % da velocidade do jogo; 0 = direto para o novo ângulo
+-- % da velocidade do jogo: 100 = como o jogo, 500 = 5 vezes; 0 = direto para o novo ângulo. Na tela: Desligado, +10%... +400%, Direto
+local GIRO = { 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200, 250, 300, 350, 400, 500, 0 }
 local VALORES = {
     -- o mundo
     sombras = LIGA, copas = LIGA, arvores = LIGA, plantas = LIGA, folhas = LIGA, ondas = QUANTO, particulas = QUANTO,
@@ -17,7 +18,6 @@ local VALORES = {
 }
 local NORMAL, op = {}, {}
 for nome, valores in pairs(VALORES) do NORMAL[nome], op[nome] = valores[1], valores[1] end
-NORMAL.giro, op.giro = 100, 100
 
 local G = { opcoes = op, VALORES = VALORES }
 

@@ -35,7 +35,7 @@ Chaque joueur retire ce qui le gêne, sur son propre écran et seulement sur ce 
 [list]
 [*][b]Monde[/b] : ombres, arbres et plantes qui bougent, chute des feuilles, vagues, feu et fumée, pluie, pollen, la neige qui tombe et celle qui recouvre tout. Le jour, le soir, la nuit et les grottes peuvent aussi être plus clairs.
 [*][b]Écran[/b] : feuilles, gouttes, bords sombres, cadres de dégâts, de froid et de chaleur, nuages, secousses, flashs, couleurs de la folie et de saison, flou lumineux, distorsion et petites textures.
-[*][b]Caméra[/b] : elle peut rester avec votre personnage au lieu de le rattraper, et tourner de 50 % à 400 % de la vitesse du jeu, ou d'un coup. Tourner la vue fait le plus chuter les FPS : sur le PC de l'auteur, en tournant sans arrêt, on passe de 61 à 93 FPS avec une rotation courte et à 105 avec Direct.
+[*][b]Caméra[/b] : elle peut rester avec votre personnage au lieu de le rattraper, et tourner jusqu'à 5 fois plus vite que dans le jeu, ou d'un coup. Tourner la vue fait le plus chuter les FPS : sur le PC de l'auteur, en tournant sans arrêt, on passe de 61 à 93 FPS avec une rotation courte et à 105 avec Direct.
 [*][b]Préréglages[/b] : Normal, Léger, Performance ou Minimum, d'un seul coup, avec vos FPS sous les yeux.
 [/list]
 

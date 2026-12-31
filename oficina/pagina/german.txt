@@ -35,7 +35,7 @@ Jeder Spieler schaltet aus, was stört, auf dem eigenen Bildschirm und nur auf d
 [list]
 [*][b]Welt[/b]: Schatten, wiegende Bäume und Pflanzen, fallende Blätter, Wellen, Feuer und Rauch, Regen, Pollen, der fallende Schnee und der, der auf allem liegt. Tag, Abend, Nacht und Höhlen können auch heller aussehen.
 [*][b]Bildschirm[/b]: Blätter, Tropfen, dunkle Ränder, Rahmen für Schaden, Kälte und Hitze, Wolken, Wackeln, Blitze, Wahnsinns- und Jahreszeitfarben, Leuchteffekt, Verzerrung und kleine Texturen.
-[*][b]Kamera[/b]: Sie kann immer bei deiner Figur bleiben, statt sie einzuholen, und sich mit 50 % bis 400 % des Spieltempos drehen, oder sofort. Die Ansicht zu drehen kostet die meisten FPS: Auf dem PC des Autors stieg es bei ständigem Drehen von 61 auf 93 FPS mit kurzer Drehung und auf 105 mit Sofort.
+[*][b]Kamera[/b]: Sie kann immer bei deiner Figur bleiben, statt sie einzuholen, und sich bis zu 5-mal so schnell wie im Spiel drehen, oder sofort. Die Ansicht zu drehen kostet die meisten FPS: Auf dem PC des Autors stieg es bei ständigem Drehen von 61 auf 93 FPS mit kurzer Drehung und auf 105 mit Sofort.
 [*][b]Voreinstellungen[/b]: Normal, Leicht, Leistung oder Minimum, alles auf einmal, mit deinen FPS im Blick.
 [/list]
 

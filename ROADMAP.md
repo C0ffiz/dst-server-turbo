@@ -34,11 +34,15 @@ One step at a time. A step is done when its check passes, and nothing is publish
   - **Information of mods that are off:** dropped. 15 ms for 28 mods, each time the game reads them.
 
 - [x] **9. How it feels to play.** Not in the original plan: what the author asked for after playing with steps 1 to 8. Done on 2026-12-31.
-  - **Camera:** it trailed 1.5 units behind while running and only arrived after the character stopped. The new option moves it together with the character: 0.00. Its turn is now a percentage, the same time at any FPS.
+  - **Camera:** it trailed 1.5 units behind while running and only arrived after the character stopped. The new option moves it together with the character: 0.00. Its turn is now a percentage, up to 5 times faster than the game, the same time at any FPS.
   - **Response:** from the key to the first visible movement, 41 to 4 ms walking in one's own world and 57 to 7 on a server at 46 ms, without changing the speed of anything. Details in the client mod's README.
   - **Load meter:** in worlds hosted without caves it counted every frame of the screen, so the same world went from 20% at 60 FPS to 55% at 240. Now 6% at both.
 
   *Not done:* after picking something up on a server, walking starts when the server says the 200 ms are over, about 90 ms later than it could. Guessing it earlier could pull the character back.
+
+- [x] **10. The window keeps responding while loading.** Asked for by the author. Done on 2026-12-31, in the client mod. The game loads a world in one go, and Windows calls it "Not Responding" after 5 s. The same work now gives control back for one frame every so often, in pieces sized to what the PC can take. Longest stop: 24 to 30 s before and 4.7 after from the main menu, 8 to 10 and 4.6 between worlds and servers, with the same total time.
+  *Checked in the game,* with a watcher clicking on the window once a second: menu, server with a password, hosted worlds with and without caves, a new world, going down to the caves, back to the menu, and the pictures of each. Memory back in the menu compared with the mod off.
+  *What is left:* the game closing and reading its scripts, before any mod runs (3 to 4 s); starting the game, where a frame in the middle makes it slower; and building a world of one's own without caves, about 18 s.
 
 Publishing either mod on the Workshop is a separate decision each time.
 

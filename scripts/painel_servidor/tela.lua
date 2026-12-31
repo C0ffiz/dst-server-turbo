@@ -175,7 +175,7 @@ local function escolhas(nome, valores)
         if type(v) == "boolean" then
             texto = v and T.ligado or T.desligado
         elseif nome == "giro" then
-            texto = v == 0 and T.direto or string.format("%d%%", v)
+            texto = v == 0 and T.direto or v == 100 and T.desligado or string.format("+%d%%", v - 100)
         elseif nome:find("^luz_") then
             texto = v == 0 and T.quantias[1] or string.format("+%d%%", v)
         else
@@ -230,6 +230,11 @@ function Tela:Visual(qual)
                 if not pode then l.giro:Disable() end
             end
         end
+    end
+    -- a que só existe com o mod de cliente: fica embaixo do giro, que é parecido
+    local meu = qual == "tela" and c.meu_pc() or nil
+    if meu ~= nil and meu.na_tela ~= nil then
+        meu.na_tela(self, function(...) return linha(2, #PAGINA_DE[qual][2] + 2, ...) end)
     end
     self:Quadros()
     self:Preset()
@@ -567,6 +572,7 @@ function Tela:GetHelpText()
 end
 
 -- para a página do mod de cliente
-Tela.PECAS = { rotulo = rotulo, escolher = escolher, barra = barra, lista = lista, sim_nao = sim_nao, CORES = CORES, METADE = METADE, TOPO = TOPO, COLUNA = COLUNA, LADO = LADO }
+Tela.PECAS = { rotulo = rotulo, escolher = escolher, barra = barra, lista = lista, sim_nao = sim_nao, CORES = CORES, METADE = METADE, TOPO = TOPO, COLUNA = COLUNA, LADO = LADO,
+    na_tela = true } -- a página Tela tem lugar para a linha dele
 
 return require("painel_servidor/proteger")("tela", Tela, Screen)

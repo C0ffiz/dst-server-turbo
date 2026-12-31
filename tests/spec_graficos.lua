@@ -310,7 +310,7 @@ T.test("giro da câmera em porcentagem, em qualquer FPS, sem estragar o giro con
         return n
     end
     local normal = quadros(100)
-    for _, p in ipairs({ 50, 75, 125, 150, 200, 300, 400 }) do
+    for _, p in ipairs({ 110, 150, 200, 300, 400, 500 }) do
         for _, fps in ipairs({ 30, 60, 120, 240 }) do
             local s, certo = quadros(p, fps) / fps, normal / 60 * 100 / p
             T.ok(math.abs(s - certo) <= 1 / fps + 1 / 60, ("%d%% a %d FPS: %.3f s, esperado %.3f"):format(p, fps, s, certo))
@@ -504,8 +504,14 @@ T.test("as duas páginas: preset no topo, cada opção separada, e o FPS à vist
     p:Next()
     T.eq(G.preset(), "normal", "saindo do meu jeito")
     linha("Giro da").giro:Next()
-    T.eq(G.opcoes.giro, 125, "giro")
-    T.ok(H.mostra(linha("Giro da").giro, "125%"), "texto do giro")
+    T.eq(G.opcoes.giro, 110, "giro")
+    T.ok(H.mostra(linha("Giro da").giro, "+10%"), "texto do giro")
+    linha("Giro da").giro:Prev()
+    T.ok(H.mostra(linha("Giro da").giro, "Desligado"), "a primeira escolha é a velocidade do jogo")
+    local nomes = {}
+    for _, o in ipairs(linha("Giro da").giro.options) do nomes[#nomes + 1] = o.text end
+    T.eq(table.concat(nomes, " ", 1, 3) .. " ... " .. table.concat(nomes, " ", #nomes - 1), "Desligado +10% +20% ... +400% Direto")
+    linha("Giro da").giro:Next()
     linha("Giro da"):SetFocus()
     shot("22-tela")
     p:Next()

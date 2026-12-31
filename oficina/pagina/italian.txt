@@ -35,7 +35,7 @@ Ogni giocatore toglie quello che dà fastidio, sul proprio schermo e solo su que
 [list]
 [*][b]Mondo[/b]: ombre, alberi e piante che ondeggiano, foglie che cadono, onde, fuoco e fumo, pioggia, polline, la neve che cade e quella che copre tutto. Giorno, tramonto, notte e grotte possono anche essere più chiari.
 [*][b]Schermo[/b]: foglie, gocce, bordi scuri, cornici di danni, freddo e caldo, nuvole, tremolio, lampi, colori della follia e di stagione, bagliore, distorsione e texture piccole.
-[*][b]Telecamera[/b]: può restare sempre con il personaggio invece di raggiungerlo dopo, e ruotare dal 50% al 400% della velocità del gioco, o di colpo. Ruotare la vista è ciò che abbassa di più gli FPS: sul PC dell'autore, ruotando senza sosta, si passa da 61 a 93 FPS con la rotazione breve e a 105 con Diretto.
+[*][b]Telecamera[/b]: può restare sempre con il personaggio invece di raggiungerlo dopo, e ruotare fino a 5 volte più veloce che nel gioco, o di colpo. Ruotare la vista è ciò che abbassa di più gli FPS: sul PC dell'autore, ruotando senza sosta, si passa da 61 a 93 FPS con la rotazione breve e a 105 con Diretto.
 [*][b]Preset[/b]: Normale, Leggero, Prestazioni o Minimo, tutto in una volta, con i tuoi FPS in vista.
 [/list]
 

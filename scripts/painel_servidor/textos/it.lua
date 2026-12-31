@@ -121,7 +121,7 @@ return {
     cores = "Colori di stagione",
     cores_dica = "La tinta che il gioco mette su tutto secondo la stagione e l'ora. Se disattivo, i colori sono naturali.",
     giro = "Rotazione telecamera",
-    giro_dica = "La velocità con cui la vista ruota con Q ed E. Più breve è la rotazione, meno calano gli FPS. Diretto salta al nuovo angolo.",
+    giro_dica = "Quanto più veloce che nel gioco la vista ruota con Q ed E: +100% è il doppio. Più breve è la rotazione, meno calano gli FPS. Diretto salta al nuovo angolo.",
     seguir = "Telecamera con te",
     seguir_dica = "La telecamera del gioco parte dopo di te e arriva dopo. Attivo, si muove insieme al personaggio, che resta sempre al centro.",
     aba_mods = "Mod",

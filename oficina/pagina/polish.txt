@@ -35,7 +35,7 @@ Każdy gracz wyłącza to, co mu przeszkadza, na własnym ekranie i tylko na tym
 [list]
 [*][b]Świat[/b]: cienie, kołyszące się drzewa i rośliny, spadające liście, fale, ogień i dym, deszcz, pyłek, padający śnieg i ten, który leży na wszystkim. Dzień, zmierzch, noc i jaskinie mogą też być jaśniejsze.
 [*][b]Ekran[/b]: liście, krople, ciemne brzegi, ramki obrażeń, zimna i gorąca, chmury, wstrząsy, błyski, kolory szaleństwa i pory roku, poświata, zniekształcenia i małe tekstury.
-[*][b]Kamera[/b]: może być zawsze przy postaci, zamiast ją doganiać, i obracać się z prędkością od 50% do 400% tej z gry albo od razu. Obracanie widoku najbardziej obniża FPS: na komputerze autora przy ciągłym obracaniu było 61 FPS, 93 z krótkim obrotem i 105 z opcją Od razu.
+[*][b]Kamera[/b]: może być zawsze przy postaci, zamiast ją doganiać, i obracać się do 5 razy szybciej niż w grze albo od razu. Obracanie widoku najbardziej obniża FPS: na komputerze autora przy ciągłym obracaniu było 61 FPS, 93 z krótkim obrotem i 105 z opcją Od razu.
 [*][b]Zestawy[/b]: Normalny, Lekki, Wydajność lub Minimum, wszystko naraz, z twoimi FPS na widoku.
 [/list]
 

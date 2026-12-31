@@ -35,7 +35,7 @@ Cada jugador quita lo que le estorba, en su propia pantalla y solo en este servi
 [list]
 [*][b]Mundo[/b]: sombras, árboles y plantas meciéndose, hojas que caen, olas, fuego y humo, lluvia, polen, la nieve que cae y la que cubre todo. El día, la tarde, la noche y las cuevas también pueden verse más claros.
 [*][b]Pantalla[/b]: hojas, gotas, bordes oscuros, marcos de daño, frío y calor, nubes, temblor, destellos, colores de la cordura y de la estación, resplandor, distorsión y texturas pequeñas.
-[*][b]Cámara[/b]: puede ir siempre con tu personaje en vez de alcanzarlo después, y girar del 50% al 400% de la velocidad del juego, o de golpe. Girar la vista es lo que más baja los FPS: en el PC del autor, girando sin parar, pasó de 61 a 93 FPS con el giro corto y a 105 con Directo.
+[*][b]Cámara[/b]: puede ir siempre con tu personaje en vez de alcanzarlo después, y girar hasta 5 veces más rápido que en el juego, o de golpe. Girar la vista es lo que más baja los FPS: en el PC del autor, girando sin parar, pasó de 61 a 93 FPS con el giro corto y a 105 con Directo.
 [*][b]Preajustes[/b]: Normal, Ligero, Rendimiento o Mínimo, todo de una vez, con tus FPS a la vista.
 [/list]
 

@@ -35,7 +35,7 @@ Cada jogador desliga o que atrapalha, na própria tela e só neste servidor:
 [list]
 [*][b]Mundo[/b]: sombras, árvores e plantas balançando, folhas caindo, ondas, fogo e fumaça, chuva, pólen, a neve que cai e a que fica em cima de tudo. O dia, a tarde, a noite e as cavernas também podem ficar mais claros.
 [*][b]Tela[/b]: folhas, gotas, bordas escuras, molduras de dano, frio e calor, nuvens, tremor, clarões, cores da sanidade e da estação, brilho, distorção e texturas pequenas.
-[*][b]Câmera[/b]: pode ficar sempre junto do personagem, em vez de chegar depois, e girar de 50% a 400% da velocidade do jogo, ou de uma vez. Girar a vista é o que mais derruba o FPS: no PC do autor, girando sem parar, foi de 61 para 93 FPS com o giro curto e 105 no Direto.
+[*][b]Câmera[/b]: pode ficar sempre junto do personagem, em vez de chegar depois, e girar até 5 vezes mais rápido que no jogo, ou de uma vez. Girar a vista é o que mais derruba o FPS: no PC do autor, girando sem parar, foi de 61 para 93 FPS com o giro curto e 105 no Direto.
 [*][b]Presets[/b]: Normal, Leve, Desempenho ou Mínimo, tudo de uma vez, com o seu FPS à vista.
 [/list]
 

@@ -121,7 +121,7 @@ return {
     cores = "Season colors",
     cores_dica = "The tint the game puts over everything according to the season and the time of day. When off, colors look natural.",
     giro = "Camera turn",
-    giro_dica = "How fast the view turns with Q and E. The shorter the turn, the less FPS drops. Instant jumps to the new angle.",
+    giro_dica = "How much faster than the game's the view turns with Q and E: +100% is twice as fast. The shorter the turn, the less FPS drops. Instant jumps to the new angle.",
     seguir = "Camera stays with you",
     seguir_dica = "The game's camera leaves after you and arrives after you. On, it moves together with your character, who is always in the middle.",
     aba_mods = "Mods",

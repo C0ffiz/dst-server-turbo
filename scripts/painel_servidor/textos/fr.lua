@@ -121,7 +121,7 @@ return {
     cores = "Couleurs de saison",
     cores_dica = "La teinte que le jeu met partout selon la saison et l'heure. Désactivé, les couleurs sont naturelles.",
     giro = "Rotation de caméra",
-    giro_dica = "La vitesse à laquelle la vue tourne. Plus la rotation est courte, moins les FPS chutent. Direct passe d'un coup au nouvel angle.",
+    giro_dica = "De combien la vue tourne plus vite que dans le jeu : +100%, c'est le double. Plus la rotation est courte, moins les FPS chutent. Direct passe d'un coup au nouvel angle.",
     seguir = "Caméra sans retard",
     seguir_dica = "La caméra du jeu part après vous et arrive après vous. Activé, elle bouge avec le personnage, qui reste au centre de l'écran.",
     aba_mods = "Mods",

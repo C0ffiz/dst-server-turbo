@@ -121,7 +121,7 @@ return {
     cores = "Colores de estación",
     cores_dica = "El tono que el juego pone a todo según la estación y la hora. Desactivado, los colores se ven naturales.",
     giro = "Giro de la cámara",
-    giro_dica = "La velocidad con que gira la vista con Q y E. Cuanto más corto el giro, menos bajan los FPS. Directo salta al nuevo ángulo.",
+    giro_dica = "Cuánto más rápido que en el juego gira la vista con Q y E: +100% es el doble. Cuanto más corto el giro, menos bajan los FPS. Directo salta al nuevo ángulo.",
     seguir = "Cámara contigo",
     seguir_dica = "La cámara del juego sale después de ti y llega después. Activado, se mueve junto con el personaje, que queda siempre en el centro.",
     aba_mods = "Mods",

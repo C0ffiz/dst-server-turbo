@@ -35,7 +35,7 @@ Each player turns off whatever gets in the way, on their own screen and only on 
 [list]
 [*][b]World[/b]: shadows, swaying trees and plants, falling leaves, waves, fire and smoke, rain, pollen, falling snow and the snow lying on everything. Days, dusks, nights and caves can also look brighter.
 [*][b]Screen[/b]: leaves, water drops, dark edges, damage, cold and heat frames, clouds, shaking, flashes, sanity and season colors, bloom, distortion and small textures.
-[*][b]Camera[/b]: it can stay right with your character instead of catching up, and turn from 50% to 400% of the game's speed, or at once. Turning the view is what lowers FPS the most: on the author's PC, turning nonstop went from 61 FPS to 93 with a short turn and to 105 with Instant.
+[*][b]Camera[/b]: it can stay right with your character instead of catching up, and turn up to 5 times faster than the game's, or at once. Turning the view is what lowers FPS the most: on the author's PC, turning nonstop went from 61 FPS to 93 with a short turn and to 105 with Instant.
 [*][b]Presets[/b]: Normal, Light, Performance or Minimum, all at once, with your FPS in sight.
 [/list]
 

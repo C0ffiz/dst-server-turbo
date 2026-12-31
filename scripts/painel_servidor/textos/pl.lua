@@ -121,7 +121,7 @@ return {
     cores = "Kolory pory roku",
     cores_dica = "Odcień, który gra nakłada na wszystko zależnie od pory roku i dnia. Wyłączone: naturalne kolory.",
     giro = "Obrót kamery",
-    giro_dica = "Jak szybko widok obraca się klawiszami Q i E. Im krótszy obrót, tym mniej spada FPS. Od razu przeskakuje na nowy kąt.",
+    giro_dica = "O ile szybciej niż w grze widok obraca się klawiszami Q i E: +100% to dwa razy szybciej. Im krótszy obrót, tym mniej spada FPS. Od razu przeskakuje na nowy kąt.",
     seguir = "Kamera bez opóźnienia",
     seguir_dica = "Kamera gry rusza i zatrzymuje się po tobie. Włączone: porusza się razem z postacią, która zawsze jest na środku.",
     aba_mods = "Mody",

@@ -121,7 +121,7 @@ return {
     cores = "Farben der Jahreszeit",
     cores_dica = "Der Farbton, den das Spiel je nach Jahreszeit und Tageszeit über alles legt. Aus: natürliche Farben.",
     giro = "Kameradrehung",
-    giro_dica = "Wie schnell sich die Ansicht mit Q und E dreht. Je kürzer die Drehung, desto weniger fallen die FPS. Sofort springt zum neuen Winkel.",
+    giro_dica = "Wie viel schneller als im Spiel sich die Ansicht mit Q und E dreht: +100% ist doppelt so schnell. Je kürzer die Drehung, desto weniger fallen die FPS. Sofort springt zum neuen Winkel.",
     seguir = "Kamera ohne Verzug",
     seguir_dica = "Die Kamera des Spiels startet und hält später als du. Ein: Sie bewegt sich mit der Figur, die immer in der Mitte bleibt.",
     aba_mods = "Mods",
