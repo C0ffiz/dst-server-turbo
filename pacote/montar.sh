@@ -5,7 +5,7 @@
 # Sem datas nem donos: o mesmo código dá sempre os mesmos arquivos, e dá para conferir o que foi publicado.
 set -eu
 saida=$1
-versao=$(sed -n 's/^## //p' oficina/novidades.md | head -1)  # a dos pacotes, que pode sair sem versão nova do mod
+versao=$(sed -n 's/^## //p' pacote/CHANGES.md | head -1)  # o número do instalador, separado da versão do mod
 t=$(mktemp -d)
 mkdir -p "$saida"
 

@@ -74,10 +74,10 @@ The files are the same: `modinfo.lua` decides by the folder's name.
 | `scripts/painel_servidor/textos/` | one file per language, the game's 11. Whatever is missing shows up in English |
 | `scripts/painel_servidor/proteger.lua` | an error of ours becomes a line in the log instead of closing the game |
 | `servidor/` | `nativo.c` measures the game and copies the process to save; `otimizador.py` starts the author's server, with its control panel; `testes/` |
-| `pacote/` | the packages people download: `linux/` (installer and launcher), `windows/` (installer) and `montar.sh`, which puts them together |
+| `pacote/` | the packages people download: `linux/` (installer and launcher), `windows/` (installer) and `montar.sh`, which puts them together. They have their own number, in `CHANGES.md`, apart from the mod's version |
 | `install.ps1` | the Windows installer, for the terminal and for the `.zip` |
 | `docs/install/` | how to install, in a few lines. The mod's button opens the file of the player's language, so all of them are copies of `en.md` |
-| `.github/` | every version tag becomes a GitHub release, with the package built there |
+| `.github/` | every `installer-N` tag becomes a GitHub release, with the packages built there |
 | `arte/` | `desenhar.py` makes the PNGs; `converter.mjs` makes the `.tex` files |
 | `oficina/` | the Workshop page, its images and the publisher |
 | `tests/` | the screens, run against the game's real scripts |

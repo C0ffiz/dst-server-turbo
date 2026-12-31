@@ -1,8 +1,9 @@
-# Every version tag becomes a release, with the packages built here from this source.
+# The installers have their own number, apart from the mod's version. Every tag "installer-N" becomes a release,
+# with the packages built here from this source. The mod itself goes to the Steam Workshop (oficina/publicar.py).
 name: release
 on:
   push:
-    tags: ["v*"]
+    tags: ["installer-*"]
 permissions:
   contents: write
 jobs:
@@ -15,12 +16,18 @@ jobs:
       - name: Notes
         run: |
           {
-            sed -n "/^## ${GITHUB_REF_NAME#v}\$/,/^## /{/^## /d;p}" oficina/novidades.md
+            sed -n "/^## ${GITHUB_REF_NAME#installer-}\$/,/^## /{/^## /d;p}" pacote/CHANGES.md
             echo
             tail -n +2 docs/install/en.md
+            echo
+            echo "The mod is separate and has its own version: it comes from the [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3866275545)."
           } > notas.md
           cat notas.md
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" saida/* --verify-tag --title "Server Optimizer ${GITHUB_REF_NAME#v}" --notes-file notas.md
+        run: |
+          gh release create "$GITHUB_REF_NAME" saida/* --verify-tag --title "Installer ${GITHUB_REF_NAME#installer-}" --notes-file notas.md
+          # Only this once: the names of the releases that looked like versions of the mod.
+          gh release edit v1.4.2 --title "Installer 3 (was 1.4.2)"
+          gh release edit v1.4.1 --title "Installer 2 (was 1.4.1)"

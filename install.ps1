@@ -165,7 +165,7 @@ try {
         }
     }
     if ($new) { [void](Tell ($t.later -f ($new -join ', '), $engine) 'OK' 'Warning') }
-    else { [void](Tell $(if ($Uninstall) { $t.removed } else { $t.done })) }
+    else { [void](Tell $(if ($Uninstall) { $t.removed } else { "$($t.done)`n`nStarveJIT $engine" })) }
     return 0
 }
 catch {
