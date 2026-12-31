@@ -1,12 +1,16 @@
 # DST Server Turbo for Windows: puts one file, dbghelp.dll, in the bin64 folder of Don't Starve Together, and takes it out.
 # If there was another dbghelp.dll there, it is kept as dbghelp.dll.before-turbo and comes back when uninstalling.
+# The file is the official StarveJIT, downloaded from its author's page. The program that sends crash reports stays out.
 #   setup.ps1 [-Folder "C:\...\Don't Starve Together"] [-Uninstall] [-Quiet] [-Language pt]
+#             [-From https://github.com/f1sherb0y/StarveJIT/releases/download/v1.3.0]   another version of the engine
 # Exit code: 0 done, 1 the person gave up or there is nothing to do, 2 error.
-param([string]$Folder = '', [switch]$Uninstall, [switch]$Quiet, [string]$Language = '')
+param([string]$Folder = '', [switch]$Uninstall, [switch]$Quiet, [string]$Language = '',
+    [string]$From = 'https://github.com/f1sherb0y/StarveJIT/releases/latest/download')
 $ErrorActionPreference = 'Stop'
-$here = Split-Path -Parent $MyInvocation.MyCommand.Path
 $name = 'dbghelp.dll'; $kept = 'dbghelp.dll.before-turbo'; $mark = 'dbghelp.dll.turbo'
 $exes = 'dontstarve_steam_x64.exe', 'dontstarve_dedicated_server_nullrenderer_x64.exe'
+$reportsOff = "$env:LOCALAPPDATA\StarveJIT\reporting.disabled"
+$tmp = Join-Path $env:TEMP "dst-server-turbo-$PID"
 
 $texts = @{
 #TEXTS#
@@ -32,6 +36,36 @@ function Tell([string]$text, [string]$buttons = 'OK', [string]$icon = 'Informati
     return ($r -eq 'OK' -or $r -eq 'Yes' -or $r -eq 'Retry')
 }
 function Hash([string]$file) { (Get-FileHash -LiteralPath $file -Algorithm SHA256).Hash }
+
+# Leaves the engine in $tmp and answers its version.
+function Get-Engine {
+    [void](New-Item -ItemType Directory -Force -Path $tmp)
+    [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+    $web = New-Object Net.WebClient
+    $m = [regex]::Match($web.DownloadString("$From/SHA256SUMS.txt"), '(?m)^([0-9a-f]{64}) [ *](StarveJIT-v([0-9.]+)-win64-dst\.zip)\r?$')
+    if (-not $m.Success) { throw "$From" }
+    $web.DownloadFile("$From/" + $m.Groups[2].Value, "$tmp\engine.zip")
+    if ((Hash "$tmp\engine.zip") -ne $m.Groups[1].Value) { throw $m.Groups[2].Value }
+    Add-Type -AssemblyName System.IO.Compression.FileSystem
+    $z = [IO.Compression.ZipFile]::OpenRead("$tmp\engine.zip")
+    try {
+        $e = @($z.Entries | Where-Object { $_.Name -eq $name })
+        if ($e.Count -ne 1) { throw $m.Groups[2].Value }
+        [IO.Compression.ZipFileExtensions]::ExtractToFile($e[0], "$tmp\$name", $true)
+    }
+    finally { $z.Dispose() }
+    return $m.Groups[3].Value
+}
+# The engine only turns on in the executables it knows, and carries the date stamp of each one.
+function Knows([string]$dll, [string]$bin64) {
+    $latin = [Text.Encoding]::GetEncoding(28591)
+    $engine = $latin.GetString([IO.File]::ReadAllBytes($dll))
+    foreach ($e in $exes | Where-Object { Test-Path -LiteralPath "$bin64\$_" }) {
+        $b = [IO.File]::ReadAllBytes("$bin64\$e")
+        if (-not $engine.Contains($latin.GetString($b, [BitConverter]::ToInt32($b, 0x3c) + 8, 4))) { return $false }
+    }
+    return $true
+}
 
 # The folder that has bin64, from what the person gave: the game's folder, bin64 itself or a file in it.
 function Root([string]$p) {
@@ -71,13 +105,11 @@ try {
         if (-not $games.Count) { [void](Tell $t.nothing); exit 1 }
     }
     else {
-        $dll = Join-Path $here $name
-        $known = (Get-Content -LiteralPath (Join-Path $here 'game-versions.txt')) | Where-Object { $_ -match '^\d+$' }
-        $versions = $games | ForEach-Object { (Get-Content -LiteralPath "$_\version.txt" -TotalCount 1 -ErrorAction SilentlyContinue) }
-        $ok = @(for ($i = 0; $i -lt $games.Count; $i++) { if ($known -contains "$(@($versions)[$i])".Trim()) { $games[$i] } })
-        if (-not $ok.Count) { [void](Tell ($t.version -f (@($versions) -join ', '), ($known -join ', ')) 'OK' 'Warning'); exit 2 }
-        $games = $ok
         if (-not (Tell ($t.ask -f ($games -join "`n")) 'YesNo' 'Question')) { exit 1 }
+        Write-Host "$From ..."
+        $engine = Get-Engine
+        $dll = "$tmp\$name"
+        $new = @($games | Where-Object { -not (Knows $dll "$_\bin64") } | ForEach-Object { Get-Content -LiteralPath "$_\version.txt" -TotalCount 1 -ErrorAction SilentlyContinue } | Sort-Object -Unique)
     }
 
     # Only what runs from these folders matters.
@@ -94,6 +126,12 @@ try {
                 Remove-Item -LiteralPath $target -Force
                 if (Test-Path -LiteralPath "$b\$kept") { Move-Item -LiteralPath "$b\$kept" -Destination $target }
             }
+            # Reports go back to how they were.
+            if (@(Get-Content -LiteralPath "$b\$mark") -contains 'reports') {
+                Remove-Item -LiteralPath $reportsOff -Force -ErrorAction SilentlyContinue
+                $d = Split-Path -Parent $reportsOff
+                if ((Test-Path -LiteralPath $d) -and -not (Get-ChildItem -LiteralPath $d -Force)) { Remove-Item -LiteralPath $d -Force }
+            }
             Remove-Item -LiteralPath "$b\$mark" -Force
             foreach ($log in "$b\starvejit_dst.log", "$env:TEMP\starvejit_dst.log") { Remove-Item -LiteralPath $log -Force -ErrorAction SilentlyContinue }
         }
@@ -102,13 +140,19 @@ try {
             Copy-Item -LiteralPath $dll -Destination $target -Force
             Unblock-File -LiteralPath $target -ErrorAction SilentlyContinue
             if ((Hash $target) -ne (Hash $dll)) { throw "$target" }
-            Set-Content -LiteralPath "$b\$mark" -Value (Hash $target) -Encoding ASCII
+            # Whoever already had the author's own package keeps its reporter: this turns the reports off there too.
+            $lines = @(Hash $target)
+            if (-not (Test-Path -LiteralPath $reportsOff)) { [void](New-Item -ItemType File -Force -Path $reportsOff); $lines += 'reports' }
+            elseif ((Test-Path -LiteralPath "$b\$mark") -and @(Get-Content -LiteralPath "$b\$mark") -contains 'reports') { $lines += 'reports' }
+            Set-Content -LiteralPath "$b\$mark" -Value $lines -Encoding ASCII
         }
     }
-    [void](Tell $(if ($Uninstall) { $t.removed } else { $t.done }))
+    if ($new) { [void](Tell ($t.later -f ($new -join ', '), $engine) 'OK' 'Warning') }
+    else { [void](Tell $(if ($Uninstall) { $t.removed } else { $t.done })) }
     exit 0
 }
 catch {
     [void](Tell ($t.failed -f $_.Exception.Message) 'OK' 'Error')
     exit 2
 }
+finally { Remove-Item -LiteralPath $tmp -Recurse -Force -ErrorAction SilentlyContinue }

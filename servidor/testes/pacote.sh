@@ -1,8 +1,8 @@
-# Prova do pacote para Linux como outra pessoa usaria: um usuário novo, sem rede, com um servidor que só tem o mod.
+# Prova do pacote para Linux como outra pessoa usaria: um usuário novo, sem rede (menos para instalar), com um servidor que só tem o mod.
 # Uso, como root: . pacote.sh; montar_pacote PACOTE.tar.gz PASTA_DO_MOD; instalar_pacote; ligar_pacote; ver_pacote; parar_pacote; limpar_pacote
 # N=2 antes de carregar roda outra prova ao mesmo tempo, em outra pasta.
 T=/opt/turboteste${N:-}; C=$T/casa; L=$C/.klei/DoNotStarveTogether/Mundo_1; U="sudo -u dstteste env HOME=$C"
-unidade() { systemd-run -q --collect --unit=turbo-teste${N:-} -p User=dstteste -p PrivateNetwork=yes -p NoNewPrivileges=yes -p ProtectSystem=strict -p ReadWritePaths=$T \
+unidade() { systemd-run -q --collect --unit=turbo-teste${N:-} -p User=dstteste -p PrivateNetwork=${REDE:-yes} -p NoNewPrivileges=yes -p ProtectSystem=strict -p ReadWritePaths=$T \
   -p BindReadOnlyPaths=/home/dst/server:$C/servidor -p BindPaths="$T/mods:$C/servidor/mods $T/vazio:$C/servidor/data/otimizador" -p TemporaryFileSystem=/home -p MemoryMax=5G -p CPUQuota=180% -p CPUWeight=10 -p Nice=15 \
   -p RuntimeMaxSec=900 -p StandardOutput=append:$T/saida.txt -p StandardError=append:$T/saida.txt -E HOME=$C "$@"; }
 montar_pacote() {
@@ -31,7 +31,7 @@ AddSimPostInit(function()
 end)
 X
   chown -R dstteste: $T; }
-instalar_pacote() { unidade --wait -p WorkingDirectory=$C/baixado/dst-server-turbo-linux sh install.sh "$@"; cat $T/saida.txt; }
+instalar_pacote() { REDE=no unidade --wait -p WorkingDirectory=$C/baixado/dst-server-turbo-linux sh install.sh "$@"; cat $T/saida.txt; }
 ligar_pacote() { : > $T/saida.txt; unidade $C/.local/share/dst-server-turbo/start.sh Mundo_1; }
 esperar_pacote() { local i; for i in $(seq 1 ${1:-90}); do [ "$(grep -a -l 'PROVA fim' $L/*/server_log.txt 2>/dev/null | wc -l)" = 2 ] && return 0; sleep 1; done; echo "não terminou"; }
 ver_pacote() { cat $T/saida.txt | grep -a '^.turbo'; for s in Master Caves; do echo "== $s"; grep -a ': PROVA\|LUA ERROR\|: \[otimizador\]' $L/$s/server_log.txt | cut -c1-260 | head -${1:-14}; done; }

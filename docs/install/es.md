@@ -12,25 +12,22 @@ El mod [Optimizador del servidor](https://steamcommunity.com/sharedfiles/filedet
 | **Guardar sin parones** | El mundo se guarda sin parar la partida. | no | sí |
 | **Páginas grandes** | El procesador pierde menos tiempo con la memoria. | no | sí |
 
+El motor es el [StarveJIT](https://github.com/f1sherb0y/StarveJIT) oficial, de f1sherb0y, con licencia MIT. El instalador lo descarga de la página del autor y deja fuera el programa que le envía informes de errores: no se envía nada.
+
 > Programa gratuito y de código abierto, sin relación con Klei Entertainment y **sin garantía**: lo usas bajo tu responsabilidad. Antes de empezar, haz una copia de la carpeta de tus mundos.
-
-## Primero: mira la versión de tu juego
-
-El número aparece en la esquina inferior de la pantalla inicial (por ejemplo, 770015). La [tabla de versiones](VERSIONS.md) dice qué archivo le sirve. Si tu número no está, el motor acelerado no se activa y el juego funciona como siempre: espera una versión nueva.
 
 <a name="windows"></a>
 ## Windows
 
 1. Cierra el juego y los servidores abiertos en este PC.
-2. En la [tabla de versiones](VERSIONS.md), descarga el archivo de la columna Windows y extráelo en cualquier carpeta.
+2. Descarga [dst-server-turbo-windows-x64.zip](https://github.com/C0ffiz/dst-server-turbo/releases/latest/download/dst-server-turbo-windows-x64.zip) y extráelo en cualquier carpeta.
 3. Haz doble clic en `install_windows.bat`. Encuentra solo la carpeta del juego. Para un servidor dedicado, arrastra la carpeta del servidor sobre ese archivo.
 4. Abre el juego y entra en tu mundo. En el panel, la página **Servidor** debe mostrar **Motor acelerado: Activado**.
 
 Para quitarlo, cierra todo y haz doble clic en `uninstall_windows.bat`.
 
-- Windows o el antivirus puede desconfiar del archivo `dbghelp.dll`, porque no tiene firma digital. Descárgalo solo desde los enlaces de la tabla.
+- Windows o el antivirus puede desconfiar del archivo `dbghelp.dll`, porque no tiene firma digital. Descárgalo solo desde el enlace de esta página.
 - Si usas otro programa que pone archivos `.dll` en la carpeta `bin64` del juego, como un desbloqueador de FPS, el motor activa solo la parte de los scripts, para que los dos no choquen. Sigue ayudando, pero menos.
-- Nuestro paquete no envía nada. El paquete oficial de StarveJIT envía informes cuando el juego se cierra por un error, y pueden incluir el registro y el chat de la partida. Para no enviarlos, abre `bin64\StarveJIT\StarveJITReporter.exe` en la carpeta del juego y haz clic en **No**.
 
 <a name="linux"></a>
 ## Linux
@@ -63,9 +60,11 @@ Para servidores dedicados de 64 bits, en Ubuntu 20.04, Debian 11 o sistemas más
 - Para quitarlo: `sh dst-server-turbo-linux/install.sh --uninstall`. Después, vuelve a usar el comando de antes.
 - Servidor alquilado: solo funciona si la empresa permite cambiar el comando que inicia el servidor. Enseña esta página a su soporte.
 
+## Cuando se actualice el juego
+
+El motor solo se activa en las versiones del juego que conoce. Después de una actualización se queda apagado por sí solo y el juego funciona como siempre, hasta que el autor publique una versión nueva, lo que puede tardar unos días. Entonces basta con ejecutar el instalador otra vez: siempre descarga la más reciente. Las versiones que conoce están en la [página del autor](https://github.com/f1sherb0y/StarveJIT/releases).
+
 ## Si algo sale mal
 
-- **Sigue "Inactivo":** comprueba la versión del juego en la tabla. Después de una actualización del juego, el motor queda apagado hasta que salga una versión que la conozca. Lo demás sigue funcionando.
+- **Sigue "Inactivo":** puede que el juego se haya actualizado hace poco. Ejecuta el instalador otra vez y, si no cambia, vuelve a intentarlo dentro de unos días. Lo demás sigue funcionando.
 - **El servidor no arranca o se cierra:** quítalo y mira si se arregla. Después, [cuéntanos qué pasó](https://github.com/C0ffiz/dst-server-turbo/issues), con la versión del juego y lo que salió en la pantalla.
-
-El motor es [StarveJIT](https://github.com/f1sherb0y/StarveJIT), de f1sherb0y, con licencia MIT.

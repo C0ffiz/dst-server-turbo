@@ -114,8 +114,9 @@ def aceita(versao):
 def situacao_motor(c=None):
     """(situação, versão). Só 'pronto' carrega o motor."""
     c, v = c or config(), motores()
-    # Sem escolha feita, mostra a mais nova que aceita esta versão do jogo. Ligar o motor grava a escolha.
-    versao = c["versao"] if c["versao"] in v else next(filter(aceita, v), v[0] if v else "")
+    # Vale a escolha da pessoa. Se ela não conhece esta versão do jogo (a Klei atualizou), ou se não há escolha, vale a mais nova que conhece.
+    escolha = c["versao"] if c["versao"] in v else ""
+    versao = escolha if escolha and aceita(escolha) else next(filter(aceita, v), escolha or (v[0] if v else ""))
     if not versao:
         return "sem_motor", ""
     if not aceita(versao):

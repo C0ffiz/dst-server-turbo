@@ -12,25 +12,22 @@
 | **保存不卡顿** | 保存世界时不会让游戏停顿。 | 无 | 有 |
 | **大内存页** | 处理器花在内存上的时间更少。 | 无 | 有 |
 
+引擎是 f1sherb0y 开发的官方 [StarveJIT](https://github.com/f1sherb0y/StarveJIT)，采用 MIT 许可证。安装程序从作者的页面下载引擎，不安装向作者发送崩溃报告的程序：不会发送任何内容。
+
 > 免费的开源程序，与 Klei Entertainment 无关，**不提供任何担保**，使用风险自负。开始之前，请先备份你的世界文件夹。
-
-## 第一步：查看游戏版本
-
-版本号在主界面底部的角落（例如 770015）。[版本表](VERSIONS.md)会告诉你该用哪个文件。如果表中没有你的版本号，加速引擎不会启动，游戏照常运行：请等待新版本。
 
 <a name="windows"></a>
 ## Windows
 
 1. 关闭游戏以及这台电脑上正在运行的服务器。
-2. 在[版本表](VERSIONS.md)中下载 Windows 一列的文件，解压到任意文件夹。
+2. 下载 [dst-server-turbo-windows-x64.zip](https://github.com/C0ffiz/dst-server-turbo/releases/latest/download/dst-server-turbo-windows-x64.zip)，解压到任意文件夹。
 3. 双击 `install_windows.bat`。它会自动找到游戏文件夹。如果是专用服务器，请把服务器文件夹拖到这个文件上。
 4. 打开游戏并进入你的世界。面板的“服务器”页面应显示 **加速引擎：开启**。
 
 要卸载，请关闭所有程序，然后双击 `uninstall_windows.bat`。
 
-- `dbghelp.dll` 没有数字签名，Windows 或杀毒软件可能会报警。请只从表中的链接下载。
+- `dbghelp.dll` 没有数字签名，Windows 或杀毒软件可能会报警。请只从本页的链接下载。
 - 如果你使用其他会在游戏 `bin64` 文件夹中放置 `.dll` 文件的程序（例如解锁帧率的工具），引擎只会启用脚本部分，以免两者冲突。仍有帮助，但效果会小一些。
-- 我们的安装包不会发送任何内容。StarveJIT 官方包会在游戏崩溃时发送报告，其中可能包含游戏日志和聊天内容。如果不想发送，请打开游戏文件夹中的 `bin64\StarveJIT\StarveJITReporter.exe`，点击 **No**。
 
 <a name="linux"></a>
 ## Linux
@@ -63,9 +60,11 @@
 - 卸载：`sh dst-server-turbo-linux/install.sh --uninstall`。之后改回原来的命令即可。
 - 租用的服务器：只有服务商允许修改启动命令时才能使用。可以把本页给他们的客服看。
 
+## 游戏更新之后
+
+引擎只在它支持的游戏版本中启用。游戏更新后，引擎会自动保持关闭，游戏照常运行，直到作者发布新版本，这可能需要几天。届时只需重新运行安装程序：它总是下载最新版本。支持的版本见[作者的页面](https://github.com/f1sherb0y/StarveJIT/releases)。
+
 ## 如果遇到问题
 
-- **仍然显示“未启用”：** 请在表中核对游戏版本。游戏更新后，引擎会保持关闭，直到支持该版本的引擎发布。其余部分照常工作。
+- **仍然显示“未启用”：** 游戏可能刚刚更新过。请重新运行安装程序；如果没有变化，过几天再试一次。其余部分照常工作。
 - **服务器无法启动或崩溃：** 请先卸载，看看是否恢复正常。然后[告诉我们发生了什么](https://github.com/C0ffiz/dst-server-turbo/issues)，并附上游戏版本和屏幕上显示的内容。
-
-引擎是 f1sherb0y 开发的 [StarveJIT](https://github.com/f1sherb0y/StarveJIT)，采用 MIT 许可证。

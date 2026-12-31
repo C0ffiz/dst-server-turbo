@@ -11,7 +11,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Build the packages
-        run: sh pacote/montar.sh pacote/motor saida
+        run: sh pacote/montar.sh saida
       - name: Notes
         run: |
           {

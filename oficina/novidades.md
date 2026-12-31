@@ -2,6 +2,12 @@
 
 One part per version, newest on top. The version's text goes to the change notes on the Workshop.
 
+## 1.4.1
+
+Only the installers on GitHub changed. The mod on the Workshop is the same.
+
+The accelerated engine is now the official StarveJIT, which already knows the current version of the game. The installers download the latest one from its author's page, so after a game update it is enough to run them again. The program that sends crash reports to the author is left out: nothing is sent.
+
 ## 1.4.0
 
 The Server page now tells whoever hosts what is still inactive, and a button opens a step-by-step guide in your language. The accelerated engine, saving without freezing and large memory pages come in a separate, free and open source program, because a mod cannot install programs. There are now ready-made packages, with an installer, for Windows and for Linux servers.

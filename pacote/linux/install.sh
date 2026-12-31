@@ -4,9 +4,12 @@
 #   sh install.sh /path/to/server      the folder that has bin64 and data
 #   sh install.sh --uninstall
 # Everything goes to one folder of yours. The game's folder is not touched and root is not needed.
+# Run it again after a game update: it downloads the latest accelerated engine from its author's page.
+# To pick another version: ENGINE_FROM=https://github.com/f1sherb0y/StarveJIT/releases/download/v1.3.0 sh install.sh
 here=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd) || exit 1
 to=${TURBO_HOME:-${XDG_DATA_HOME:-${HOME:?}/.local/share}/dst-server-turbo}
 exe=bin64/dontstarve_dedicated_server_nullrenderer_x64
+from=${ENGINE_FROM:-https://github.com/f1sherb0y/StarveJIT/releases/latest/download}
 fail() { echo "ERROR: $*" >&2; exit 1; }
 
 if [ "${1:-}" = --uninstall ]; then
@@ -48,26 +51,39 @@ server=$(CDPATH= cd -- "$server" && pwd) || exit 1
 
 mkdir -p -- "$to/lib" "$to/engine" || fail "could not write to $to"
 # Copy and then rename: a running server keeps the file it already opened.
-put() { cp -- "$here/$1" "$to/$1.new" && chmod "$2" "$to/$1.new" && mv -f -- "$to/$1.new" "$to/$1" || fail "could not write $to/$1"; }
+put() { cp -- "${3:-$here/$1}" "$to/$1.new" && chmod "$2" "$to/$1.new" && mv -f -- "$to/$1.new" "$to/$1" || fail "could not write $to/$1"; }
 put lib/nativo.so 644
 for f in turbo start.sh; do put $f 755; done
 for f in LICENSE README.md VERSION; do [ -f "$here/$f" ] && put $f 644; done
 [ -f "$to/turbo.conf" ] || put turbo.conf 644
-for d in "$here"/engine/*/; do
-  [ -d "$d" ] || continue
-  v=$(basename -- "$d")
-  mkdir -p -- "$to/engine/$v"
-  for f in "$d"*; do put "engine/$v/$(basename -- "$f")" 644; done
-done
-# Older engines of ours leave: the launcher uses the last one in the folder.
-for d in "$to"/engine/*/; do
-  v=$(basename -- "$d")
-  [ -d "$here/engine/$v" ] || { rm -f -- "${to:?}/engine/${v:?}/"libstarvejit*.so "${to:?}/engine/${v:?}/LICENSE"; rmdir -- "${to:?}/engine/${v:?}" 2>/dev/null; }
-done
 printf '%s\n' "$server" > "$to/server.path"
+
+# The accelerated engine is the official StarveJIT. Only its two libraries: the program that sends crash reports stays out.
+download() { if command -v curl >/dev/null 2>&1; then curl -fsSL --retry 2 -o "$2" "$from/$1"; else wget -q -O "$2" "$from/$1"; fi; }
+engine() {
+  download SHA256SUMS.txt "$tmp/sums" || return 1
+  sum=$(grep -E '^[0-9a-f]{64} [ *]StarveJIT-v[0-9.]+-linux-x64-dst-server[.]tar[.]gz$' "$tmp/sums" | head -1)
+  file=${sum#* [ *]}
+  v=$(printf '%s' "$file" | sed 's/^StarveJIT-v//; s/-linux.*//')
+  [ -n "$v" ] && download "$file" "$tmp/$file" || return 1
+  (cd "$tmp" && printf '%s\n' "$sum" | sha256sum -c --status) || { echo "the downloaded file is damaged" >&2; return 1; }
+  tar -xzf "$tmp/$file" -C "$tmp" --strip-components=1 --wildcards '*/libstarvejit.so' '*/libstarvejit_dst.so' '*/LICENSE' || return 1
+  mkdir -p -- "$to/engine/$v" || return 1
+  for f in libstarvejit.so libstarvejit_dst.so LICENSE; do put "engine/$v/$f" 644 "$tmp/$f"; done
+  # The other versions leave: the launcher uses the only one in the folder.
+  for d in "$to"/engine/*/; do
+    o=$(basename -- "$d")
+    [ "$o" = "$v" ] || { rm -f -- "${to:?}/engine/${o:?}/"libstarvejit*.so "${to:?}/engine/${o:?}/LICENSE"; rmdir -- "${to:?}/engine/${o:?}" 2>/dev/null; }
+  done
+}
+tmp=$(mktemp -d "$to/download.XXXXXX") || fail "could not write to $to"
+trap 'rm -r -- "${tmp:?}"' EXIT
+echo "Downloading the accelerated engine ..."
+engine || echo "WARNING: the accelerated engine could not be downloaded. Everything else is installed. Run this again later." >&2
 
 echo
 echo "Installed in $to"
+for d in "$to"/engine/*/; do [ -d "$d" ] && echo "Engine:      StarveJIT $(basename -- "$d")"; done
 echo "Server:      $server ($(cat "$server/version.txt" 2>/dev/null || echo 'unknown version'))"
 echo
 echo "To start a world (surface and caves together):"

@@ -12,25 +12,22 @@ The [Server Optimizer](https://steamcommunity.com/sharedfiles/filedetails/?id=38
 | **Save without freezing** | The world is saved without stopping the match. | no | yes |
 | **Large pages** | The processor wastes less time on memory. | no | yes |
 
+The engine is the official [StarveJIT](https://github.com/f1sherb0y/StarveJIT), by f1sherb0y, under the MIT license. The installer downloads it from the author's page and leaves out the program that sends crash reports to the author: nothing is sent.
+
 > Free and open source program, not affiliated with Klei Entertainment and **with no warranty**: you use it at your own risk. Before you start, make a copy of the folder with your worlds.
-
-## First: check your game's version
-
-The number is in the bottom corner of the main menu (for example, 770015). The [version table](VERSIONS.md) says which file works with it. If your number is not there, the accelerated engine does not turn on and the game runs as usual: wait for a new version.
 
 <a name="windows"></a>
 ## Windows
 
 1. Close the game and any server running on this PC.
-2. In the [version table](VERSIONS.md), download the file in the Windows column and extract it to any folder.
+2. Download [dst-server-turbo-windows-x64.zip](https://github.com/C0ffiz/dst-server-turbo/releases/latest/download/dst-server-turbo-windows-x64.zip) and extract it to any folder.
 3. Double-click `install_windows.bat`. It finds the game's folder by itself. For a dedicated server, drag the server's folder onto that file.
 4. Open the game and enter your world. In the panel, the **Server** page should show **Accelerated engine: On**.
 
 To remove it, close everything and double-click `uninstall_windows.bat`.
 
-- Windows or your antivirus may complain about the `dbghelp.dll` file, because it has no digital signature. Download it only from the links in the table.
+- Windows or your antivirus may complain about the `dbghelp.dll` file, because it has no digital signature. Download it only from the link on this page.
 - If you use another program that puts `.dll` files in the game's `bin64` folder, such as an FPS unlocker, the engine turns on only the part for the scripts, so that the two do not clash. It still helps, but less.
-- Our package does not send anything. The official StarveJIT package sends reports when the game crashes, and they may include the match's log and chat. To stop that, open `bin64\StarveJIT\StarveJITReporter.exe` in the game's folder and click **No**.
 
 <a name="linux"></a>
 ## Linux
@@ -63,9 +60,11 @@ For 64-bit dedicated servers on Ubuntu 20.04, Debian 11 or newer systems (glibc 
 - To remove it: `sh dst-server-turbo-linux/install.sh --uninstall`. Then go back to your old command.
 - Rented server: it only works if the company lets you change the command that starts the server. Show this page to their support.
 
+## When the game updates
+
+The engine only turns on in game versions it knows. After an update it stays off by itself and the game runs as usual, until the author releases a new version, which may take a few days. Then just run the installer again: it always downloads the latest one. The versions it knows are on the [author's page](https://github.com/f1sherb0y/StarveJIT/releases).
+
 ## If something goes wrong
 
-- **Still "Inactive":** check the game's version in the table. After a game update, the engine stays off until a version that knows it comes out. The rest keeps working.
+- **Still "Inactive":** the game may have been updated recently. Run the installer again and, if nothing changes, try once more in a few days. The rest keeps working.
 - **The server does not start, or crashes:** remove it and see if that solves it. Then [tell us what happened](https://github.com/C0ffiz/dst-server-turbo/issues), with the game's version and what showed on the screen.
-
-The engine is [StarveJIT](https://github.com/f1sherb0y/StarveJIT), by f1sherb0y, under the MIT license.

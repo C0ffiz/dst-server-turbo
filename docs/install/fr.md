@@ -12,25 +12,22 @@ Le mod [Optimiseur du serveur](https://steamcommunity.com/sharedfiles/filedetail
 | **Sauvegarde fluide** | Le monde est sauvegardé sans arrêter la partie. | non | oui |
 | **Grandes pages** | Le processeur perd moins de temps avec la mémoire. | non | oui |
 
+Le moteur est le [StarveJIT](https://github.com/f1sherb0y/StarveJIT) officiel, de f1sherb0y, sous licence MIT. L'installateur le télécharge depuis la page de l'auteur et laisse de côté le programme qui lui envoie des rapports de plantage : rien n'est envoyé.
+
 > Programme gratuit et open source, sans lien avec Klei Entertainment et **sans garantie** : vous l'utilisez à vos risques. Avant de commencer, faites une copie du dossier de vos mondes.
-
-## D'abord : vérifiez la version de votre jeu
-
-Le numéro est affiché dans le coin inférieur de l'écran d'accueil (par exemple, 770015). Le [tableau des versions](VERSIONS.md) indique quel fichier lui convient. Si votre numéro n'y est pas, le moteur accéléré ne s'active pas et le jeu tourne comme d'habitude : attendez une nouvelle version.
 
 <a name="windows"></a>
 ## Windows
 
 1. Fermez le jeu et les serveurs ouverts sur ce PC.
-2. Dans le [tableau des versions](VERSIONS.md), téléchargez le fichier de la colonne Windows et extrayez-le dans un dossier quelconque.
+2. Téléchargez [dst-server-turbo-windows-x64.zip](https://github.com/C0ffiz/dst-server-turbo/releases/latest/download/dst-server-turbo-windows-x64.zip) et extrayez-le dans un dossier quelconque.
 3. Double-cliquez sur `install_windows.bat`. Il trouve tout seul le dossier du jeu. Pour un serveur dédié, faites glisser le dossier du serveur sur ce fichier.
 4. Ouvrez le jeu et entrez dans votre monde. Dans le panneau, la page **Serveur** doit afficher **Moteur accéléré : Activé**.
 
 Pour le retirer, fermez tout et double-cliquez sur `uninstall_windows.bat`.
 
-- Windows ou l'antivirus peut se méfier du fichier `dbghelp.dll`, car il n'a pas de signature numérique. Téléchargez-le uniquement depuis les liens du tableau.
+- Windows ou l'antivirus peut se méfier du fichier `dbghelp.dll`, car il n'a pas de signature numérique. Téléchargez-le uniquement depuis le lien de cette page.
 - Si vous utilisez un autre programme qui place des fichiers `.dll` dans le dossier `bin64` du jeu, comme un débloqueur de FPS, le moteur n'active que la partie des scripts, pour éviter un conflit. Cela aide encore, mais moins.
-- Notre paquet n'envoie rien. Le paquet officiel de StarveJIT envoie des rapports quand le jeu plante, et ils peuvent contenir le journal et la discussion de la partie. Pour ne rien envoyer, ouvrez `bin64\StarveJIT\StarveJITReporter.exe` dans le dossier du jeu et cliquez sur **No**.
 
 <a name="linux"></a>
 ## Linux
@@ -63,9 +60,11 @@ Pour les serveurs dédiés 64 bits, sous Ubuntu 20.04, Debian 11 ou plus récent
 - Pour le retirer : `sh dst-server-turbo-linux/install.sh --uninstall`. Reprenez ensuite votre ancienne commande.
 - Serveur loué : cela ne marche que si l'entreprise permet de changer la commande qui lance le serveur. Montrez cette page à son support.
 
+## Quand le jeu est mis à jour
+
+Le moteur ne s'active que dans les versions du jeu qu'il connaît. Après une mise à jour, il reste désactivé de lui-même et le jeu tourne comme d'habitude, jusqu'à ce que l'auteur publie une nouvelle version, ce qui peut prendre quelques jours. Il suffit alors de relancer l'installateur : il télécharge toujours la plus récente. Les versions qu'il connaît sont sur la [page de l'auteur](https://github.com/f1sherb0y/StarveJIT/releases).
+
 ## Si quelque chose ne va pas
 
-- **Toujours « Inactif » :** vérifiez la version du jeu dans le tableau. Après une mise à jour du jeu, le moteur reste désactivé jusqu'à la sortie d'une version qui la connaît. Le reste continue de fonctionner.
+- **Toujours « Inactif » :** le jeu a peut-être été mis à jour récemment. Relancez l'installateur et, si rien ne change, réessayez dans quelques jours. Le reste continue de fonctionner.
 - **Le serveur ne démarre pas ou plante :** retirez-le et voyez si cela règle le problème. Ensuite, [dites-nous ce qui s'est passé](https://github.com/C0ffiz/dst-server-turbo/issues), avec la version du jeu et ce qui s'est affiché à l'écran.
-
-Le moteur est [StarveJIT](https://github.com/f1sherb0y/StarveJIT), de f1sherb0y, sous licence MIT.

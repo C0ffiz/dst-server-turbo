@@ -12,25 +12,22 @@ O mod [Otimizador do Servidor](https://steamcommunity.com/sharedfiles/filedetail
 | **Salvar sem travar** | O mundo é salvo sem parar a partida. | não | sim |
 | **Páginas grandes** | O processador perde menos tempo com a memória. | não | sim |
 
+O motor é o [StarveJIT](https://github.com/f1sherb0y/StarveJIT) oficial, de f1sherb0y, com licença MIT. O instalador baixa da página do autor e deixa de fora o programa que envia relatórios de falha a ele: nada é enviado.
+
 > Programa gratuito e de código aberto, sem ligação com a Klei Entertainment e **sem garantia**: o uso é por sua conta. Antes de começar, faça uma cópia da pasta dos seus mundos.
-
-## Primeiro: veja a versão do seu jogo
-
-O número aparece no canto de baixo da tela inicial (por exemplo, 770015). A [tabela de versões](VERSIONS.md) diz qual arquivo serve para ele. Se o seu número não estiver lá, o motor acelerado não liga e o jogo roda como sempre: espere uma versão nova.
 
 <a name="windows"></a>
 ## Windows
 
 1. Feche o jogo e os servidores abertos neste PC.
-2. Na [tabela de versões](VERSIONS.md), baixe o arquivo da coluna Windows e extraia numa pasta qualquer.
+2. Baixe o [dst-server-turbo-windows-x64.zip](https://github.com/C0ffiz/dst-server-turbo/releases/latest/download/dst-server-turbo-windows-x64.zip) e extraia numa pasta qualquer.
 3. Dê dois cliques em `install_windows.bat`. Ele acha a pasta do jogo sozinho. Para um servidor dedicado, arraste a pasta do servidor para cima desse arquivo.
 4. Abra o jogo e entre no seu mundo. No painel, a página **Servidor** deve mostrar **Motor acelerado: Ligado**.
 
 Para remover, feche tudo e dê dois cliques em `uninstall_windows.bat`.
 
-- O Windows ou o antivírus pode estranhar o arquivo `dbghelp.dll`, porque ele não tem assinatura digital. Baixe só pelos links da tabela.
+- O Windows ou o antivírus pode estranhar o arquivo `dbghelp.dll`, porque ele não tem assinatura digital. Baixe só pelo link desta página.
 - Se você usa outro programa que põe arquivos `.dll` na pasta `bin64` do jogo, como um desbloqueador de FPS, o motor liga só a parte dos scripts, para os dois não brigarem. Ainda ajuda, mas menos.
-- O nosso pacote não envia nada. O pacote oficial do StarveJIT envia relatórios quando o jogo cai, e eles podem levar o registro e a conversa da partida. Para não enviar, abra `bin64\StarveJIT\StarveJITReporter.exe` na pasta do jogo e clique em **No**.
 
 <a name="linux"></a>
 ## Linux
@@ -63,9 +60,11 @@ Para servidores dedicados de 64 bits, no Ubuntu 20.04, no Debian 11 ou em sistem
 - Para remover: `sh dst-server-turbo-linux/install.sh --uninstall`. Depois, volte a usar o comando antigo.
 - Servidor alugado: só dá para usar se a empresa deixar trocar o comando que liga o servidor. Mostre esta página ao suporte dela.
 
+## Quando o jogo atualizar
+
+O motor só liga nas versões do jogo que ele conhece. Depois de uma atualização, ele fica desligado sozinho e o jogo roda como sempre, até o autor lançar uma versão nova, o que pode levar alguns dias. Aí é só rodar o instalador de novo: ele sempre baixa a mais recente. As versões que ele conhece estão na [página do autor](https://github.com/f1sherb0y/StarveJIT/releases).
+
 ## Se algo não der certo
 
-- **Continua "Inativo":** confira a versão do jogo na tabela. Depois de uma atualização do jogo, o motor fica desligado até sair uma versão que a conheça. O resto continua funcionando.
+- **Continua "Inativo":** o jogo pode ter sido atualizado há pouco. Rode o instalador de novo e, se não mudar, tente outra vez daqui a alguns dias. O resto continua funcionando.
 - **O servidor não liga ou cai:** remova e veja se resolve. Depois, [conte o que houve](https://github.com/C0ffiz/dst-server-turbo/issues), com a versão do jogo e o que apareceu na tela.
-
-O motor é o [StarveJIT](https://github.com/f1sherb0y/StarveJIT), de f1sherb0y, com licença MIT.

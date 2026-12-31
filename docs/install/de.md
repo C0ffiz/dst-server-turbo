@@ -12,25 +12,22 @@ Die Mod [Server-Optimierer](https://steamcommunity.com/sharedfiles/filedetails/?
 | **Ruckelfrei speichern** | Die Welt wird gespeichert, ohne das Spiel anzuhalten. | nein | ja |
 | **Große Speicherseiten** | Der Prozessor verliert weniger Zeit mit dem Speicher. | nein | ja |
 
+Die Engine ist das offizielle [StarveJIT](https://github.com/f1sherb0y/StarveJIT) von f1sherb0y, unter der MIT-Lizenz. Das Installationsprogramm lädt sie von der Seite des Autors herunter und lässt das Programm weg, das ihm Absturzberichte sendet: Es wird nichts gesendet.
+
 > Kostenloses Open-Source-Programm, ohne Verbindung zu Klei Entertainment und **ohne Garantie**: Nutzung auf eigene Gefahr. Mach vorher eine Kopie des Ordners mit deinen Welten.
-
-## Zuerst: Sieh nach, welche Spielversion du hast
-
-Die Nummer steht in der unteren Ecke des Startbildschirms (zum Beispiel 770015). Die [Versionstabelle](VERSIONS.md) sagt, welche Datei dazu passt. Steht deine Nummer nicht dort, schaltet sich die beschleunigte Engine nicht ein und das Spiel läuft wie immer: Warte auf eine neue Version.
 
 <a name="windows"></a>
 ## Windows
 
 1. Schließe das Spiel und alle Server auf diesem PC.
-2. Lade in der [Versionstabelle](VERSIONS.md) die Datei aus der Spalte Windows herunter und entpacke sie in einen beliebigen Ordner.
+2. Lade [dst-server-turbo-windows-x64.zip](https://github.com/C0ffiz/dst-server-turbo/releases/latest/download/dst-server-turbo-windows-x64.zip) herunter und entpacke es in einen beliebigen Ordner.
 3. Doppelklicke auf `install_windows.bat`. Es findet den Spielordner von selbst. Für einen dedizierten Server ziehst du den Serverordner auf diese Datei.
 4. Öffne das Spiel und betritt deine Welt. Im Panel sollte die Seite **Server** jetzt **Schnellere Engine: An** zeigen.
 
 Zum Entfernen alles schließen und auf `uninstall_windows.bat` doppelklicken.
 
-- Windows oder dein Virenschutz kann die Datei `dbghelp.dll` beanstanden, weil sie keine digitale Signatur hat. Lade sie nur über die Links in der Tabelle herunter.
+- Windows oder dein Virenschutz kann die Datei `dbghelp.dll` beanstanden, weil sie keine digitale Signatur hat. Lade sie nur über den Link auf dieser Seite herunter.
 - Wenn du ein anderes Programm benutzt, das `.dll`-Dateien in den Ordner `bin64` des Spiels legt, etwa um das FPS-Limit aufzuheben, schaltet die Engine nur den Teil für die Skripte ein, damit sich die beiden nicht stören. Es hilft weiterhin, aber weniger.
-- Unser Paket sendet nichts. Das offizielle StarveJIT-Paket sendet Berichte, wenn das Spiel abstürzt. Sie können das Protokoll und den Chat der Partie enthalten. Wenn du das nicht willst, öffne `bin64\StarveJIT\StarveJITReporter.exe` im Spielordner und klicke auf **No**.
 
 <a name="linux"></a>
 ## Linux
@@ -63,9 +60,11 @@ Für dedizierte 64-Bit-Server unter Ubuntu 20.04, Debian 11 oder neuer (glibc 2.
 - Zum Entfernen: `sh dst-server-turbo-linux/install.sh --uninstall`. Danach wieder den alten Befehl benutzen.
 - Gemieteter Server: Das geht nur, wenn der Anbieter dich den Startbefehl ändern lässt. Zeig diese Seite seinem Support.
 
+## Wenn das Spiel aktualisiert wird
+
+Die Engine schaltet sich nur in Spielversionen ein, die sie kennt. Nach einem Update bleibt sie von selbst aus und das Spiel läuft wie immer, bis der Autor eine neue Version veröffentlicht. Das kann ein paar Tage dauern. Starte dann einfach das Installationsprogramm noch einmal: Es lädt immer die neueste. Welche Versionen sie kennt, steht auf der [Seite des Autors](https://github.com/f1sherb0y/StarveJIT/releases).
+
 ## Wenn etwas nicht klappt
 
-- **Immer noch „Inaktiv“:** Prüfe die Spielversion in der Tabelle. Nach einem Spielupdate bleibt die Engine aus, bis eine Version erscheint, die es kennt. Der Rest funktioniert weiter.
+- **Immer noch „Inaktiv“:** Vielleicht wurde das Spiel vor Kurzem aktualisiert. Starte das Installationsprogramm noch einmal und versuche es in ein paar Tagen erneut, falls sich nichts ändert. Der Rest funktioniert weiter.
 - **Der Server startet nicht oder stürzt ab:** Entferne es und sieh, ob das hilft. [Erzähl uns dann, was passiert ist](https://github.com/C0ffiz/dst-server-turbo/issues), mit der Spielversion und dem, was auf dem Bildschirm stand.
-
-Die Engine ist [StarveJIT](https://github.com/f1sherb0y/StarveJIT) von f1sherb0y, unter der MIT-Lizenz.

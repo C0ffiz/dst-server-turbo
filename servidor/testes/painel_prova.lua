@@ -40,7 +40,7 @@ local passos = {
         local d, a = estado("KU_dono"), estado("KU_amigo")
         anota("o dono é administrador e o amigo não", d.admin == true and a.admin == false)
         anota("opções", d.opcoes and d.opcoes.juntar_itens == true and d.opcoes.leve == true and d.opcoes.salvar_sem_travar == true, json.encode(d.opcoes or {}))
-        anota("informações", d.info and d.info.motor == "1.2.13.770015" and d.info.paginas == true and d.info.rede == 60, json.encode(d.info or {}))
+        anota("informações", d.info and d.info.motor:find("^%d") ~= nil and d.info.paginas == true and d.info.rede == 60, json.encode(d.info or {}))
         anota("superfície", d.caverna == false)
     end },
     { 5, function()
