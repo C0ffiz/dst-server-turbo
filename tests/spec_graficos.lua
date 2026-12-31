@@ -565,6 +565,26 @@ T.test("as escolhas ficam no PC, valem ao entrar de novo, e um arquivo estragado
     T.eq(G.preset(), "normal", "normal")
 end)
 
+T.test("o que o próprio jogo tem desligado aparece desligado, e o painel diz onde ligar", function()
+    local tremor, brilho = Profile.IsScreenShakeEnabled, Profile.GetBloomEnabled
+    Profile.IsScreenShakeEnabled = function() return false end
+    Profile.GetBloomEnabled = function() return true end
+    C.abrir()
+    H.aba(3)
+    local nome = STRINGS.UI.OPTIONS.SCREENSHAKE:gsub("%s*:%s*$", "")
+    local l = linha(nome)
+    T.ok(H.mostra(l.giro, "Desligado"), "não diz Ligado: " .. table.concat(H.textos(l.giro), "|"))
+    T.eq(l.giro.enabled, false, "não promete o que não faz")
+    T.ok(l.dica:find("opções do próprio jogo", 1, true) ~= nil, "diz onde ligar")
+    l = linha((STRINGS.UI.OPTIONS.BLOOM:gsub("%s*:%s*$", "")))
+    T.eq(l.giro.enabled, true, "a que o jogo tem ligada continua")
+    linha("Preset").giro:Next() -- um preset não mexe na linha apagada
+    T.ok(H.mostra(linha(nome).giro, "Desligado"), "depois do preset")
+    pagina():Fechar()
+    Profile.IsScreenShakeEnabled, Profile.GetBloomEnabled = tremor, brilho
+    preset("normal")
+end)
+
 T.test("com o menu desligado pelo dono, nada muda na tela do jogador", function()
     preset("minimo")
     esquecer()

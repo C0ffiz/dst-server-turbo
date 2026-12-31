@@ -94,6 +94,17 @@ function G.pode(nome)
     return nome ~= "arvores" and nome ~= "plantas" and nome ~= "neve_chao" or so_meu()
 end
 
+-- O que o próprio jogo já tem desligado nas opções dele. Aqui só se tira: ligar é lá.
+local LIGADO_NO_JOGO = {
+    copas = function() return Profile:GetDynamicTreeShadowsEnabled() end,
+    brilho = function() return Profile:GetBloomEnabled() end,
+    distorcao = function() return Profile:GetDistortionEnabled() end,
+    tremor = function() return Profile:IsScreenShakeEnabled() end,
+}
+function G.no_jogo(nome)
+    return LIGADO_NO_JOGO[nome] == nil or LIGADO_NO_JOGO[nome]() ~= false
+end
+
 local function escondidas()
     return not op.sombras and so_meu()
 end

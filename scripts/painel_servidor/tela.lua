@@ -220,6 +220,9 @@ function Tela:Visual(qual)
             local dica = T[nome .. "_dica"] or jogo ~= nil and STRINGS.UI.OPTIONS.TOOLTIPS[jogo] or T.luz_dica
             if nome == "texturas" then
                 linha(coluna, i + 1, titulo, dica, escolhas(nome, { false, true }), G.texturas_pequenas(), function(v) G.texturas_pequenas(v) end)
+            elseif not G.no_jogo(nome) then
+                local l = linha(coluna, i + 1, titulo, T.no_jogo, { { text = T.desligado, data = false } }, false, function() end)
+                l.giro:Disable()
             else
                 local pode = G.pode(nome)
                 local l = linha(coluna, i + 1, titulo, pode and dica or T.indisponivel, escolhas(nome, G.VALORES[nome]), G.opcoes[nome], function(v)
