@@ -13,14 +13,13 @@ One step at a time. A step is done when its check passes, and nothing is publish
 
 - [x] **1. Client mod: faster loading.** Done on 2026-12-31, [measured below](#where-loading-time-goes), not on the Workshop yet. The mod works from the main menu, times every loading, and remembers where the game's files and scripts are instead of asking every mod again. Going further than planned, it knows what each version of each mod replaces, so it also helps the first time on a new server.
   *Checked:* all 10,784 files and 2,283 scripts compared with a full search inside the game, none different, also after a mod started and stopped replacing a file, with the saved list damaged, and going from the caves to the surface. Outside the game, 360,000 random searches, none different. Not tested yet: a hosted world without caves, and someone else's PC.
-- [ ] **2. Windows with the whole engine.** On the author's PC the engine only runs its scripts half ([why](#why-windows-shows-fewer-optimizations)). Play the same world with the other DLL and without it, and compare time per tick, FPS and smoothness.
-  *Decides:* whether the client mod's FPS page is built on the engine's FPS and smooth animation controls.
+- [x] **2. Windows with the whole engine.** Done on 2026-12-31, [measured below](#the-whole-engine-on-windows). Without the other DLL, the engine was as good or better in everything measured. So the client mod's performance page will use the engine's own FPS limit and smooth animation. Numbers do not tell how it feels to play: that is for the author to say.
 - [ ] **3. Server mod: save without freezing on Windows too.** Linux copies the process, which Windows cannot do. Measure the three parts of a save (collect, turn into text, write). If turning into text is the big one, spread it over several ticks using scripts only, so that it works on every server with nothing to install.
   *Check:* the file is identical to a normal save made at the same instant; players joining, leaving and the server closing in the middle of it.
 - [ ] **4. Hosted worlds: 60 updates per second.** The game's setting is `tick_rate` in the world's `cluster.ini`, and without it the game uses 15. See whether the game keeps the line when the world is edited in the menu. If so, the installer offers it and the server page shows the number.
 - [ ] **5. Client mod: the menu.** Opens from the main menu and during the game:
   - **Graphics**: the same World and Screen options and presets as the server mod, now on any server.
-  - **Performance**: engine on or off, FPS limit and smooth animation, if step 2 approves them.
+  - **Performance**: engine on or off, FPS limit and smooth animation, with the engine's own controls.
   - **What weighs**: how much time each client mod takes, and the freezes, kept on the player's PC.
   - **Mods**: turn client mods on and off and reconnect, as in the server mod.
 - [ ] **6. The two mods together.** The client mod comes in two halves, like the server mod: the Workshop item, and the engine installed by one command from GitHub. It is the same engine and the same installer, so whoever has already run it has nothing more to do.
@@ -46,6 +45,33 @@ The server page only lists what exists on that system.
 
 There is a second difference that the menu does not show. The engine has two halves: scripts (Lua) and the game's program (physics, searches, network). When it finds certain other DLLs in the game's `bin64` folder (`dinput8.dll`, `winmm.dll`, `version.dll` and a few more), it turns on only the first half, so that two programs do not change the same place. That is the case on the author's PC, and "Accelerated engine: On" does not tell the two apart. The server mod should say "scripts only" in that case (goes with step 4).
 
+## The whole engine on Windows
+
+Measured on the author's PC (Intel i3-4170, GTX 1060, 8 GB), with a separate copy of the game that has only the engine, against the usual one, which has another FPS mod's DLL and only half of the engine. Medians of 3 runs each, alternating.
+
+A server with 300 creatures fighting, with no overlap between the three:
+
+| | Per tick | Slowest 1% of ticks |
+| --- | ---: | ---: |
+| The game's original | 21.4 ms | 45 ms |
+| Engine, scripts only | 13.2 ms | 24 ms |
+| Whole engine | 11.4 ms | 17 ms |
+
+The screen, limited to 120 FPS, with that PC also hosting the world:
+
+| FPS (slowest 1% in parentheses) | Other DLL, scripts only | Whole engine |
+| --- | ---: | ---: |
+| Crowded, standing still | 92 (63) | 103 (75) |
+| Crowded, turning the camera | 64 (40) | 70 (44) |
+| Crowded, walking | 87 (53) | 97 (55) |
+| Empty, standing still | 120 (100) | 120 (105) |
+| Empty, turning the camera | 88 (55) | 95 (61) |
+| Empty, walking | 119 (74) | 119 (82) |
+
+On the screen the first of the three rounds was a tie, so "about the same, sometimes better" is as far as this goes. The separate copy also had three mods fewer: that DLL's own, and two that never show up in the per-mod time. The engine's animation mesh cache was not tried.
+
+A trap for anyone repeating this: a game started by a low-priority program starts with low priority too, and stutters. The first screen measurements were thrown away because of it.
+
 ## What each system has today
 
 "Scripts only" is Windows with one of those DLLs present.
@@ -56,14 +82,14 @@ There is a second difference that the menu does not show. The engine has two hal
 | Lua machine replaced | engine | engine | engine | done |
 | Garbage collection | engine | engine | engine | done |
 | Memory management | engine, large pages | engine | Lua part | done |
-| Lua and C++ calls | engine | engine | no | step 2 |
-| Bullet physics | engine | engine | no | step 2 |
-| Math and matrices | engine | engine | no | step 2 |
-| Animation lookup cache | engine | engine | no | step 2 |
-| Entity by GUID | engine | engine | no | step 2 |
-| `FindEntities` | engine | engine | no | step 2 |
-| Serialization and replication | engine | engine | no | step 2 |
-| FPS limit, smooth animation | does not apply | engine | no | steps 2 and 5 |
+| Lua and C++ calls | engine | engine | no | done, without the other DLL |
+| Bullet physics | engine | engine | no | done, without the other DLL |
+| Math and matrices | engine | engine | no | done, without the other DLL |
+| Animation lookup cache | engine | engine | no | done, without the other DLL |
+| Entity by GUID | engine | engine | no | done, without the other DLL |
+| `FindEntities` | engine | engine | no | done, without the other DLL |
+| Serialization and replication | engine | engine | no | done, without the other DLL |
+| FPS limit, smooth animation | does not apply | engine | no | step 5 |
 | Path finding (A*) | the game's | the game's | the game's | step 7 |
 | Decompression (libdeflate) | the game's, called less | the game's, called less | the game's | step 7 |
 | Locating files | engine, for the game's scripts | client mod | client mod | step 1, done |
@@ -102,9 +128,9 @@ What is left is the game restarting its scripts (3 s), running the prefabs (2 s)
 | Network, more than 60 updates | no gain: the game computes 30 times per second |
 | Network load | on the author's server: 2.4% used and no packet lost, so there is nothing to recover there |
 | Bloom, shader values, bones off screen | already in the whole engine |
-| Animation mesh cache | exists in the engine, experimental and off. Try it in step 2 |
+| Animation mesh cache | exists in the engine, experimental and off. Not tried yet |
 | Camera turn, screen effects | already in the server mod. Step 5 takes them to any server |
-| Input delay, cursor, text input | belongs to the FPS part of the engine. See step 2 first |
+| Input delay, cursor, text input | belongs to the FPS part of the engine. Not measured |
 | Per-mod time | step 5 |
 | Fewer creature decisions, spread tasks | measured: at most 0.09 ms of a 33 ms tick when calm. Dropped |
 
