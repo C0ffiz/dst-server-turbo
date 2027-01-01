@@ -2,6 +2,12 @@
 
 One part per version, newest on top. The version's text goes to the change notes on the Workshop.
 
+## 1.5.3
+
+Merging items now gets along with Action Queue. What drops together, like the logs of a tree, now lands as a single pile, so it is picked up in one go, at any ping. The item someone is going for no longer disappears into another pile. And if what you went for is gone anyway, your character is let go right away, instead of being stuck in the pose for 2 seconds.
+
+Day, dusk and night brightness now go in steps of 10%, and start at 1% and 5%.
+
 ## 1.5.2
 
 Updates now reach you sooner. The game does not keep track of new versions of this mod, and until now they only came when Steam noticed them by itself. If you host from the game, the mod now asks Steam about its own new version when you leave your world. Dedicated servers already fetch it when they start.

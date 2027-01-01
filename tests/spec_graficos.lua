@@ -279,8 +279,8 @@ T.test("luz: cada período com a sua, sem pulo na troca, e sem mexer na escurid�
     H.passar(5)
     TheSim:SetVisualAmbientColour(1, .9, .6)
     T.eq(luz, "1.00 0.90 0.60", "o dia ficou como é")
-    mudar("luz_dia", 25)
-    T.eq(luz, "1.00 0.90 0.65", "clareou só o que estava abaixo")
+    mudar("luz_dia", 30)
+    T.eq(luz, "1.00 0.90 0.66", "clareou só o que estava abaixo")
     TheWorld:AddTag("cave")
     mudar("luz_noite", 50)
     TheSim:SetVisualAmbientColour(0, 0, 0)
@@ -290,7 +290,7 @@ T.test("luz: cada período com a sua, sem pulo na troca, e sem mexer na escurid�
     TheWorld:RemoveTag("cave")
     T.eq(verdade, 0, "mexeu na luz de verdade")
     preset("minimo")
-    T.eq(G.opcoes.luz_noite .. " " .. G.opcoes.luz_dia, "50 25", "o preset mexeu na luz")
+    T.eq(G.opcoes.luz_noite .. " " .. G.opcoes.luz_dia, "50 30", "o preset mexeu na luz")
     preset("normal")
     mudar("luz_noite", 0) mudar("luz_dia", 0)
 end)
@@ -493,8 +493,11 @@ T.test("as duas páginas: preset no topo, cada opção separada, e o FPS à vist
     T.ok(G.preset() == nil, "ainda é o leve")
     T.ok(H.mostra(p, "Do meu jeito"), "mostra " .. table.concat(H.textos(p), "|"))
     linha("Luz da noite").giro:Next()
-    T.eq(G.opcoes.luz_noite, 25, "luz da noite")
-    T.ok(H.mostra(linha("Luz da noite").giro, "+25%"), "texto da luz")
+    T.eq(G.opcoes.luz_noite, 1, "luz da noite")
+    T.ok(H.mostra(linha("Luz da noite").giro, "+1%"), "texto da luz")
+    local vistas = {}
+    for _, e in ipairs(linha("Luz do dia").giro.options) do vistas[#vistas + 1] = e.text end
+    T.eq(table.concat(vistas, " "), "Normal +1% +5% +10% +20% +30% +40% +50% +60% +70% +80% +90% +100%", "as escolhas da luz")
     linha("Luz da noite"):SetFocus()
     shot("21-mundo-meu-jeito")
     H.aba(3)
@@ -556,7 +559,7 @@ T.test("as escolhas ficam no PC, valem ao entrar de novo, e um arquivo estragado
     T.eq(pedidos.Bloom, false, "valeu ao entrar") T.eq(pedidos.copas, false, "valeu ao entrar")
     G.ler({ chuva = 33, neve = "50", brilho = 1, polen = 25, luz_noite = 75, giro = "torto", inventada = true })
     T.eq(G.opcoes.chuva .. " " .. G.opcoes.neve .. " " .. tostring(G.opcoes.brilho) .. " " .. G.opcoes.polen .. " " .. G.opcoes.luz_noite .. " " .. G.opcoes.giro,
-        "0 0 false 25 75 0", "leu o que não devia")
+        "0 0 false 25 80 0", "leu o que não devia") -- 75% era da 1.5.2: a mais próxima agora é 80%
     G.ler({ giro = "rapido" })
     T.eq(G.opcoes.giro, 300, "a escolha da 1.4.0")
     T.eq(G.opcoes.inventada, nil, "inventou opção")

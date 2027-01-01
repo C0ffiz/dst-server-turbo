@@ -3,7 +3,8 @@
 --   partes/salvar.lua   salvar sem travar                          partes/medidor.lua a carga, sem programa de fora
 --   modservercreationmain.lua, na tela de abrir o mundo: quantas atualizações por segundo
 --   scripts/painel_servidor/: servidor.lua (escolhas de cada um, medidas, pedidos do administrador), cliente.lua (as opções
---   do jogador e a conversa com o servidor), icone.lua, tela.lua, textos.lua e proteger.lua (um erro nosso nunca fecha o jogo)
+--   do jogador e a conversa com o servidor), icone.lua, tela.lua, textos.lua, soltar.lua (o personagem não fica
+--   preso pegando o que já sumiu) e proteger.lua (um erro nosso nunca fecha o jogo)
 -- No servidor do autor, o otimizador.py escreve em data/otimizador/ligadas.lua o que fica ligado: fora da pasta de mods, porque
 -- o jogo só deixa ler arquivos de mods ligados. Nos outros valem as opções do mod, e ele descobre sozinho o que vem de fora:
 -- o pacote de pacote/ (salvar sem travar e páginas grandes) e o StarveJIT (motor).
@@ -162,6 +163,7 @@ if cliente ~= nil then
     cliente.versao = modinfo.version
     AddComponentPostInit("colourcube", function(_, mundo) seguro(cliente, "preparar", mundo) end) -- o mundo está nascendo
     AddClassPostConstruct("widgets/controls", function(controles) seguro(cliente, "entrar", controles) end)
+    AddStategraphPostInit("wilson_client", function(sg) G.pcall(function() G.require(NOME .. "/soltar")(sg) end) end)
     -- Para quem joga com controle, ou perdeu o ícone de vista.
     AddUserCommand("painel", {
         aliases = { "panel" },

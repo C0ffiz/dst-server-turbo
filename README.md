@@ -82,6 +82,7 @@ The files are the same: `modinfo.lua` decides by the folder's name.
 | `scripts/painel_servidor/mods.lua`, `reconectar.lua` | the list of client mods, and leaving and coming back to the server without the menu |
 | `scripts/painel_servidor/icone.lua`, `tela.lua` | the icon with the meter, and the menu. The client mod uses a copy of these, of `graficos.lua`, `mods.lua`, `reconectar.lua`, `proteger.lua` and of the texts: after changing one, run its `ferramentas/copiar.py` |
 | `scripts/painel_servidor/textos/` | one file per language, the game's 11. Whatever is missing shows up in English |
+| `scripts/painel_servidor/soltar.lua` | lets the character go when what they went to pick up is gone. The game would hold the pose for 2 seconds |
 | `scripts/painel_servidor/proteger.lua` | an error of ours becomes a line in the log instead of closing the game |
 | `servidor/` | `nativo.c` measures the game and copies the process to save; `otimizador.py` starts the author's server, with its control panel; `testes/` |
 | `pacote/` | the packages people download: `linux/` (installer and launcher), `windows/` (installer) and `montar.sh`, which puts them together. They have their own number, in `CHANGES.md`, apart from the mod's version |
@@ -112,6 +113,8 @@ Rules of the game, measured here:
 - `HandleAllSnowSymbols` and `HideAnimOnEntitiesWithTag` have no effect in the player's program: the snow comes off each thing, one by one.
 - The game's camera covers about 4 times per second what is left to the character, so it trails by 1.5 units while running.
 - A paused animation stays paused when the server sends another one: it has to be released, or the tree is chopped without moving.
+
+- Measured with ActionQueue Neo, cutting 8 trees and collecting, with no ping and with 177 ms: it picks up 0.3 s after the drop, items land after 0.40 to 0.47 s, and it waits up to 0.75 s once it notices that the server merges. Merging 1 s after the drop, as until 1.5.2, made items vanish in its hands: `SGwilson_client` then waits 2 seconds for an answer. Now what drops together is merged in the next tick, and all 16 pick-ups took a full pile.
 
 ## Testing
 

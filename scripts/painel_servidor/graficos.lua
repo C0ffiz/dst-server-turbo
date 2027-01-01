@@ -5,7 +5,8 @@ local easing = require("easing")
 local Camera = require("cameras/followcamera")
 local proteger = require("painel_servidor/proteger")
 
-local LIGA, QUANTO, LUZ = { true, false }, { 100, 50, 25, 0 }, { 0, 25, 50, 75, 100 }
+local LIGA, QUANTO = { true, false }, { 100, 50, 25, 0 }
+local LUZ = { 0, 1, 5, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100 } -- na tela: Normal, +1%... +100%
 -- % da velocidade do jogo: 100 = como o jogo, 500 = 5 vezes; 0 = direto para o novo ângulo. Na tela: Desligado, +10%... +400%, Direto
 local GIRO = { 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200, 250, 300, 350, 400, 500, 0 }
 local VALORES = {
@@ -534,11 +535,12 @@ proteger("graficos.aplicar", aplicar) -- uma opção com problema não impede as
 
 -- as escolhas guardadas no PC do jogador
 local GIRO_ANTIGO = { normal = 100, rapido = 300, direto = 0 } -- como era até a 1.4.0
+local LUZ_ANTIGA = { [25] = 30, [75] = 80 } -- como era até a 1.5.2
 function G.ler(salvas)
     if type(salvas) ~= "table" then return end
     for nome, valores in pairs(VALORES) do
         local v = salvas[nome]
-        if nome == "giro" then v = GIRO_ANTIGO[v] or v end
+        if nome == "giro" then v = GIRO_ANTIGO[v] or v elseif valores == LUZ then v = LUZ_ANTIGA[v] or v end
         if table.contains(valores, v) then op[nome] = v end
     end
 end

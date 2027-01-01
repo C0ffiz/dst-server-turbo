@@ -51,7 +51,7 @@ local L = locale ~= nil and (TEXTO[locale] or TEXTO[APELIDOS[locale]]) or TEXTO.
 name = L[1]
 description = L[2]
 author = "C0FFiz"
-version = "1.5.2"
+version = "1.5.3"
 
 api_version = 10
 dst_compatible = true
