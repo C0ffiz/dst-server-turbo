@@ -115,7 +115,7 @@ Rules of the game, measured here:
 
 ## Testing
 
-The screens, against the game's scripts: in Workshop Weaver's folder, `python tests/game/run.py --mod <copy>`; `idioma --lang ru` checks that everything fits in one language. The bench opens only the main menu, which does not load server mods: in the copy, change `client_only_mod` to `true`.
+The screens, against the game's scripts: in Workshop Weaver's folder, `python tests/game/run.py --mod <copy> --render <folder>` (without `--render` it does not load the game's fonts, and the text-size checks fail for no reason); `idioma --lang ru` checks that everything fits in one language. The bench opens only the main menu, which does not load server mods: in the copy, change `client_only_mod` to `true`.
 
 The Linux package, as someone else would use it (new user, clean server, no network): `servidor/testes/pacote.sh`.
 

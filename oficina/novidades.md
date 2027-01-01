@@ -2,6 +2,10 @@
 
 One part per version, newest on top. The version's text goes to the change notes on the Workshop.
 
+## 1.5.2
+
+Updates now reach you sooner. The game does not keep track of new versions of this mod, and until now they only came when Steam noticed them by itself. If you host from the game, the mod now asks Steam about its own new version when you leave your world. Dedicated servers already fetch it when they start.
+
 ## 1.5.1
 
 On the Server page, "On your PC" now shows apart the two things each player can have: the client mod and the accelerated engine. They are installed separately, and each one that is missing has its own button: one opens the mod on the Workshop, the other opens the engine's page on GitHub.

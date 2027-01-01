@@ -176,3 +176,20 @@ if cliente ~= nil then
         localfn = function() seguro(cliente, "abrir") end,
     })
 end
+
+------------------------------------------------------------------
+-- versão nova
+------------------------------------------------------------------
+
+-- O jogo só acompanha as versões dos mods enviados pelo programa da Klei, e este foi enviado de outro jeito: sem isto, a versão
+-- nova só viria quando a Steam percebesse. Quem hospeda pelo próprio jogo pergunta a ela ao sair do mundo, quando ninguém mais
+-- usa estes arquivos; se não houver versão nova, nada é baixado. O servidor dedicado já busca cada mod pelo número ao abrir.
+if not G.TheNet:IsDedicated() then
+    local hospeda, sair = false, G.StartNextInstance
+    AddSimPostInit(function() hospeda = G.TheWorld ~= nil and (G.TheNet:GetIsHosting() or G.TheNet:GetIsServer()) end)
+    G.StartNextInstance = function(...)
+        -- com parâmetros é trocar de parte do mundo ou recarregá-lo: ele continua aberto
+        if hospeda and (...) == nil and G.IsWorkshopMod(modname) then G.pcall(function() G.TheSim:UpdateWorkshopMod(modname) end) end
+        return sair(...)
+    end
+end
