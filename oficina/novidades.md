@@ -2,6 +2,10 @@
 
 One part per version, newest on top. The version's text goes to the change notes on the Workshop.
 
+## 1.5.1
+
+On the Server page, "On your PC" now shows apart the two things each player can have: the client mod and the accelerated engine. They are installed separately, and each one that is missing has its own button: one opens the mod on the Workshop, the other opens the engine's page on GitHub.
+
 ## 1.5.0
 
 Saving the world stops the game for much less time on any server, on Windows and on Linux, with nothing to install: the work is spread over a couple of seconds. On a world with 15,800 things, the longest pause went from 560 to 141 ms, and from 230 to 64 with the accelerated engine. On Linux with our package it is still 5 to 10 ms.

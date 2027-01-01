@@ -328,19 +328,45 @@ T.test("HUD destruído com medida a caminho, e saída do mundo com o menu aberto
     ThePlayer = jogador
 end)
 
-T.test("o mod de cliente: quem não tem vê que existe e como instalar; o dono pode calar", function()
+T.test("neste PC, o mod e o motor são duas peças: cada uma com a sua linha e o seu botão; o dono pode calar", function()
+    H.site = nil
     H.jogar()
     H.responder({ admin = false, info = { sistema = "windows", motor = "1.3.0", medidor = true, cliente = true } })
     H.cliente.abrir()
     H.aba(5)
     T.ok(H.mostra(H.pagina(), "Mod de cliente") and H.mostra(H.pagina(), "Inativo"), "não conta")
-    H.pagina().ativar_cliente.onclick()
+    T.ok(H.mostra(H.pagina(), "Abrir o mod na Oficina") and H.mostra(H.pagina(), "Baixar o motor no GitHub"), "faltam os dois botões")
+    shot("19-duas-pecas")
+    H.pagina().ativar_mod.onclick()
+    T.ok(H.site:find("steamcommunity.com/sharedfiles/filedetails/?id=3867550758", 1, true), "Oficina: " .. tostring(H.site))
+    H.site = nil
+    H.pagina().ativar_motor.onclick()
     H.passar()
+    T.ok(H.mostra(TheFrontEnd:GetActiveScreen(), "sem garantia") and H.site == nil, "o motor é de terceiros: avisa antes")
     TheFrontEnd:GetActiveScreen().buttons[1].cb()
-    T.ok(H.site:find("dst%-client%-turbo"), tostring(H.site))
+    T.ok(H.site:find("dst-client-turbo#accelerated-engine", 1, true), "GitHub: " .. tostring(H.site))
+    -- só o motor instalado: o caso de quem rodou o comando e esqueceu o mod
+    rawset(_G, "starvejit", { version = "1.3.0", conflict_dlls = "" })
+    H.aba(1) H.aba(5)
+    T.ok(H.pagina().ativar_mod ~= nil and H.pagina().ativar_motor == nil, "só falta o mod")
+    rawset(_G, "starvejit", { version = "1.3.0", conflict_dlls = "dinput8.dll" })
+    H.aba(1) H.aba(5)
+    T.ok(H.mostra(H.pagina(), "Só os scripts") and H.mostra(H.pagina(), "dinput8.dll"), "meio motor neste PC, e por quê")
+    -- só o mod
+    rawset(_G, "starvejit", nil)
+    rawset(_G, "CLIENT_TURBO", {})
+    H.aba(1) H.aba(5)
+    T.ok(H.pagina().ativar_mod == nil and H.pagina().ativar_motor ~= nil, "só falta o motor")
+    -- fora do Windows o motor do jogo não existe
+    local plataforma = PLATFORM
+    PLATFORM = "LINUX_STEAM"
+    H.aba(1) H.aba(5)
+    T.ok(H.pagina().ativar_motor == nil, "ofereceu o que não existe")
+    PLATFORM = plataforma
+    rawset(_G, "CLIENT_TURBO", nil)
     H.responder({ admin = false, info = { sistema = "windows", motor = "1.3.0", medidor = true, cliente = false } })
     H.aba(1) H.aba(5)
-    T.ok(not H.mostra(H.pagina(), "Mod de cliente") and H.pagina().ativar_cliente == nil, "o dono pediu para não contar")
+    T.ok(not H.mostra(H.pagina(), "Mod de cliente") and H.pagina().ativar_mod == nil and H.pagina().ativar_motor == nil, "o dono pediu para não contar")
     H.pagina():Fechar()
     H.passar()
 end)

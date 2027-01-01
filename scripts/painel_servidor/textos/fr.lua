@@ -143,7 +143,9 @@ return {
     no_seu_pc = "Sur votre PC",
     mod_cliente = "Mod client",
     nota_cliente = "Le mod client est facultatif et rien qu'à vous : le jeu charge plus vite, et vous choisissez les FPS et les graphismes sur tout serveur.",
-    cliente_texto = "DST Client Turbo est un mod gratuit, seulement pour votre jeu : il charge les mondes plus vite, règle la limite de FPS et montre quels mods pèsent le plus. Il marche sur tout serveur.\n\nLes instructions s'ouvrent dans le navigateur.",
+    mod_na_oficina = "Ouvrir le mod sur le Workshop",
+    motor_no_github = "Obtenir le moteur sur GitHub",
+    motor_texto = "Le moteur accéléré est un programme à part, que vous téléchargez et installez vous-même. Il est gratuit et open source, sans lien avec Klei, et sans garantie : vous l'utilisez à vos risques.\n\nLes instructions s'ouvrent dans le navigateur.",
     aba_meu_pc = "Mon PC",
     salvar_dica = "Le monde est sauvegardé sans arrêter la partie, ou petit à petit, avec une pause bien plus courte que celle du jeu.",
 }

@@ -143,7 +143,9 @@ return {
     no_seu_pc = "Auf deinem PC",
     mod_cliente = "Client-Mod",
     nota_cliente = "Der Client-Mod ist freiwillig und nur für dich: Das Spiel lädt schneller, und du wählst FPS und Grafik auf jedem Server.",
-    cliente_texto = "DST Client Turbo ist ein kostenloser Mod nur für dein eigenes Spiel: Er lädt Welten schneller, setzt das FPS-Limit und zeigt, welche Mods am meisten kosten. Er läuft auf jedem Server.\n\nDie Anleitung öffnet sich im Browser.",
+    mod_na_oficina = "Mod im Workshop öffnen",
+    motor_no_github = "Engine auf GitHub holen",
+    motor_texto = "Die beschleunigte Engine ist ein eigenes Programm, das du selbst herunterlädst und installierst. Sie ist kostenlos und quelloffen, gehört nicht zu Klei und kommt ohne Garantie: Nutzung auf eigene Gefahr.\n\nDie Anleitung öffnet sich im Browser.",
     aba_meu_pc = "Mein PC",
     salvar_dica = "Die Welt wird gespeichert, ohne das Spiel anzuhalten, oder nach und nach mit einer viel kürzeren Pause als sonst.",
 }

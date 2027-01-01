@@ -12,7 +12,8 @@ local DESCANSO = 120            -- segundos entre um aviso e outro
 local TRAVA = 700               -- ms parado que merece aviso
 local GUIA = "https://github.com/C0ffiz/dst-server-turbo/blob/main/docs/install/%s.md#%s" -- fixo aqui: o servidor não escolhe a página
 
-local GUIA_CLIENTE = "https://github.com/C0ffiz/dst-client-turbo#install"
+local MOD_CLIENTE = "https://steamcommunity.com/sharedfiles/filedetails/?id=3867550758"
+local MOTOR_CLIENTE = "https://github.com/C0ffiz/dst-client-turbo#accelerated-engine"
 
 local C = { textos = T, graficos = graficos, reconectar = reconectar, versao = "?", opcoes = {}, srv = nil, m = nil, icone = nil, tela = nil, fps = nil }
 
@@ -109,7 +110,17 @@ end
 
 -- O nosso mod de cliente, que é opcional e cada um instala no próprio PC (dst-client-turbo). Os dois rodam no mesmo programa:
 -- basta olhar se ele está lá. Com os dois, há um menu só, este, e a página dele entra aqui.
-C.guia_cliente = GUIA_CLIENTE
+-- São duas peças, cada uma num lugar: o mod, na Oficina, e o motor acelerado, no GitHub. Um não traz o outro.
+C.pagina_do_mod, C.pagina_do_motor = MOD_CLIENTE, MOTOR_CLIENTE
+
+-- o motor acelerado neste PC: "nada", "metade" (e por causa de quais DLLs) ou "inteiro". Só existe para o jogo no Windows.
+function C.meu_motor()
+    local m = rawget(_G, "starvejit")
+    if type(m) ~= "table" then return PLATFORM:find("WIN32") ~= nil and "nada" or nil end
+    local outras = m.conflict_dlls
+    if type(outras) == "string" and outras ~= "" then return "metade", outras end
+    return "inteiro"
+end
 
 function C.mod_cliente()
     local m = rawget(_G, "CLIENT_TURBO")

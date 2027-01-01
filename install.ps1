@@ -205,7 +205,12 @@ try {
     }
     if ($new) { [void](Tell ($t.later -f ($new -join ', '), $engine) 'OK' 'Warning') }
     else { [void](Tell $(if ($Uninstall) { $t.removed } else { "$($t.done)`n`nStarveJIT $engine" })) }
-    if ($terminal -and -not $Uninstall) { Write-Host "`nTo update or uninstall, run the same command again." }
+    if ($terminal -and -not $Uninstall) {
+        Write-Host "`nThis is only the engine. The mods are on the Steam Workshop:"
+        Write-Host "  for your own game:  https://steamcommunity.com/sharedfiles/filedetails/?id=3867550758"
+        Write-Host "  for a server:       https://steamcommunity.com/sharedfiles/filedetails/?id=3866275545"
+        Write-Host "`nTo update or uninstall, run the same command again."
+    }
     return 0
 }
 catch {

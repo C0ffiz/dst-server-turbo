@@ -143,7 +143,9 @@ return {
     no_seu_pc = "你的電腦",
     mod_cliente = "客戶端模組",
     nota_cliente = "客戶端模組是可選的，只影響你自己：遊戲載入更快，並可在任何伺服器上選擇幀率和畫面。",
-    cliente_texto = "DST Client Turbo 是只用於你自己遊戲的免費模組：更快載入世界，設定幀率上限，並顯示哪些模組最耗效能。適用於任何伺服器。\n\n說明會在瀏覽器中開啟。",
+    mod_na_oficina = "在工作坊開啟模組",
+    motor_no_github = "從 GitHub 下載引擎",
+    motor_texto = "加速引擎是一個獨立程式，由你自己下載和安裝。它免費且開源，與 Klei 無關，不提供任何擔保，使用風險自負。\n\n說明會在瀏覽器中開啟。",
     aba_meu_pc = "我的電腦",
     salvar_dica = "儲存世界時不會中斷遊戲，或者逐步儲存，停頓比原版短得多。",
 }

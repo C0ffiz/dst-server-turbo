@@ -393,18 +393,36 @@ function Tela:Servidor()
     self:Cabeca(1, 1, T.no_seu_pc)
     n.ping = self:Numero(1, 2, T.ping)
     n.fps = self:Numero(1, 3, T.fps)
-    local tem, sugerir = c.mod_cliente() ~= nil, c.sugerir_cliente()
-    if tem or sugerir then self:Numero(1, 4, T.mod_cliente, tem and T.ligado or T.inativo, tem and CORES[1] or CORES[2]) end
-    if sugerir then
-        self.ativar_cliente = self:Botao(TOPO - 4.4 * 32, T.como_ativar, T.nota_cliente, function() self:Ativar(T.cliente_texto, c.guia_cliente) end, LADO, COLUNA)
+    -- O que falta neste PC são duas peças separadas: cada uma tem a sua linha, e o seu botão leva ao lugar dela.
+    local mod, oferecer = c.mod_cliente() ~= nil, info.cliente == true -- o dono pode preferir não falar disto
+    local motor, outras = c.meu_motor()
+    local linha = 4
+    if mod or oferecer then
+        self:Numero(1, linha, T.mod_cliente, mod and T.ligado or T.inativo, CORES[mod and 1 or 2])
+        linha = linha + 1
+    end
+    if motor == "inteiro" or motor == "metade" or motor == "nada" and oferecer then
+        self:Numero(1, linha, T.motor, motor == "inteiro" and T.ligado or motor == "metade" and T.so_scripts or T.inativo, CORES[motor == "inteiro" and 1 or 2])
+        linha = linha + 1
+        if motor == "metade" and self.nota == nil then self.nota = string.format(T.nota_scripts, outras) end
+    end
+    if oferecer then
+        local y = TOPO - (linha - .6) * 32
+        if not mod then
+            self.ativar_mod = self:Botao(y, T.mod_na_oficina, T.nota_cliente, function() VisitURL(c.pagina_do_mod) end, LADO, COLUNA)
+            y = y - 46
+        end
+        if motor == "nada" then
+            self.ativar_motor = self:Botao(y, T.motor_no_github, T.nota_ativar, function() self:Ativar(T.motor_texto, c.pagina_do_motor, T.motor) end, LADO, COLUNA)
+        end
     end
     self:Numeros()
 end
 
 -- O que falta vem num programa à parte, que um mod não pode instalar: o jogo não deixa, e é o que impede um mod de pôr um
 -- vírus no PC de alguém. Daqui só se abre o guia, no navegador de quem pediu.
-function Tela:Ativar(texto, endereco)
-    TheFrontEnd:PushScreen(require("screens/redux/popupdialog")(T.como_ativar, texto, {
+function Tela:Ativar(texto, endereco, titulo)
+    TheFrontEnd:PushScreen(require("screens/redux/popupdialog")(titulo or T.como_ativar, texto, {
         { text = T.abrir_guia, cb = function()
             TheFrontEnd:PopScreen()
             VisitURL(endereco)
@@ -456,7 +474,7 @@ function Tela:Montar(qual)
     if self.pagina ~= nil then self.pagina:Kill() end
     self.atual, self.linhas, self.nota = qual, {}, nil
     self.numeros, self.barra, self.juntar, self.grade, self.preset, self.quadros = nil, nil, nil, nil, nil, nil
-    self.lista, self.aplicar, self.ativar, self.ativar_cliente = nil, nil, nil, nil
+    self.lista, self.aplicar, self.ativar, self.ativar_mod, self.ativar_motor = nil, nil, nil, nil, nil
     self.juntar_itens, self.leve, self.salvar_sem_travar = nil, nil, nil
     self.fechar:SetFocusChangeDir(MOVE_RIGHT, nil)
     self.pagina = self.raiz:AddChild(Widget("pagina"))
