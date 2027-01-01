@@ -271,10 +271,8 @@ def datas_mods(ids):
         return {}
     corpo = "&".join([f"itemcount={len(ids)}"] + [f"publishedfileids%5B{n}%5D={i}" for n, i in enumerate(ids)]).encode()
     r = json.loads(baixar(WORKSHOP, 2_000_000, corpo, 5))["response"]["publishedfiledetails"]
-    d = {x["publishedfileid"]: x["time_updated"] for x in r if x.get("result") == 1}
-    nosso = config()["oficina"]
-    if nosso in ids:  # publicado só com link, a Steam não informa a data. Versão nova dele entra com "dstctl atualizar"
-        d.setdefault(nosso, 0)
+    # 9 = publicado só com link: a Steam não informa a data. Versão nova dele entra com "dstctl atualizar"
+    d = {x["publishedfileid"]: x["time_updated"] if x.get("result") == 1 else 0 for x in r if x.get("result") in (1, 9)}
     if sorted(d) != ids:
         raise ValueError("a Workshop não respondeu por todos os mods")
     return d
